@@ -1,6 +1,8 @@
 const STORAGE_KEY = "ff_teams_data";
 const OVERLAY_TITLE_KEY = "ff_overlay_title";
+const ROSTER_ONLY_IMPORTED_KEY = "ff_roster_only_imported";
 const MAX_TEAMS = 12;
+const MAX_BG_TEAMS = 18;
 
 (function setupBackToChoiceRedirect() {
   const BACK_REDIRECT_KEY = "ff_back_to_b_ts";
@@ -267,13 +269,89 @@ function processMVP(text) {
 }
 window.processMVP = processMVP;
 
+document.addEventListener("DOMContentLoaded", () => {
+  const rosterOnlyButton = document.querySelector(".roster-only-button");
+  if (rosterOnlyButton && sessionStorage.getItem(ROSTER_ONLY_IMPORTED_KEY) === "1") {
+    rosterOnlyButton.hidden = true;
+  }
+});
+
 /* ==============================
    PROCESS LOG + MERGE DATA
    + AUTO BOOYAH
 ============================== */
+function parseTeamRostersFromLog(text) {
+  const rosters = Object.create(null);
+  let currentTeam = "";
+
+  text.split("\n").forEach(rawLine => {
+    const line = rawLine.trim();
+    const teamMatch = line.match(/^TeamName:\s*(.+?)\s+Rank(?:Score)?\s*:/i);
+    if (teamMatch) {
+      currentTeam = teamMatch[1].trim().toUpperCase();
+      if (!rosters[currentTeam]) rosters[currentTeam] = [];
+      return;
+    }
+
+    if (!currentTeam) return;
+    const playerMatch = line.match(/^NAME:\s*(.+?)(?:\s+ID:|$)/i);
+    if (!playerMatch) return;
+
+    const playerName = playerMatch[1].trim();
+    if (!playerName) return;
+
+    const roster = rosters[currentTeam];
+    const normalizedName = normalizeRosterName(playerName);
+    if (!roster.some(name => normalizeRosterName(name) === normalizedName)) {
+      roster.push(playerName);
+    }
+  });
+
+  return rosters;
+}
+
+function normalizeRosterName(value) {
+  return String(value || "").normalize("NFKC").toLowerCase();
+}
+
+function normalizeRosterTeam(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+function mergeTeamRostersIntoStandings(teamsData, rosters) {
+  let updatedTeams = 0;
+
+  Object.entries(rosters).forEach(([name, roster]) => {
+    const team = teamsData[name] || Object.values(teamsData).find(item =>
+      item && normalizeRosterTeam(item.name) === normalizeRosterTeam(name)
+    );
+    if (!team || !roster.length) return;
+
+    const savedRoster = Array.isArray(team.players) ? team.players : [];
+    const combinedRoster = roster.length >= 4 ? roster : [...roster, ...savedRoster];
+    const uniqueRoster = [];
+    const seenNames = new Set();
+    combinedRoster.forEach(playerName => {
+      const key = normalizeRosterName(playerName);
+      if (!seenNames.has(key) && uniqueRoster.length < 4) {
+        seenNames.add(key);
+        uniqueRoster.push(playerName);
+      }
+    });
+    team.players = uniqueRoster;
+    updatedTeams++;
+  });
+
+  return updatedTeams;
+}
+
 function processLogAndStore(text) {
   const lines = text.split("\n");
   let teamsData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  const teamRosters = parseTeamRostersFromLog(text);
 
   let booyahGiven = false;
 
@@ -324,7 +402,58 @@ function processLogAndStore(text) {
     }
   });
 
+  mergeTeamRostersIntoStandings(teamsData, teamRosters);
+
   localStorage.setItem(STORAGE_KEY, JSON.stringify(teamsData));
+}
+
+async function importRostersOnly() {
+  const fileInput = document.getElementById("logFile");
+  if (!fileInput || !fileInput.files.length) {
+    alert("Please select the match log file(s) first.");
+    return;
+  }
+
+  const teamsData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  if (!Object.keys(teamsData).length) {
+    alert("Upload the standings logs first. This option only imports player names and does not add points.");
+    return;
+  }
+
+  let updatedTeams = 0;
+  for (const file of Array.from(fileInput.files)) {
+    try {
+      const text = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = event => resolve(event.target.result);
+        reader.onerror = reject;
+        reader.readAsText(file);
+      });
+      updatedTeams += mergeTeamRostersIntoStandings(teamsData, parseTeamRostersFromLog(text));
+    } catch (error) {
+      console.error("Could not read roster data from file:", file.name, error);
+    }
+  }
+
+  if (!updatedTeams) {
+    alert("No uploaded player names matched the teams in the current standings.");
+    return;
+  }
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(teamsData));
+  const refreshResult = window.ffRefreshLiveSessionFromCurrentStandings
+    ? window.ffRefreshLiveSessionFromCurrentStandings()
+    : null;
+  if (refreshResult && refreshResult._sbPromise) {
+    await refreshResult._sbPromise;
+  }
+
+  sessionStorage.setItem(ROSTER_ONLY_IMPORTED_KEY, "1");
+  const rosterOnlyButton = document.querySelector(".roster-only-button");
+  if (rosterOnlyButton) rosterOnlyButton.hidden = true;
+
+  alert(`Player names updated for ${updatedTeams} team(s). Standings points were not changed.`);
+  window.location.href = "b.html";
 }
 
 
@@ -427,7 +556,7 @@ document.addEventListener("DOMContentLoaded", () => {
     left.innerHTML = "";
     right.innerHTML = "";
 
-    const safeTeams = teams.slice(0, 18);
+    const safeTeams = teams.slice(0, MAX_BG_TEAMS);
     const leftCount = Math.ceil(safeTeams.length / 2);
     const leftTeams = safeTeams.slice(0, leftCount);
     const rightTeams = safeTeams.slice(leftCount);

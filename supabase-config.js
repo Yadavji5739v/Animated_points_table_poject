@@ -180,7 +180,8 @@ async function sbLoadOverlay(id) {
         b: t.b || t.booyah || 0,
         p: t.p || t.pos || 0,
         k: t.k || t.kills || 0,
-        t: t.t || t.total || 0
+        t: t.t || t.total || 0,
+        players: Array.isArray(t.players) ? t.players : []
       })),
       mvp: (data.mvp || []).map(m => ({
         name: m.name || "",
@@ -244,7 +245,8 @@ async function sbLoadOverlayBySession(sessionId) {
         b: t.b || t.booyah || 0,
         p: t.p || t.pos || 0,
         k: t.k || t.kills || 0,
-        t: t.t || t.total || 0
+        t: t.t || t.total || 0,
+        players: Array.isArray(t.players) ? t.players : []
       })),
 
       mvp: (data.mvp || []).map(m => ({
@@ -295,7 +297,8 @@ async function sbLoadLatestOverlay() {
         b: t.b || t.booyah || 0,
         p: t.p || t.pos || 0,
         k: t.k || t.kills || 0,
-        t: t.t || t.total || 0
+        t: t.t || t.total || 0,
+        players: Array.isArray(t.players) ? t.players : []
       })),
       mvp: (data.mvp || []).map(m => ({
         name: m.name || "",
@@ -346,7 +349,8 @@ async function sbSubscribeToSession(sessionId, callback) {
                 b: t.b || t.booyah || 0,
                 p: t.p || t.pos || 0,
                 k: t.k || t.kills || 0,
-                t: t.t || t.total || 0
+                t: t.t || t.total || 0,
+                players: Array.isArray(t.players) ? t.players : []
               })),
               mvp: (data.mvp || []).map(m => ({
                 name: m.name || "",

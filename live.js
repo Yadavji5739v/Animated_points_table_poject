@@ -103,7 +103,8 @@ function _ffSeedLocalStorage(data, sessionId) {
           games: team.g || 0,
           kills: team.k || 0,
           pos: team.p || 0,
-          total: team.t || 0
+          total: team.t || 0,
+          players: Array.isArray(team.players) ? team.players : []
         };
       });
       localStorage.setItem("ff_teams_data", JSON.stringify(teamsData));
@@ -544,7 +545,8 @@ function ffBuildCurrentStandingsOverlay() {
         b: t.booyah || 0,
         p: t.pos || 0,
         k: t.kills || 0,
-        t: t.total || 0
+        t: t.total || 0,
+        players: Array.isArray(t.players) ? t.players : []
       })),
       ts: Date.now()
     };

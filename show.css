@@ -617,7 +617,19 @@ body {
   transition: filter 0.3s ease;
 }
 
+.social-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(32, 221, 255, 0.6));
+  transition: filter 0.3s ease;
+}
+
 .social-icon:hover svg {
+  filter: drop-shadow(0 0 15px rgba(32, 221, 255, 0.9));
+}
+
+.social-icon:hover img {
   filter: drop-shadow(0 0 15px rgba(32, 221, 255, 0.9));
 }
 

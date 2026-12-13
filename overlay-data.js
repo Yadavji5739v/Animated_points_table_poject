@@ -115,7 +115,8 @@ function ffEncodePayload(obj) {
       team.b || 0,
       team.p || 0,
       team.k || 0,
-      team.t || 0
+      team.t || 0,
+      Array.isArray(team.players) ? team.players : []
     ])
   } : obj;
   const json = JSON.stringify(packed);
@@ -150,7 +151,8 @@ function ffDecodePayload(str) {
       b: team[2] || 0,
       p: team[3] || 0,
       k: team[4] || 0,
-      t: team[5] || 0
+      t: team[5] || 0,
+      players: Array.isArray(team[6]) ? team[6] : []
     }))
   };
 }
@@ -213,7 +215,8 @@ function ffRefreshLiveSessionFromCurrentStandings() {
       b: t.booyah || 0,
       p: t.pos || 0,
       k: t.kills || 0,
-      t: t.total || 0
+      t: t.total || 0,
+      players: Array.isArray(t.players) ? t.players : []
     })),
     mvp: ffGetSortedMVP(),
     ts: Date.now()
@@ -253,7 +256,8 @@ function ffGenerateOverlay(options = {}) {
       b: t.booyah || 0,
       p: t.pos || 0,
       k: t.kills || 0,
-      t: t.total || 0
+      t: t.total || 0,
+      players: Array.isArray(t.players) ? t.players : []
     })),
     mvp: ffGetSortedMVP(),
     ts: Date.now()
@@ -315,7 +319,8 @@ function ffGetLatestOverlayData() {
           b: t.booyah || 0,
           p: t.pos || 0,
           k: t.kills || 0,
-          t: t.total || 0
+          t: t.total || 0,
+          players: Array.isArray(t.players) ? t.players : []
         })),
         ts: Date.now()
       };

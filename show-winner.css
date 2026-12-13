@@ -619,18 +619,12 @@
 .winner-social-icon {
   width: 24px;
   height: 24px;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid rgba(110, 255, 225, 0.7);
-  border-radius: 5px;
-  font-size: 12px;
-  color: #82ffe0;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(19, 85, 160, 0.3));
 }
 
-.winner-social-icon.winner-yt {
-  color: #ff6b6b;
-  border-color: rgba(255, 107, 107, 0.7);
-}
+.winner-kick { width: 40px; }
 
 #winnerReveal.winner-reveal-active .winner-social-pill {
   animation: winnerSocialIn 0.55s ease 4.75s forwards;

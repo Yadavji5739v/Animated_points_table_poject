@@ -103,17 +103,29 @@ function getMVPData() {
 
 function getChampionTeam() {
   try {
+    const payloadTeams = Array.isArray(ffShowPayload && ffShowPayload.teams)
+      ? ffShowPayload.teams
+      : [];
     const teamsData = JSON.parse(localStorage.getItem(FF_STORAGE_KEY) || "{}");
-    const teams = Object.values(teamsData);
+    const teams = payloadTeams.length ? payloadTeams.slice() : Object.values(teamsData);
     if (teams.length) {
       teams.sort((a, b) => {
-        if ((b.total || 0) !== (a.total || 0)) return (b.total || 0) - (a.total || 0);
-        if ((b.booyah || 0) !== (a.booyah || 0)) return (b.booyah || 0) - (a.booyah || 0);
-        if ((b.kills || 0) !== (a.kills || 0)) return (b.kills || 0) - (a.kills || 0);
+        const totalA = Number(a.total ?? a.t) || 0;
+        const totalB = Number(b.total ?? b.t) || 0;
+        if (totalB !== totalA) return totalB - totalA;
+
+        const booyahA = Number(a.booyah ?? a.b) || 0;
+        const booyahB = Number(b.booyah ?? b.b) || 0;
+        if (booyahB !== booyahA) return booyahB - booyahA;
+
+        const killsA = Number(a.kills ?? a.k) || 0;
+        const killsB = Number(b.kills ?? b.k) || 0;
+        if (killsB !== killsA) return killsB - killsA;
         return 0;
       });
       const top = teams[0];
-      if (top && top.name) return { n: top.name };
+      const name = top && (top.name || top.n);
+      if (name) return { n: name, players: Array.isArray(top.players) ? top.players : [] };
     }
 
     const store = JSON.parse(localStorage.getItem(FF_OVERLAYS_KEY) || "{}");
@@ -159,7 +171,7 @@ function applyShowThemeToPointsFrame(frame) {
     const themeLink = frameDocument.createElement("link");
     themeLink.id = "show-live-theme";
     themeLink.rel = "stylesheet";
-    themeLink.href = new URL("show-live-theme.css?v=20", window.location.href).href;
+    themeLink.href = new URL("show-live-theme.css?v=21", window.location.href).href;
     frameDocument.head.appendChild(themeLink);
   };
 
@@ -285,7 +297,8 @@ async function seedOverlayFromUrl() {
           games: team.g || 0,
           kills: team.k || 0,
           pos: team.p || 0,
-          total: team.t || 0
+          total: team.t || 0,
+          players: Array.isArray(team.players) ? team.players : []
         };
       });
       localStorage.setItem(FF_STORAGE_KEY, JSON.stringify(teamsData));
@@ -711,19 +724,21 @@ function runWinnerLightningAndSparks(canvas) {
   };
 }
 
-function buildWinnerLineup(players, teamName) {
+function buildWinnerLineup(playerNames, teamName) {
   const container = document.getElementById("winnerLineup");
   if (!container) return;
 
-  const normalizedTeamName = (teamName || "").trim().toLowerCase();
-  const teamRoster = Array.isArray(players)
-    ? players.filter(player => player && player.name && (player.team || "").trim().toLowerCase() === normalizedTeamName)
+  const roster = Array.isArray(playerNames)
+    ? playerNames.filter(name => typeof name === "string" && name.trim()).slice(0, 4)
     : [];
-  const roster = (teamRoster.length ? teamRoster : (players || [])).slice(0, 4);
+
+  if (roster.length < 4) {
+    console.warn(`[Show] Found ${roster.length} player name(s) for the top-point team "${teamName}". Check the uploaded match log for all four player names.`);
+  }
 
   container.replaceChildren();
   for (let index = 0; index < 4; index++) {
-    const player = roster[index] || { name: `PLAYER ${index + 1}` };
+    const playerName = roster[index] || `PLAYER ${index + 1}`;
     const card = document.createElement("div");
     card.className = "champion-player";
 
@@ -732,17 +747,17 @@ function buildWinnerLineup(players, teamName) {
 
     const placeholder = document.createElement("span");
     placeholder.className = "champion-player-placeholder";
-    placeholder.textContent = (player.name || `P${index + 1}`).trim().charAt(0).toUpperCase();
+    placeholder.textContent = playerName.trim().charAt(0).toUpperCase();
     placeholder.setAttribute("aria-hidden", "true");
 
     const image = document.createElement("img");
-    image.alt = player.name || `Player ${index + 1}`;
+    image.alt = playerName || `Player ${index + 1}`;
     addImageFallbacks(image, [], () => art.classList.add("is-missing"));
     image.src = "assets/placeholder.png";
 
     const tag = document.createElement("div");
     tag.className = "champion-player-tag";
-    tag.textContent = player.name || `PLAYER ${index + 1}`;
+    tag.textContent = playerName;
 
     art.append(placeholder, image);
     card.append(art, tag);
@@ -766,8 +781,9 @@ function runWinnerReveal(teamName) {
       ffStopWinnerCanvas = null;
     }
 
-    const winnerName = teamName || ffChampionTeamName || "CHAMPION";
-    buildWinnerLineup(ffMvpPlayers, winnerName);
+    const champion = getChampionTeam();
+    const winnerName = champion && champion.n || teamName || ffChampionTeamName || "CHAMPION";
+    buildWinnerLineup(champion && champion.players || [], winnerName);
     if (label) label.textContent = "TABLE TOPPERS";
     team.textContent = winnerName;
 
