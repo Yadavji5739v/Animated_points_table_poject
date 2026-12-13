@@ -497,7 +497,7 @@ body {
   display: inline-flex;
   align-items: center;
   color: #fff;
-  font: 700 24px 'Barlow Condensed', Arial, sans-serif;
+  font: 500 24px 'Barlow Condensed', Arial, sans-serif;
   letter-spacing: 0.08em;
 }
 
@@ -519,8 +519,12 @@ body {
 @media (max-width: 700px) {
   .footer-strip { height: 56px; }
   .standings-footer-marquee { padding-left: 14px; }
-  .standings-footer-track span { font-size: 18px; letter-spacing: 0.04em; }
+  .standings-footer-track span { font-size: 20px; letter-spacing: 0.04em,font-weight 100px; }
   .standings-store-badges { gap: 8px; padding: 0 10px; }
   .standings-store-badges img { height: 30px; }
 }
-} 
+.playden-mark1{
+  height: 40px;
+  margin-top: 13px;
+  margin-left: 100px;
+}
