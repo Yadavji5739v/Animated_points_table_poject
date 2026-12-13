@@ -191,8 +191,8 @@ body {
 }
 
 body.has-18-teams {
-  --tables-top: 32vh;
-  --row-h: 4.5vh;
+  --tables-top: 30vh;
+  --row-h: 5.7vh;
   --row-gap: 0.4vh;
 }
 
@@ -492,7 +492,7 @@ body.has-18-teams .ver-rank span {
 .ver-stat {
   overflow: hidden;
   font-size: clamp(24px, 2.4vw, 40px);
-  font-weight: 700;
+  font-weight: 100;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -502,11 +502,11 @@ body.has-18-teams .ver-rank span {
 }
 
 body.has-18-teams .ver-team {
-  font-size: clamp(18px, 2vw, 28px);
+  font-size: clamp(24px, 2.5vw, 32px);
 }
 
 body.has-18-teams .ver-stat {
-  font-size: clamp(18px, 2vw, 28px);
+  font-size: clamp(30px, 2.5vw, 32px);
 }
 
 .ver-row.rank-first .ver-bar {
