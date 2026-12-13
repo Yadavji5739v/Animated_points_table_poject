@@ -367,7 +367,6 @@
   height: 32px;
   margin: 26px -18px 2px 0;
   object-fit: contain;
-  filter: brightness(0);
 }
 
 .pointable-theme .tournament-mark {
@@ -571,7 +570,7 @@
   left: 124px;
   right: 124px;
   z-index: 3;
-  height: 30px;
+  height: 34px;
   margin: 0;
   padding: 0 4px;
   border-left: 4px solid #ffd900;
@@ -582,7 +581,7 @@
 
 .pointable-theme .table-head > div {
   color: #172f4a;
-  font: 600 15px 'Montserrat', Arial, sans-serif;
+  font: 600 21px 'Montserrat', Arial, sans-serif;
   letter-spacing: 0;
 }
 
@@ -596,12 +595,12 @@
 
 .pointable-theme #tableBody {
   position: absolute;
-  top: 369px;
+  top: 373px;
   left: 124px;
   right: 124px;
   z-index: 3;
   margin: 0;
-  gap: 3px;
+  gap: 5px;
 }
 
 .pointable-theme .row {
@@ -630,8 +629,12 @@
   background: linear-gradient(105deg, #18385f, #0879ed);
   color: #fff;
   font-family: 'Barlow Condensed', Arial, sans-serif;
-  font-size: 29px;
+  font-size: 30px;
   font-weight: 500;
+}
+
+.pointable-theme .cell-stat {
+  font-size: 32px;
 }
 
 .pointable-theme .cell-team {
