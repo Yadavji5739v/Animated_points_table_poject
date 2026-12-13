@@ -232,7 +232,7 @@ body.ver-theme:not(.bg-theme) .title-phase {
   display: grid;
   grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(3, var(--stat-w));
   align-items: center;
-  height: 34px;
+  height: 40px;
   margin: 0 0 5px;
   padding: 0 8px;
   border-left: 4px solid var(--table-gold);
@@ -259,7 +259,7 @@ body.ver-theme:not(.bg-theme) .title-phase {
 
 .ver-row {
   display: flex;
-  height: 67px;
+  height: 90px;
   margin-bottom: 5px;
   filter: drop-shadow(0 3px 4px rgba(10, 34, 60, 0.16));
 }
@@ -278,7 +278,7 @@ body.ver-theme:not(.bg-theme) .title-phase {
 .ver-rank span {
   color: white;
   font-family: 'Bebas Neue', Impact, sans-serif;
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 400;
   transform: none;
 }
@@ -299,7 +299,7 @@ body.ver-theme:not(.bg-theme) .title-phase {
 
 .ver-bar > * {
   min-width: 0;
-  height: 52px;
+  height: 35px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -311,7 +311,7 @@ body.ver-theme:not(.bg-theme) .title-phase {
   justify-content: flex-start;
   padding: 0 20px;
   border-left: 0;
-  font-size: 30px;
+  font-size: 37px;
   font-weight: 500;
   color: #fff;
   letter-spacing: 0.4px;
