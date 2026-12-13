@@ -615,13 +615,11 @@ async function downloadImage() {
     span.innerText = (input.value || "").toUpperCase(); // FORCE UPPERCASE
     span.className = input.className;
 
-    // copy font styles (important)
     const style = window.getComputedStyle(input);
-    span.style.fontSize = style.fontSize;
-    span.style.fontWeight = style.fontWeight;
-    span.style.textAlign = style.textAlign;
-    span.style.width = style.width;
-    span.style.display = "inline-block";
+    for (let index = 0; index < style.length; index += 1) {
+      const property = style[index];
+      span.style.setProperty(property, style.getPropertyValue(property), style.getPropertyPriority(property));
+    }
 
     inputReplacements.push({
       parent: input.parentNode,

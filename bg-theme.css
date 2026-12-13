@@ -1,4 +1,4 @@
-@import url('ver-theme.css?v=16');
+@import url('ver-theme.css?v=18');
 
 /* ============================================================
    18-TEAM HORIZONTAL STANDINGS OVERRIDES (bg.html)
@@ -19,7 +19,7 @@
 
 .bg-theme .title-esports,
 .bg-theme .title-phase {
-  font-size: 80px;
+  font-size: 88px;
 }
 
 body.ver-theme.bg-theme .ver-title-row {
@@ -58,7 +58,7 @@ body.ver-theme.bg-theme .title-phase {
 }
 
 .ver-theme.bg-theme .table-head {
-  height: 32px;
+  height: 34px;
   margin: 0 0 6px;
   grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(5, var(--stat-w));
 }
@@ -78,15 +78,15 @@ body.ver-theme.bg-theme .title-phase {
 }
 
 .bg-theme .ver-bar > * {
-  height: 44px;
+  height: 52px;
 }
 
 .bg-theme .ver-bar .ver-team {
-  font-size: 29px;
+  font-size: 30px;
   font-weight: 500;
 }
 
 .bg-theme .ver-bar .ver-stat {
-  font-size: 31px;
+  font-size: 32px;
   font-weight: 500;
 }
