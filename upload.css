@@ -81,20 +81,6 @@ button:hover {
   background: #00DD00;
 }
 
-.roster-only-button {
-  margin-top: 12px;
-  padding: 14px;
-  background: #222;
-  border: 1px solid #00FF00;
-  color: #00FF00;
-  font-size: 16px;
-  letter-spacing: 1px;
-}
-
-.roster-only-button:hover {
-  background: #333;
-}
-
 /* NOTE */
 .note {
   margin-top: 20px;

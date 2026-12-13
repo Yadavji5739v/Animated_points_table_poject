@@ -254,9 +254,11 @@ function ffRenderRows(data) {
   const rightEl = document.getElementById("verRightTable");
   if (!leftEl || !rightEl) return;
 
-  const teams = data.teams.slice(0, 12);
-  leftEl.innerHTML = teams.slice(0, 6).map((t, i) => ffBuildRowHTML(t, i + 1)).join("");
-  rightEl.innerHTML = teams.slice(6, 12).map((t, i) => ffBuildRowHTML(t, i + 7)).join("");
+  const teams = data.teams.slice(0, FF_MAX_TEAMS);
+  const teamsPerColumn = Math.ceil(teams.length / 2);
+  leftEl.innerHTML = teams.slice(0, teamsPerColumn).map((t, i) => ffBuildRowHTML(t, i + 1)).join("");
+  rightEl.innerHTML = teams.slice(teamsPerColumn).map((t, i) => ffBuildRowHTML(t, teamsPerColumn + i + 1)).join("");
+  document.body.classList.toggle("has-18-teams", teams.length > 12);
 
   const titleParts = (data.title || "ESPORTS STANDINGS").split(" ");
   document.getElementById("titleMain").textContent = titleParts.shift() || "ESPORTS";
@@ -539,7 +541,7 @@ function ffBuildCurrentStandingsOverlay() {
     return {
       id: "live-current-standings",
       title: titleText || "ESPORTS STANDINGS",
-      teams: sorted.slice(0, 12).map(t => ({
+      teams: sorted.slice(0, FF_MAX_TEAMS).map(t => ({
         n: t.name || "TEAM",
         g: t.games || 0,
         b: t.booyah || 0,

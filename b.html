@@ -44,7 +44,7 @@
       </div>
       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
       <script src="supabase-config.js"></script>
-      <script src="overlay-data.js?v=3"></script>
+      <script src="overlay-data.js?v=4"></script>
       <script>
         document.addEventListener("DOMContentLoaded", () => {
           const openBtn = document.getElementById("openLiveBtn");
@@ -57,6 +57,11 @@
             const teamCount = teamsData && typeof teamsData === "object" ? Object.keys(teamsData).length : 0;
             if (teamCount > 12) {
               horizontalViewBtn.hidden = true;
+              verticalViewBtn.classList.remove("vertical");
+              verticalViewBtn.classList.add("horizontal");
+              verticalViewBtn.querySelector(".btn-icon").textContent = "⬛⬛⬛";
+              verticalViewBtn.querySelector(".btn-label").textContent = "18-TEAM VIEW";
+              verticalViewBtn.querySelector(".btn-desc").textContent = "Wide layout for up to 18 teams";
               verticalViewBtn.onclick = () => {
                 window.location.href = "bg.html";
               };

@@ -23,17 +23,16 @@
       <input type="file" id="logFile" accept=".log,.txt" multiple>
 
       <button onclick="proceed()">PROCEED</button>
-      <button class="roster-only-button" onclick="importRostersOnly()">IMPORT PLAYER NAMES ONLY</button>
 
-      <p class="note">PROCEED imports player names and scores together. Use IMPORT PLAYER NAMES ONLY only to re-read logs already added to standings, so scores are not added twice.</p>
+      <p class="note">PROCEED imports both scores and player names from each selected log file.</p>
 
     </div>
 
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js"></script>
-  <script src="overlay-data.js?v=3"></script>
-  <script src="script.js?v=4"></script>
+  <script src="overlay-data.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 
 </body>
 </html>

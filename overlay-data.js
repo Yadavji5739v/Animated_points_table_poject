@@ -8,7 +8,7 @@
    ============================================================== */
 
 const FF_STORAGE_KEY = "ff_teams_data";
-const FF_MAX_TEAMS = 12;
+const FF_MAX_TEAMS = 18;
 const FF_OVERLAYS_KEY = "ff_overlays_v1";
 const FF_TITLE_KEY = "ff_overlay_title";
 const FF_LIVE_SESSION_KEY = "ff_live_session_v1";

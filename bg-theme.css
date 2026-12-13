@@ -60,11 +60,11 @@ body.ver-theme.bg-theme .title-phase {
 .ver-theme.bg-theme .table-head {
   height: 32px;
   margin: 0 0 6px;
-  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(4, var(--stat-w));
+  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(5, var(--stat-w));
 }
 
 .bg-theme .ver-bar {
-  grid-template-columns: minmax(0, 1fr) repeat(4, var(--stat-w));
+  grid-template-columns: minmax(0, 1fr) repeat(5, var(--stat-w));
 }
 
 .bg-theme .ver-row {

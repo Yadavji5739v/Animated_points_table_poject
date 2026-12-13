@@ -1,6 +1,5 @@
 const STORAGE_KEY = "ff_teams_data";
 const OVERLAY_TITLE_KEY = "ff_overlay_title";
-const ROSTER_ONLY_IMPORTED_KEY = "ff_roster_only_imported";
 const MAX_TEAMS = 12;
 const MAX_BG_TEAMS = 18;
 
@@ -269,13 +268,6 @@ function processMVP(text) {
 }
 window.processMVP = processMVP;
 
-document.addEventListener("DOMContentLoaded", () => {
-  const rosterOnlyButton = document.querySelector(".roster-only-button");
-  if (rosterOnlyButton && sessionStorage.getItem(ROSTER_ONLY_IMPORTED_KEY) === "1") {
-    rosterOnlyButton.hidden = true;
-  }
-});
-
 /* ==============================
    PROCESS LOG + MERGE DATA
    + AUTO BOOYAH
@@ -407,57 +399,6 @@ function processLogAndStore(text) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(teamsData));
 }
 
-async function importRostersOnly() {
-  const fileInput = document.getElementById("logFile");
-  if (!fileInput || !fileInput.files.length) {
-    alert("Please select the match log file(s) first.");
-    return;
-  }
-
-  const teamsData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  if (!Object.keys(teamsData).length) {
-    alert("Upload the standings logs first. This option only imports player names and does not add points.");
-    return;
-  }
-
-  let updatedTeams = 0;
-  for (const file of Array.from(fileInput.files)) {
-    try {
-      const text = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = event => resolve(event.target.result);
-        reader.onerror = reject;
-        reader.readAsText(file);
-      });
-      updatedTeams += mergeTeamRostersIntoStandings(teamsData, parseTeamRostersFromLog(text));
-    } catch (error) {
-      console.error("Could not read roster data from file:", file.name, error);
-    }
-  }
-
-  if (!updatedTeams) {
-    alert("No uploaded player names matched the teams in the current standings.");
-    return;
-  }
-
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(teamsData));
-  const refreshResult = window.ffRefreshLiveSessionFromCurrentStandings
-    ? window.ffRefreshLiveSessionFromCurrentStandings()
-    : null;
-  if (refreshResult && refreshResult._sbPromise) {
-    await refreshResult._sbPromise;
-  }
-
-  sessionStorage.setItem(ROSTER_ONLY_IMPORTED_KEY, "1");
-  const rosterOnlyButton = document.querySelector(".roster-only-button");
-  if (rosterOnlyButton) rosterOnlyButton.hidden = true;
-
-  alert(`Player names updated for ${updatedTeams} team(s). Standings points were not changed.`);
-  window.location.href = "b.html";
-}
-
-
-
 /* ==============================
    STANDINGS PAGE
 ============================== */
@@ -514,18 +455,23 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =====================
      VER VIEW (ver.html) & 18-TEAM VIEW (bg.html)
   ===================== */
-  const renderVerRow = (t, rank, container, showBooyah = false) => {
+  const renderVerRow = (t, rank, container, showBgStats = false) => {
     const rowClass = rank === 1 ? "ver-row rank-first" : "ver-row";
-    const booyahCell = showBooyah ? `<div class="ver-stat">${t.booyah || 0}</div>` : "";
+    const stats = showBgStats
+      ? `<div class="ver-stat">${t.booyah || 0}</div>
+        <div class="ver-stat">${t.games || 0}</div>
+        <div class="ver-stat">${t.pos}</div>
+        <div class="ver-stat">${t.kills}</div>
+        <div class="ver-stat">${t.total}</div>`
+      : `<div class="ver-stat">${t.kills}</div>
+        <div class="ver-stat">${t.pos}</div>
+        <div class="ver-stat">${t.total}</div>`;
     container.innerHTML += `
       <div class="${rowClass}">
         <div class="ver-rank"><span>${rank}</span></div>
         <div class="ver-bar">
           <div class="ver-team">${t.name}</div>
-          ${booyahCell}
-          <div class="ver-stat">${t.kills}</div>
-          <div class="ver-stat">${t.pos}</div>
-          <div class="ver-stat">${t.total}</div>
+          ${stats}
         </div>
       </div>
     `;

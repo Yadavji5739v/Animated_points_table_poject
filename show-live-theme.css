@@ -190,6 +190,12 @@ body {
   --col-gap: 3.6vw;
 }
 
+body.has-18-teams {
+  --tables-top: 32vh;
+  --row-h: 4.5vh;
+  --row-gap: 0.4vh;
+}
+
 html,
 body,
 .poster {
@@ -416,6 +422,15 @@ body,
   box-shadow: 0 3px 8px rgba(16, 47, 89, 0.14);
 }
 
+body.has-18-teams .table-head {
+  margin-top: 0;
+  padding-bottom: 6px;
+}
+
+body.has-18-teams .table-head > div {
+  font-size: clamp(15px, 1.8vw, 27px);
+}
+
 .table-head > div {
   overflow: hidden;
   color: #18395b;
@@ -452,6 +467,10 @@ body,
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
+body.has-18-teams .ver-rank span {
+  font-size: clamp(20px, 2vw, 32px);
+}
+
 .ver-bar {
   grid-template-columns: minmax(0, 1fr) repeat(3, var(--stat-w));
   gap: clamp(4px, 0.45vw, 8px);
@@ -480,6 +499,14 @@ body,
 
 .ver-team {
   padding-left: 3px;
+}
+
+body.has-18-teams .ver-team {
+  font-size: clamp(18px, 2vw, 28px);
+}
+
+body.has-18-teams .ver-stat {
+  font-size: clamp(18px, 2vw, 28px);
 }
 
 .ver-row.rank-first .ver-bar {
