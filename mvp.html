@@ -2,127 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Match MVP</title>
-  <link rel="stylesheet" href="mvp.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top 5 MVP | Nonstop Clash</title>
+  <link rel="stylesheet" href="mvp_animation.css?v=11">
 </head>
-<body onload="loadMVP()">
-
-<div class="poster">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-left">
-      <img src="assets/managing-partner.png" class="header-logo">
-      <div class="header-divider"></div>
-      <img src="assets/presentedby.png" class="header-logo">
+<body>
+  <main class="animation-poster" id="animationPoster" aria-label="Top five MVPs">
+    <div class="arena-wall" aria-hidden="true"></div>
+    <div class="arena-floor" aria-hidden="true"></div>
+    <div class="arena-platform" aria-hidden="true"></div>
+    <div class="spark-field" aria-hidden="true"></div>
+    <div class="light-ribbons" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
     </div>
+    <div class="hero-burst" aria-hidden="true"></div>
 
-    <div class="header-center">
-      <img src="assets/asia.png" class="asia-logo">
-      <h1 class="mvp-heading">MVP</h1>
-      <!-- <div class="mvp-sub-badge">RANKING</div> -->
-    </div>
-
-    <div class="header-right">
-      <!-- <img src="assets/platform-partner.png" class="header-logo-right"> -->
-    </div>
-  </div>
-
-  <!-- MVP CARDS SECTION -->
-  <div class="mvp-section">
-    <div class="mvp-cards-row">
-
-      <!-- #1 -->
-      <div class="mvp-card-wrap rank-1">
-        <div class="rank-badge">#1</div>
-        <div class="player-img-wrap">
-          <img src="assets/1.png" alt="1st" class="player-img">
+    <header class="animation-header">
+      <div class="event-brand">
+        <img class="event-emblem" src="assets/clash-preview.png" alt="Nonstop Clash Season 1">
+        <span>OFFICIAL SEASON 1</span>
+      </div>
+      <div class="title-plaque">
+        <span>MOST VALUABLE PLAYERS</span>
+        <h1>TOP 5 <strong>MVPs</strong></h1>
+      </div>
+      <div class="sponsor-logos" aria-label="Tournament sponsors">
+        <div class="sponsor-logo sponsor-playden">
+          <span>POWERED BY</span>
+          <img src="assets/playden-transparent.png" alt="Playden">
         </div>
-        <div class="mvp-card" id="mvp1">
-          <div class="card-info">
-            <div class="kills-line">KILLS: <span class="kills-val">0</span></div>
-            <div class="ign-line">IGN: <span class="ign-val">—</span></div>
-            <div class="team-line">TEAM NAME: <span class="team-val">—</span></div>
-          </div>
+        <div class="sponsor-logo sponsor-nonstop">
+          <span>CO-POWERED BY</span>
+          <img src="assets/nonstop.png" alt="Nonstop Gaming">
         </div>
       </div>
+    </header>
 
-      <!-- #2 -->
-      <div class="mvp-card-wrap rank-2">
-        <div class="rank-badge">#2</div>
-        <div class="player-img-wrap">
-          <img src="assets/2.png" alt="2nd" class="player-img">
-        </div>
-        <div class="mvp-card" id="mvp2">
-          <div class="card-info">
-            <div class="kills-line">KILLS: <span class="kills-val">0</span></div>
-            <div class="ign-line">IGN: <span class="ign-val">—</span></div>
-            <div class="team-line">TEAM NAME: <span class="team-val">—</span></div>
-          </div>
-        </div>
+    <section class="player-stage" aria-label="Top five players">
+      <div class="player-row" id="animatedMvpPlayers"></div>
+    </section>
+
+    <footer class="animation-footer" aria-label="Tournament ticker">
+      <div class="ticker-track">
+        <span>PLAY WITH PRIDE <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> <b>///</b> PLAY EXCLUSIVELY ON PLAYDEN APP <b>///</b> NONSTOP CLASH SEASON 1 <img class="ticker-clash-logo" src="assets/clash.png" alt=""> <b>///</b> NONSTOP GAMING <img class="ticker-nonstop-logo" src="assets/nonstop.png" alt=""> <b>///</b></span>
+        <span aria-hidden="true">PLAY WITH PRIDE <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> <b>///</b> PLAY EXCLUSIVELY ON PLAYDEN APP <b>///</b> NONSTOP CLASH SEASON 1 <img class="ticker-clash-logo" src="assets/clash.png" alt=""> <b>///</b> NONSTOP GAMING <img class="ticker-nonstop-logo" src="assets/nonstop.png" alt=""> <b>///</b></span>
       </div>
+    </footer>
+  </main>
 
-      <!-- #3 -->
-      <div class="mvp-card-wrap rank-3">
-        <div class="rank-badge">#3</div>
-        <div class="player-img-wrap">
-          <img src="assets/3.png" alt="3rd" class="player-img">
-        </div>
-        <div class="mvp-card" id="mvp3">
-          <div class="card-info">
-            <div class="kills-line">KILLS: <span class="kills-val">0</span></div>
-            <div class="ign-line">IGN: <span class="ign-val">—</span></div>
-            <div class="team-line">TEAM NAME: <span class="team-val">—</span></div>
-          </div>
-        </div>
-      </div>
+  <button class="mvp-download-button no-export" id="downloadMvpBtn" type="button">Download as PNG</button>
 
-    </div>
-  </div>
-
-  <!-- FOOTER STRIP -->
-  <!-- <div class="partner-strip"> -->
-
-    <!-- Dark wedge transition -->
-    <!-- <div class="partner-strip-divider"></div> -->
-
-    <!-- Tick marks before yellow panel -->
-    <!-- <div class="partner-strip-ticks">
-      <span></span>
-      <span></span>
-    </div> -->
-
-    <!-- Three dark sections wrapped together -->
-    <!-- <div class="partner-boxes">
-
-      <div class="partner-box">
-        <span>OPERATION PARTNER</span>
-        <img src="assets/managing-partner.png">
-      </div>
-
-      <div class="partner-box">
-        <span>POWERED BY</span>
-        <img src="assets/presentedby.png">
-      </div> -->
-
-      <!-- CO-POWERED: left-aligned so logo is always visible -->
-      <!-- <div class="partner-box co-powered">
-        <span>CO-POWERED BY</span>
-        <img src="assets/platform-partner.png">
-      </div>
-
-    </div> -->
-
-    <!-- Yellow brand panel -->
-    <!-- <div class="brand-box">
-      <img src="assets/ab.png" class="brand-logo">
-    </div> -->
-
-  </div>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="mvp.js"></script>
 </body>
 </html>

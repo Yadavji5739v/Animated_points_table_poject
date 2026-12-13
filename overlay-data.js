@@ -48,7 +48,6 @@ function ffGetSortedMVP() {
     return Object.values(data)
       .filter(player => player && player.name)
       .sort((a, b) => (b.kills || 0) - (a.kills || 0) || (a.bestTeamRank || 999) - (b.bestTeamRank || 999))
-      .slice(0, 5)
       .map(player => ({
         name: player.name,
         team: player.team || "—",

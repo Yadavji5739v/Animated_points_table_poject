@@ -6,10 +6,16 @@
   <link rel="stylesheet" href="standings.css">
   <link rel="stylesheet" href="premium-ui.css">
   <link rel="stylesheet" href="animated-bg.css">
+  <link rel="stylesheet" href="pointable-theme.css?v=15">
 </head>
-<body>
+<body class="pointable-theme">
 
 <div class="poster">
+  <div class="page-watermark" aria-hidden="true">
+    <span>PLAYDEN x NONSTOP</span>
+    <span>PLAYDEN x NONSTOP</span>
+    <span>PLAYDEN x NONSTOP</span>
+  </div>
   <div class="background">
     <div class="aurora"></div>
     <div class="fog"></div>
@@ -26,101 +32,143 @@
     <div class="corner-light br"></div>
   </div>
 
-  <!-- LEFT vertical text strip — single sentence rotated 90deg -->
-  <!-- <div class="side-text side-text-left">
-    <span>NG ESPORTS &nbsp;&bull;&nbsp; PRESENTS &nbsp;&bull;&nbsp; DOSTI &nbsp;&bull;&nbsp; RIVAL &nbsp;&bull;&nbsp; CUP</span>
-  </div> -->
-
-  <!-- RIGHT vertical text strip — single sentence rotated 90deg -->
-  <!-- <div class="side-text side-text-right">
-    <span>NG ESPORTS &nbsp;&bull;&nbsp; PRESENTS &nbsp;&bull;&nbsp; DOSTI &nbsp;&bull;&nbsp; RIVAL &nbsp;&bull;&nbsp; CUP</span>
-  </div> -->
-
- <!-- two logos positioned at top‑left like screenshot -->
-<div class="top-logos">
-  
-  <!-- Left Side (2 logos) -->
-  <div class="logo-left">
-    <img src="assets/arena.png" class="small-logo" alt="logo1">
-    <img src="assets/presentedby.png" class="small-logo1" alt="logo2">
+  <div class="side-text side-text-left" aria-hidden="true">
+    <span>/// NONSTOP CLASH SEASON 1 ///</span>
+  </div>
+  <div class="side-text side-text-right" aria-hidden="true">
+    <span>/// NONSTOP CLASH SEASON 1 ///</span>
   </div>
 
-  <!-- Center (Asia logo bigger) -->
-  <div class="logo-center">
-    <img src="assets/asia.png" class="center-logo" alt="asia">
+  <div class="parachute-accent" aria-hidden="true"></div>
+  <div class="weapon-mark weapon-left" aria-hidden="true"></div>
+  <div class="weapon-mark weapon-right" aria-hidden="true"></div>
+  <div class="gold-burst burst-left" aria-hidden="true"></div>
+  <div class="gold-burst burst-right" aria-hidden="true"></div>
+
+  <div class="top-logos">
+    <div class="logo-left">
+      <img src="assets/nonstop.png" class="small-logo" alt="Nonstop Gaming">
+    </div>
+    <div class="logo-right">
+      <img src="assets/playden-transparent.png" class="playden-mark" alt="Playden">
+      <img src="assets/clash-preview.png" class="tournament-mark" alt="Nonstop Clash Season 1">
+    </div>
   </div>
-
-  <!-- Right Side (1 logo) -->
-  <!-- <div class="logo-right">
-    <img src="assets/managing-partner.png" class="right-logo" alt="logo3">
-  </div> -->
-
-</div>
 
 <div class="header">
   <div class="standings-wrapper">
-    <!-- title removed, input becomes focal -->
-    <div class="standings-input">
-      <input type="text" id="userInput" class="user-input" placeholder="Write text here">
-    </div>
+    <input type="text" class="standings-title-ribbon" id="standingsRibbon" aria-label="Blue title bar text" autocomplete="off" spellcheck="false">
+    <h1 class="standings-main-title">
+      <input type="text" class="editable-title-word editable-overall" id="standingsOverall" aria-label="Overall title" value="OVERALL" autocomplete="off" spellcheck="false">
+      <input type="text" class="editable-title-word editable-standings" id="standingsLabel" aria-label="Standings title" value="STANDINGS" autocomplete="off" spellcheck="false">
+    </h1>
+    <input type="hidden" id="userInput" value="OVERALL STANDINGS" aria-label="Standings title">
   </div>
 </div>
 
   <!-- TABLE HEADER -->
   <div class="table-head">
-    <div class="th-rank">#</div>
-    <div class="th-team">TEAM NAME</div>
-    <div class="th-stat">PLAYED</div>
-    <div class="th-stat">WIN</div>
-    <div class="th-stat">POS.</div>
-    <div class="th-stat">ELIM.</div>
+    <div class="th-rank" aria-hidden="true"></div>
+    <div class="th-team" aria-hidden="true"></div>
+    <div class="th-stat">BOOYAH</div>
+    <div class="th-stat">ELIMS</div>
+    <div class="th-stat">P.POINT</div>
     <div class="th-stat">TOTAL</div>
   </div>
 
   <!-- TABLE -->
   <div id="tableBody"></div>
 
-  <!-- Buttons fixed at bottom of poster -->
-  <div class="download-wrapper no-export">
-    <button id="uploadMoreBtn" class="upload-btn" onclick="window.location.href='index.html';">
-      Upload More Files
-    </button>
-    <button id="downloadBtn" class="download-btn">Download</button>
-    <button id="resetBtn" class="reset-btn">
-      Reset
-    </button>
-  </div>
-
-  <!-- Footer Strip with Logos -->
-  <div class="footer-strip">
-    <div class="strip-section">
-      <div class="strip-text">
-        <span class="strip-label">POWERED BY</span><br> 
-        <span class="strip-label1">16 ARENA</span>
+  <div class="footer-strip" aria-label="Playden app links">
+    <div class="standings-footer-marquee" aria-hidden="true">
+      <div class="standings-footer-track">
+        <span>#Play Exclusively On PLAYDEN App 🏆</span>
       </div>
-      <img src="assets/arena.png" alt="" class="strip-logo1">
     </div>
-    <div class="strip-divider"></div>
-    <div class="strip-section">
-      <div class="strip-text">
-        <span class="strip-label">CO-POWERED BY</span><br>
-        <span class="strip-label1">NONSTOP GAMING</span>
+    <span class="standings-footer-separator" aria-hidden="true">///</span>
+    <div class="standings-store-badges">
+      <div class="google-play-badge" aria-label="Get it on Google Play">
+        <img src="assets/playstore.png" alt="">
+        <span><small>GET IT ON</small><strong>Google Play</strong></span>
       </div>
-      <img src="assets/nonstop.png" alt="" class="strip-logo">
-    </div>
-    <div class="strip-divider"></div>
-    <div class="strip-section">
-      <img src="assets/freefire_max.png" alt="Free Fire Max" class="strip-logo-large">
+      <img src="assets/appstore.jpg" alt="Download on the App Store">
     </div>
   </div>
 
 </div>
 
+<div class="download-wrapper no-export">
+  <button id="uploadMoreBtn" class="upload-btn" onclick="window.location.href='index.html';">
+    Upload More Files
+  </button>
+  <button id="downloadBtn" class="download-btn">Download</button>
+  <button id="resetBtn" class="reset-btn">Reset</button>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 <script src="supabase-config.js"></script>
-<script src="overlay-data.js"></script>
+<script src="overlay-data.js?v=2"></script>
 <script src="overlay-buttons.js"></script>
+<script>
+  const standingsPoster = document.querySelector(".poster");
+  const overallTitle = document.getElementById("standingsOverall");
+  const standingsLabel = document.getElementById("standingsLabel");
+  const ribbonInput = document.getElementById("standingsRibbon");
+  const titleInput = document.getElementById("userInput");
+  const titleStorageKeys = {
+    ribbon: "ff_standings_ribbon"
+  };
+
+  overallTitle.value = "OVERALL";
+  standingsLabel.value = "STANDINGS";
+  ribbonInput.value = localStorage.getItem(titleStorageKeys.ribbon) || "";
+
+  function fitTitleInput(input) {
+    const styles = getComputedStyle(input);
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    context.font = styles.font;
+    const letterSpacing = parseFloat(styles.letterSpacing) || 0;
+    const displayText = input.value.toUpperCase() || " ";
+    const textWidth = context.measureText(displayText).width;
+    input.style.width = `${Math.max(48, Math.ceil(textWidth + letterSpacing * Math.max(input.value.length - 1, 0) + 12))}px`;
+  }
+
+  function syncEditableTitle() {
+    const overall = overallTitle.value.trim();
+    const standings = standingsLabel.value.trim();
+    titleInput.value = [overall, standings].filter(Boolean).join(" ");
+  }
+
+  [overallTitle, standingsLabel].forEach((editableWord) => {
+    editableWord.addEventListener("input", () => {
+      fitTitleInput(editableWord);
+      syncEditableTitle();
+    });
+    editableWord.addEventListener("blur", () => fitTitleInput(editableWord));
+  });
+  fitTitleInput(overallTitle);
+  fitTitleInput(standingsLabel);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      fitTitleInput(overallTitle);
+      fitTitleInput(standingsLabel);
+    });
+  }
+  ribbonInput.addEventListener("input", () => {
+    localStorage.setItem(titleStorageKeys.ribbon, ribbonInput.value);
+  });
+  syncEditableTitle();
+
+  function fitStandingsPoster() {
+    const scale = Math.min(window.innerWidth / 1080, (window.innerHeight - 90) / 1350);
+    standingsPoster.style.transform = `scale(${Math.max(0, scale)})`;
+  }
+  fitStandingsPoster();
+  window.addEventListener("resize", fitStandingsPoster);
+</script>
 </body>
 </html>

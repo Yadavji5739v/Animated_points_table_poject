@@ -2,112 +2,92 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>FF Standings – Horizontal</title>
-  <link rel="stylesheet" href="bg.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FF Points Table – 18 Teams</title>
+  <link rel="stylesheet" href="ver.css">
   <link rel="stylesheet" href="premium-ui.css">
   <link rel="stylesheet" href="animated-bg.css">
+  <link rel="stylesheet" href="bg-theme.css?v=16">
 </head>
-<body>
+<body class="ver-theme bg-theme">
+  <main class="poster">
+    <div class="page-watermark" aria-hidden="true">
+      <span>PLAYDEN x NONSTOP</span>
+      <span>PLAYDEN x NONSTOP</span>
+      <span>PLAYDEN x NONSTOP</span>
+    </div>
+    <div class="ver-background" aria-hidden="true">
+      <div class="ver-plane"></div>
+      <div class="ver-spark spark-one"></div>
+      <div class="ver-spark spark-two"></div>
+    </div>
 
-<div class="poster horizontal">
-  <div class="background">
-    <div class="aurora"></div>
-    <div class="fog"></div>
-    <div class="streak"></div>
-    <div class="streak two"></div>
-    <div class="particles-bg"></div>
-    <div class="hex-bg"></div>
-    <div class="energy-frame"></div>
-    <div class="left-energy"></div>
-    <div class="right-energy"></div>
-    <div class="corner-light tl"></div>
-    <div class="corner-light tr"></div>
-    <div class="corner-light bl"></div>
-    <div class="corner-light br"></div>
-  </div>
-
-  <!-- HEADER -->
-  <div class="header">
-    <img src="assets/platform-partner.png" class="platform-logo">
-    <img src="assets/presentedby.png" class="ng-logo">
-    
-    
-    <div class="standings-wrapper">
-  <div class="standings-underline">
-    <input type="text" class="user-input" placeholder="ENTER TITLE">
-    <img src="assets/asia.png" class="asia-logo">
-  </div>
-
-  <div class="standings-box">STANDINGS</div>
-  
-</div>
-
-  </div>
-x
-  <!-- TABLES WRAPPER -->
-  <div class="tables-wrapper">
-
-    <!-- LEFT TABLE -->
-    <div class="table-block">
-      <div class="table-head">
-        <div>RANK</div>
-        <div>TEAM NAME</div>
-        <div><img src="assets/booyah.png" class="booyah"></div>
-        <div>GAMES</div>
-        <div>POS</div>
-        <div>ELIMS</div>
-        <div>TOTAL</div>
+    <header class="ver-header">
+      <img src="assets/playden-transparent.png" class="ver-logo ver-logo-playden" alt="Playden">
+      <div class="ver-center-stack">
+        <img src="assets/clash.png" class="ver-logo-center" alt="Nonstop Clash Season 1">
+        <div class="ver-title">
+          <div class="ver-title-row">
+            <input type="text" class="title-esports" value="OVERALL" aria-label="Main title">
+            <input type="text" class="title-phase" value="STANDINGS" aria-label="Subtitle">
+          </div>
+        </div>
       </div>
-      <div id="leftTable"></div>
-    </div>
+      <img src="assets/nonstop.png" class="ver-logo ver-logo-right" alt="Nonstop Gaming">
+    </header>
 
-    <!-- RIGHT TABLE -->
-    <div class="table-block">
-      <div class="table-head">
-        <div>RANK</div>
-        <div>TEAM NAME</div>
-        <div><img src="assets/booyah.png" class="booyah"></div>
-        <div>GAMES</div>
-        <div>POS</div>
-        <div>ELIMS</div>
-        <div>TOTAL</div>
+    <section class="tables-wrapper" aria-label="Team standings (up to 18 teams)">
+      <div class="table-col">
+        <div class="table-head">
+          <div class="head-spacer"></div>
+          <div>TEAM NAME</div>
+          <div>BOOYAH</div>
+          <div>ELIMS</div>
+          <div>P.POINT</div>
+          <div>TOTAL</div>
+        </div>
+        <div id="leftTable"></div>
       </div>
-      <div id="rightTable"></div>
-    </div>
+      <div class="table-col">
+        <div class="table-head">
+          <div class="head-spacer"></div>
+          <div>TEAM NAME</div>
+          <div>BOOYAH</div>
+          <div>ELIMS</div>
+          <div>P.POINT</div>
+          <div>TOTAL</div>
+        </div>
+        <div id="rightTable"></div>
+      </div>
+    </section>
 
-  </div>
+    <footer class="ver-footer" aria-hidden="true">
+      <div class="ver-footer-track">
+        <span>PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> ///</span>
+        <span aria-hidden="true">PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> ///</span>
+      </div>
+    </footer>
+  </main>
 
-  <!-- FOOTER -->
-  <!-- <div class="partner-strip">
-    <div class="partner-box">
-      <span>PRESENTED<br>BY</span>
-      <img src="assets/managing-partner.png">
-    </div>
-    <div class="partner-box">
-      <span>Co. PRESENTED<br>BY</span>
-      <img src="assets/presentedby.png">
-    </div>
-    <div class="partner-box">
-      <span>PLATFORM<br>PARTNER</span>
-      <img src="assets/platform-partner.png">
-    </div>
-  </div> -->
-
-  <!-- BUTTONS -->
-  <div class="download-wrapper no-export">
+  <div class="ver-controls download-wrapper no-export">
     <button id="uploadMoreBtn" class="upload-btn" onclick="window.location.href='index.html';">Upload More Files</button>
-    <button class="upload-btn" onclick="window.location.href='mvp.html';">Open MVP</button>
     <button id="downloadBtn" class="download-btn">Download PNG</button>
     <button id="resetBtn" class="reset-btn">Reset Standings</button>
   </div>
 
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="script.js"></script>
-<script src="supabase-config.js"></script>
-<script src="overlay-data.js"></script>
-<script src="overlay-buttons.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="overlay-data.js?v=2"></script>
+  <script src="script.js?v=2"></script>
+  <script>
+    const bgPoster = document.querySelector(".poster");
+    function fitBgPoster() {
+      const scale = Math.min(window.innerWidth / 1920, (window.innerHeight - 90) / 1080);
+      bgPoster.style.transform = `scale(${Math.max(0, scale)})`;
+    }
+    fitBgPoster();
+    window.addEventListener("resize", fitBgPoster);
+  </script>
 </body>
 </html>

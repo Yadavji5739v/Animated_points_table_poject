@@ -2,6 +2,74 @@ const STORAGE_KEY = "ff_teams_data";
 const OVERLAY_TITLE_KEY = "ff_overlay_title";
 const MAX_TEAMS = 12;
 
+(function setupBackToChoiceRedirect() {
+  const BACK_REDIRECT_KEY = "ff_back_to_b_ts";
+  const page = (window.location.pathname.split("/").pop() || "").toLowerCase();
+  const isStandingsView = page === "bg.html" || page === "standings.html" || page === "ver.html";
+  const isIndexPage = page === "index.html" || page === "";
+
+  if (isIndexPage) {
+    const checkRedirectToB = () => {
+      try {
+        const ts = parseInt(sessionStorage.getItem(BACK_REDIRECT_KEY) || "0", 10);
+        sessionStorage.removeItem(BACK_REDIRECT_KEY);
+        if (ts && Date.now() - ts < 3000) {
+          window.location.replace("b.html");
+        }
+      } catch (e) {}
+    };
+    checkRedirectToB();
+    window.addEventListener("pageshow", checkRedirectToB);
+    return;
+  }
+
+  if (!isStandingsView) return;
+
+  try {
+    sessionStorage.removeItem(BACK_REDIRECT_KEY);
+  } catch (e) {}
+
+  let explicitNav = false;
+  window.__ffMarkExplicitNav = () => { explicitNav = true; };
+
+  document.addEventListener("click", (ev) => {
+    if (ev.target && ev.target.closest(".upload-btn")) {
+      explicitNav = true;
+    }
+  }, true);
+
+  let gestureArmed = false;
+  const pushBackState = () => {
+    try {
+      history.pushState({ ffBackToB: true }, "", window.location.href);
+    } catch (e) {}
+  };
+
+  pushBackState();
+  const armOnGesture = () => {
+    if (gestureArmed) return;
+    gestureArmed = true;
+    pushBackState();
+  };
+  window.addEventListener("pointerdown", armOnGesture, { once: true, passive: true });
+  window.addEventListener("keydown", armOnGesture, { once: true, passive: true });
+
+  window.addEventListener("popstate", () => {
+    explicitNav = true;
+    try {
+      sessionStorage.removeItem(BACK_REDIRECT_KEY);
+    } catch (e) {}
+    window.location.replace("b.html");
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (explicitNav) return;
+    try {
+      sessionStorage.setItem(BACK_REDIRECT_KEY, String(Date.now()));
+    } catch (e) {}
+  });
+})();
+
 function loadOverlayTitleData() {
   try {
     return JSON.parse(localStorage.getItem(OVERLAY_TITLE_KEY) || "{}") || {};
@@ -24,7 +92,7 @@ function applyStoredTitleToInputs() {
   const ve = document.querySelector(".title-esports");
   const vp = document.querySelector(".title-phase");
 
-  if (ui && stored.main) {
+  if (ui && ui.type !== "hidden" && stored.main) {
     ui.value = stored.main;
   }
   if (ve && stored.main) {
@@ -148,14 +216,7 @@ async function proceed() {
     }
   }
 
-  const teamsData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-  const teamCount = Object.keys(teamsData).length;
-
-  if (teamCount > MAX_TEAMS) {
-    window.location.href = "bg.html";
-  } else {
-    window.location.href = "b.html";
-  }
+  window.location.href = "b.html";
 }
 
 function processMVP(text) {
@@ -223,7 +284,8 @@ function processLogAndStore(text) {
     console.warn("MVP parse failed", err);
   }
 
-  lines.forEach(line => {
+  lines.forEach(rawLine => {
+    const line = rawLine.trim();
     if (!line.startsWith("TeamName:")) return;
 
     const nameMatch = line.match(/TeamName:\s(.+?)\sRank/i);
@@ -311,10 +373,9 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="row">
           <div class="cell-rank">${i + 1}</div>
           <div class="cell-team">${t.name}</div>
-          <div class="cell-stat">${t.games}</div>
           <div class="cell-stat">${t.booyah || 0}</div>
-          <div class="cell-stat">${t.pos}</div>
           <div class="cell-stat">${t.kills}</div>
+          <div class="cell-stat">${t.pos}</div>
           <div class="cell-stat">${t.total}</div>
         </div>
       `;
@@ -322,8 +383,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =====================
-     VER VIEW (ver.html)
+     VER VIEW (ver.html) & 18-TEAM VIEW (bg.html)
   ===================== */
+  const renderVerRow = (t, rank, container, showBooyah = false) => {
+    const rowClass = rank === 1 ? "ver-row rank-first" : "ver-row";
+    const booyahCell = showBooyah ? `<div class="ver-stat">${t.booyah || 0}</div>` : "";
+    container.innerHTML += `
+      <div class="${rowClass}">
+        <div class="ver-rank"><span>${rank}</span></div>
+        <div class="ver-bar">
+          <div class="ver-team">${t.name}</div>
+          ${booyahCell}
+          <div class="ver-stat">${t.kills}</div>
+          <div class="ver-stat">${t.pos}</div>
+          <div class="ver-stat">${t.total}</div>
+        </div>
+      </div>
+    `;
+  };
+
   const verLeft = document.getElementById("verLeftTable");
   const verRight = document.getElementById("verRightTable");
 
@@ -335,27 +413,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const verLeftTeams = verTeams.slice(0, 6);
     const verRightTeams = verTeams.slice(6, 12);
 
-    const renderVerRow = (t, rank, container) => {
-      const rowClass = rank === 1 ? "ver-row rank-first" : "ver-row";
-      container.innerHTML += `
-        <div class="${rowClass}">
-          <div class="ver-rank"><span>${rank}</span></div>
-          <div class="ver-bar">
-            <div class="ver-team">${t.name}</div>
-            <div class="ver-stat">${t.pos}</div>
-            <div class="ver-stat">${t.kills}</div>
-            <div class="ver-stat">${t.total}</div>
-          </div>
-        </div>
-      `;
-    };
-
     verLeftTeams.forEach((t, i) => renderVerRow(t, i + 1, verLeft));
     verRightTeams.forEach((t, i) => renderVerRow(t, i + 7, verRight));
   }
 
   /* =====================
-     HORIZONTAL (bg.html)
+     HORIZONTAL 18 TEAMS (bg.html)
   ===================== */
   const left = document.getElementById("leftTable");
   const right = document.getElementById("rightTable");
@@ -365,29 +428,12 @@ document.addEventListener("DOMContentLoaded", () => {
     right.innerHTML = "";
 
     const safeTeams = teams.slice(0, 18);
+    const leftCount = Math.ceil(safeTeams.length / 2);
+    const leftTeams = safeTeams.slice(0, leftCount);
+    const rightTeams = safeTeams.slice(leftCount);
 
-const leftCount = Math.ceil(safeTeams.length / 2);
-const leftTeams = safeTeams.slice(0, leftCount);
-const rightTeams = safeTeams.slice(leftCount);
-
-    const render = (list, container, offset) => {
-      list.forEach((t, i) => {
-        container.innerHTML += `
-          <div class="row">
-            <div class="rank">${offset + i + 1}</div>
-            <div class="team">${t.name}</div>
-            <div class="cell">${t.booyah || 0}</div>
-            <div class="cell">${t.games}</div>
-            <div class="cell">${t.pos}</div>
-            <div class="cell">${t.kills}</div>
-            <div class="cell">${t.total}</div>
-          </div>
-        `;
-      });
-    };
-
-    render(leftTeams, left, 0);
-    render(rightTeams, right, leftTeams.length);
+    leftTeams.forEach((t, i) => renderVerRow(t, i + 1, left, true));
+    rightTeams.forEach((t, i) => renderVerRow(t, leftCount + i + 1, right, true));
   }
 
 
@@ -418,15 +464,74 @@ const rightTeams = safeTeams.slice(leftCount);
 /* ==============================
    DOWNLOAD IMAGE
 ============================== */
-function downloadImage() {
+function createDiagonalBgDataUrl(width, height, options = {}) {
+  const {
+    angleDeg = 130,
+    spacing = 18,
+    lineWidth = 2.2,
+    lineColor = "rgba(24, 67, 103, 0.095)",
+    radialHighlight = false
+  } = options;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width * 2;
+  canvas.height = height * 2;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(2, 2);
+
+  const rad = (angleDeg * Math.PI) / 180;
+  const gx = Math.sin(rad);
+  const gy = -Math.cos(rad);
+  const px = -gy;
+  const py = gx;
+
+  const diag = Math.hypot(width, height);
+  const cx = width / 2;
+  const cy = height / 2;
+
+  ctx.strokeStyle = lineColor;
+  ctx.lineWidth = lineWidth;
+  ctx.beginPath();
+  for (let d = -diag; d <= diag; d += spacing) {
+    const ox = cx + gx * d;
+    const oy = cy + gy * d;
+    ctx.moveTo(ox - px * diag, oy - py * diag);
+    ctx.lineTo(ox + px * diag, oy + py * diag);
+  }
+  ctx.stroke();
+
+  if (radialHighlight) {
+    const rx = width * 0.52;
+    const ry = height * 0.38;
+    const radius = Math.max(width, height) * 0.56;
+    const grad = ctx.createRadialGradient(rx, ry, 0, rx, ry, radius);
+    grad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+    grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  return canvas.toDataURL("image/png");
+}
+
+async function downloadImage() {
   const poster = document.querySelector(".poster");
   const elementsToHide = document.querySelectorAll(".no-export");
+  const originalPosterStyle = {
+    transform: poster.style.transform,
+    position: poster.style.position,
+    left: poster.style.left,
+    top: poster.style.top,
+    backgroundImage: poster.style.backgroundImage,
+    backgroundSize: poster.style.backgroundSize
+  };
+  const originalDisplays = Array.from(elementsToHide, element => element.style.display);
 
   // Hide buttons
   elementsToHide.forEach(el => el.style.display = "none");
 
   // 🔥 STEP 1: Replace inputs with text
-  const inputs = poster.querySelectorAll("input");
+  const inputs = poster.querySelectorAll('input:not([type="hidden"])');
   const inputReplacements = [];
 
   inputs.forEach(input => {
@@ -452,21 +557,54 @@ function downloadImage() {
     input.parentNode.replaceChild(span, input);
   });
 
-  // 🔥 STEP 2: Capture image
-  html2canvas(poster, { scale: 2 }).then(canvas => {
+  // Capture the full-resolution poster, not its viewport-scaled preview.
+  poster.style.transform = "none";
+  poster.style.position = "absolute";
+  poster.style.left = "0";
+  poster.style.top = "0";
+
+  // html2canvas drops CSS repeating-linear-gradient(130deg, ...); rasterize the
+  // diagonal lines onto a PNG background layer for standings/ver/bg exports.
+  const isStandingsTheme = document.body.classList.contains("pointable-theme");
+  const isVerOrBgTheme = document.body.classList.contains("ver-theme") || document.body.classList.contains("bg-theme");
+  if (isStandingsTheme || isVerOrBgTheme) {
+    const posterWidth = poster.offsetWidth || (isStandingsTheme ? 1080 : 1920);
+    const posterHeight = poster.offsetHeight || (isStandingsTheme ? 1350 : 1080);
+    const diagUrl = createDiagonalBgDataUrl(posterWidth, posterHeight, {
+      angleDeg: 130,
+      spacing: isStandingsTheme ? 18 : 19,
+      lineWidth: 2.2,
+      lineColor: isStandingsTheme ? "rgba(19, 63, 101, 0.11)" : "rgba(24, 67, 103, 0.095)",
+      radialHighlight: isStandingsTheme
+    });
+    const baseGrad = isStandingsTheme
+      ? "linear-gradient(180deg, #fbfdfe, #e7f1f5 76%, #f9fcfd)"
+      : "linear-gradient(180deg, #f8fbfc, #e8f2f5 72%, #f8fbfc)";
+    poster.style.backgroundImage = `url("${diagUrl}"), ${baseGrad}`;
+    poster.style.backgroundSize = "100% 100%";
+  }
+
+  try {
+    const canvas = await html2canvas(poster, {
+      scale: 2,
+      width: poster.offsetWidth,
+      height: poster.offsetHeight,
+      windowWidth: Math.max(window.innerWidth, poster.offsetWidth),
+      windowHeight: Math.max(window.innerHeight, poster.offsetHeight)
+    });
     const link = document.createElement("a");
     link.href = canvas.toDataURL("image/png");
     link.download = "ff-standings.png";
     link.click();
-
-    // 🔁 STEP 3: Restore inputs back
+  } finally {
     inputReplacements.forEach(item => {
       item.parent.replaceChild(item.input, item.span);
     });
-
-    // Show buttons again
-    elementsToHide.forEach(el => el.style.display = "flex");
-  });
+    Object.assign(poster.style, originalPosterStyle);
+    elementsToHide.forEach((element, index) => {
+      element.style.display = originalDisplays[index];
+    });
+  }
 }
 
 
@@ -489,21 +627,31 @@ async function resetStandings() {
   const confirmReset = confirm("Are you sure you want to reset all standings?");
   if (!confirmReset) return;
 
-  // Retrieve current session ID before clearing
-  let sessionId = null;
-  try {
-    const sessionObj = JSON.parse(localStorage.getItem("ff_live_session_v1") || "null");
-    if (sessionObj && sessionObj.id) sessionId = sessionObj.id;
-  } catch(e) {}
-
-  clearBroadcastState();
-
-  // Delete from Supabase cloud database
-  if (typeof sbDeleteOverlays === "function") {
-    try {
-      await sbDeleteOverlays(sessionId);
-    } catch(e) {}
+  if (typeof window.__ffMarkExplicitNav === "function") {
+    window.__ffMarkExplicitNav();
   }
 
+  if (typeof window.sbDeleteOverlays !== "function") {
+    console.error("Could not reset standings: the Supabase delete function is unavailable.");
+    alert("Could not reset standings completely. Please reload the page and try again.");
+    return;
+  }
+
+  let overlaysDeleted = false;
+  try {
+    overlaysDeleted = await window.sbDeleteOverlays();
+  } catch (error) {
+    console.error("Could not reset standings in Supabase.", error);
+    alert("Could not reset standings in the cloud. Check your connection and try again.");
+    return;
+  }
+
+  if (!overlaysDeleted) {
+    console.error("Could not reset standings: Supabase did not confirm overlay deletion.");
+    alert("Could not reset standings in the cloud. Check your connection and try again.");
+    return;
+  }
+
+  clearBroadcastState();
   window.location.href = "index.html";
 }

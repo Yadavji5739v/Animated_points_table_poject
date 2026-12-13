@@ -5,6 +5,8 @@
    ============================================================ */
 
 const FF_MVP_KEY = "ff_mvp_players";
+const SHOW_STAGE_EXTRA_MS = 4000;
+const TARGETED_PAGE_EXTENSION_MS = 3000;
 /* FF_OVERLAYS_KEY and FF_STORAGE_KEY come from overlay-data.js */
 
 // Stage tracking for keyboard navigation
@@ -47,8 +49,7 @@ function getMVPData() {
     if (ffShowPayload && Array.isArray(ffShowPayload.mvp) && ffShowPayload.mvp.length) {
       return ffShowPayload.mvp
         .filter(player => player && player.name)
-        .sort((a, b) => (b.kills || 0) - (a.kills || 0) || (a.bestTeamRank || 999) - (b.bestTeamRank || 999))
-        .slice(0, 5);
+        .sort((a, b) => (b.kills || 0) - (a.kills || 0) || (a.bestTeamRank || 999) - (b.bestTeamRank || 999));
     }
 
     // 1. Individual player data from ff_mvp_players
@@ -58,7 +59,7 @@ function getMVPData() {
       players.sort((a, b) =>
         (b.kills || 0) !== (a.kills || 0) ? (b.kills || 0) - (a.kills || 0) : (a.bestTeamRank || 999) - (b.bestTeamRank || 999)
       );
-      return players.slice(0, 5);
+      return players;
     }
 
     // 2. Fallback to team standings data if individual player entries are not in log
@@ -139,6 +140,31 @@ function getPointsTableUrl() {
     iframeParams.set("d", d);
   }
   return `live.html?${iframeParams.toString()}`;
+}
+
+function applyShowThemeToPointsFrame(frame) {
+  const applyTheme = () => {
+    const frameDocument = frame.contentDocument;
+    if (!frameDocument || !frameDocument.head) {
+      console.warn("[Show] Points table theme could not be applied: frame document is unavailable.");
+      return;
+    }
+    const nonstopLogo = frameDocument.querySelector(".sponsor-right .sponsor-logo");
+    if (nonstopLogo) {
+      nonstopLogo.src = new URL("assets/nonstop.png", frameDocument.URL).href;
+      nonstopLogo.alt = "Nonstop Gaming";
+    }
+    if (frameDocument.getElementById("show-live-theme")) return;
+
+    const themeLink = frameDocument.createElement("link");
+    themeLink.id = "show-live-theme";
+    themeLink.rel = "stylesheet";
+    themeLink.href = new URL("show-live-theme.css?v=20", window.location.href).href;
+    frameDocument.head.appendChild(themeLink);
+  };
+
+  frame.addEventListener("load", applyTheme);
+  applyTheme();
 }
 
 function refreshPointsTableFrame() {
@@ -373,43 +399,6 @@ async function loadShowFromSession() {
   return null;
 }
 
-/* ---- Boot Animation ---- */
-async function runBoot() {
-  const boot = document.getElementById("bootScreen");
-  const scan = document.getElementById("bootScan");
-  const bar = document.getElementById("bootBarFill");
-  const lines = ["bl1", "bl2", "bl3", "bl4"].map(id => document.getElementById(id));
-
-  boot.style.opacity = 1;
-  boot.style.pointerEvents = "none";
-
-  // scan line
-  scan.style.opacity = 1;
-  scan.style.transition = "top 1s linear";
-  scan.style.top = "0%";
-  await wait(50);
-  scan.style.top = "100%";
-
-  // boot lines appear
-  for (let i = 0; i < lines.length; i++) {
-    await wait(180);
-    lines[i].style.transition = "opacity 0.3s";
-    lines[i].style.opacity = 1;
-  }
-
-  // progress bar
-  let prog = 0;
-  const barInterval = setInterval(() => {
-    prog = Math.min(100, prog + Math.random() * 12 + 3);
-    bar.style.width = prog + "%";
-    if (prog >= 100) clearInterval(barInterval);
-  }, 60);
-  await wait(800);
-
-  await fadeOut(boot, 400);
-  boot.style.display = "none";
-}
-
 /* ---- HUD Corners ---- */
 function showHUD() {
   ["hc1", "hc2", "hc3", "hc4"].forEach(id => {
@@ -422,130 +411,44 @@ function hideHUD() {
   });
 }
 
-/* ---- Doors ---- */
-async function openDoors() {
-  const left = document.getElementById("doorLeft");
-  const right = document.getElementById("doorRight");
-  const seam = document.getElementById("doorSeam");
-
-  seam.style.transition = "opacity 0.2s";
-  seam.style.opacity = 1;
-  await wait(300);
-  left.style.transform = "translateX(-100%)";
-  right.style.transform = "translateX(100%)";
-  seam.style.opacity = 0;
-  await wait(1600);
+/* ---- Animated sponsor and tournament Intro ---- */
+async function runDoorIntro() {
+  const wrap = document.getElementById("doorIntro");
+  if (!wrap) return;
+  hideHUD();
+  wrap.classList.add("door-active");
+  await fadeIn(wrap, 250);
+  await wait(7000);
+  await fadeOut(wrap, 350);
+  wrap.style.display = "none";
+  showHUD();
 }
 
-async function closeDoors() {
-  const left = document.getElementById("doorLeft");
-  const right = document.getElementById("doorRight");
-  const seam = document.getElementById("doorSeam");
-
-  left.style.transform = "translateX(0)";
-  right.style.transform = "translateX(0)";
-  await wait(900);
-  seam.style.opacity = 1;
-  await wait(700);
-}
-
-/* ---- Energy Sweep ---- */
-async function runEnergySweep() {
-  const wrap = document.getElementById("energySweep");
-  const beam = document.getElementById("sweepBeam");
-
-  wrap.style.opacity = 1;
-  beam.style.transition = "transform 0.8s linear";
-  beam.style.transform = "rotate(30deg) translateX(-100%)";
-  await wait(50);
-  beam.style.transform = "rotate(30deg) translateX(200%)";
-
-  // spawn particles
-  for (let i = 0; i < 20; i++) {
-    const p = document.createElement("div");
-    p.className = "sweep-particle";
-    p.style.left = Math.random() * 100 + "%";
-    p.style.top = Math.random() * 100 + "%";
-    p.style.animationDelay = (Math.random() * 0.5) + "s";
-    wrap.appendChild(p);
-  }
-
-  await wait(900);
-  wrap.style.opacity = 0;
-}
-
-/* ---- Tournament Intro ---- */
-async function runTournamentIntro() {
-  const wrap = document.getElementById("tournamentIntro");
-  const leftPanel = document.querySelector(".ti-left-panel");
-  const rightPanel = document.querySelector(".ti-right-panel");
-  const centerContent = document.querySelector(".ti-center");
-  const badge = document.getElementById("tiBadge");
-  const title = document.getElementById("tiTitle");
-  const sub = document.getElementById("tiSub");
-  const topLogo = document.querySelector(".ti-top-logo-wrap");
-  const bottomLogo = document.querySelector(".ti-bottom-logo-wrap");
-  const socialIcons = document.querySelector(".ti-social-icons");
-
-  wrap.style.opacity = 1;
-  wrap.style.pointerEvents = "none";
-
-  // Animate side panels
-  leftPanel.style.transition = "opacity 0.8s, transform 0.8s";
-  leftPanel.style.opacity = 1;
-  leftPanel.style.transform = "translateX(0)";
-  
-  rightPanel.style.transition = "opacity 0.8s, transform 0.8s";
-  rightPanel.style.opacity = 1;
-  rightPanel.style.transform = "translateX(0)";
-  await wait(800);
-
-  // Animate center content
-  centerContent.style.transition = "opacity 0.8s, transform 0.8s";
-  centerContent.style.opacity = 1;
-  centerContent.style.transform = "scale(1)";
-  await wait(600);
-
-  // Animate top logo
-  topLogo.style.transition = "opacity 0.8s, transform 0.8s";
-  topLogo.style.opacity = 1;
-  topLogo.style.transform = "scale(1)";
-  await wait(700);
-
-  // Animate badge
-  badge.style.transition = "opacity 0.8s, transform 0.8s";
-  badge.style.opacity = 1;
-  badge.style.transform = "translateY(0)";
-  await wait(700);
-
-  // Animate title
-  title.style.transition = "opacity 1s, transform 1s";
-  title.style.opacity = 1;
-  title.style.transform = "scale(1)";
-  await wait(900);
-
-  // Animate subtitle
-  sub.style.transition = "opacity 0.8s, transform 0.8s";
-  sub.style.opacity = 1;
-  sub.style.transform = "translateY(0)";
-  await wait(700);
-
-  // Animate bottom logo
-  bottomLogo.style.transition = "opacity 0.8s, transform 0.8s";
-  bottomLogo.style.opacity = 1;
-  bottomLogo.style.transform = "scale(1)";
-  await wait(700);
-
-  // Animate social icons
-  socialIcons.style.transition = "opacity 0.8s, transform 0.8s";
-  socialIcons.style.opacity = 1;
-  socialIcons.style.transform = "translateY(0)";
-  await wait(4900);
-
-  await fadeOut(wrap, 500);
+async function runDropIntro() {
+  const wrap = document.getElementById("dropIntro");
+  hideHUD();
+  wrap.classList.add("drop-active");
+  await fadeIn(wrap, 300);
+  await wait(7500 + SHOW_STAGE_EXTRA_MS + TARGETED_PAGE_EXTENSION_MS);
+  await fadeOut(wrap, 450);
+  wrap.style.display = "none";
+  showHUD();
 }
 
 /* ---- MVP Reveal ---- */
+function addImageFallbacks(image, fallbackSources, onMissing) {
+  let fallbackIndex = 0;
+  image.addEventListener("error", () => {
+    if (fallbackIndex < fallbackSources.length) {
+      image.src = fallbackSources[fallbackIndex++];
+      return;
+    }
+
+    if (onMissing) onMissing();
+    image.remove();
+  });
+}
+
 function buildMVPCards(players) {
   const container = document.getElementById("mvpCardsContainer");
   if (!container) return;
@@ -553,14 +456,6 @@ function buildMVPCards(players) {
 
   const rankLabels = ["#1", "#2", "#3", "#4", "#5"];
   const rankClasses = ["rank-1", "rank-2", "rank-3", "rank-4", "rank-5"];
-  const playerImgs = [
-    "..assets\1.png",
-    "..\assets\2.png",
-    "..\assets\3.png",
-    "..\assets\4.png",
-    "../Points_Table_Project\assets\5.png"
-  ];
-  const localImgs = ["assets/1.png", "assets/2.png", "assets/3.png", "assets/4.png", "assets/5.png"];
 
   let list = Array.isArray(players) && players.length ? players : getMVPData();
   if (!list || !list.length) {
@@ -579,8 +474,7 @@ function buildMVPCards(players) {
     wrap.innerHTML = `
       <div class="rank-badge">${rankLabels[i]}</div>
       <div class="player-img-wrap">
-        <img class="player-img" src="${playerImgs[i]}"
-          onerror="this.src='${localImgs[i]}'" alt="player">
+        <img class="player-img" src="assets/placeholder.png" alt="player">
       </div>
       <div class="mvp-card">
         <div class="card-info">
@@ -634,90 +528,286 @@ function runMVPReveal(players) {
     }
 
     wrap.onclick = finish;
-    setTimeout(finish, 10000);
+    setTimeout(finish, 7000 + SHOW_STAGE_EXTRA_MS);
   });
 }
 
+async function runMVPAnimation(players) {
+  const overlay = document.getElementById("mvpAnimationOverlay");
+  const frame = document.getElementById("mvpAnimationFrame");
+  if (!overlay || !frame) {
+    console.error("Could not show the MVP animation: its overlay is missing.");
+    return;
+  }
+
+  const rankedPlayers = (Array.isArray(players) ? players : [])
+    .filter(player => player && player.name)
+    .sort((a, b) =>
+      (Number(b.kills) || 0) - (Number(a.kills) || 0) ||
+      (Number(a.bestTeamRank) || 999) - (Number(b.bestTeamRank) || 999)
+    )
+    .slice(0, 5);
+  const animationUrl = new URL("mvp_animation.html", window.location.href);
+  animationUrl.searchParams.set("players", JSON.stringify(rankedPlayers));
+
+  const frameLoaded = new Promise((resolve, reject) => {
+    frame.onload = resolve;
+    frame.onerror = () => reject(new Error("The MVP animation page failed to load."));
+  });
+  frame.src = animationUrl.href;
+
+  try {
+    await frameLoaded;
+  } catch (error) {
+    console.error("Could not load the MVP animation.", error);
+    frame.src = "about:blank";
+    return;
+  }
+
+  overlay.setAttribute("aria-hidden", "false");
+  overlay.classList.add("is-visible");
+  await wait(17_000);
+  overlay.classList.remove("is-visible");
+  overlay.setAttribute("aria-hidden", "true");
+  await wait(350);
+  frame.src = "about:blank";
+}
+
 /* ---- Winner Reveal ---- */
+let ffStopWinnerCanvas = null;
+let ffWinnerAutoTimer = null;
+
 function spawnWinnerParticles() {
   const container = document.getElementById("winnerParticles");
+  if (!container) return;
   container.innerHTML = "";
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 45; i++) {
     const p = document.createElement("div");
     p.className = "w-particle";
-    p.style.left = Math.random() * 100 + "%";
-    p.style.top = (50 + Math.random() * 50) + "%";
-    p.style.width = p.style.height = (2 + Math.random() * 4) + "px";
-    p.style.animationDelay = (Math.random() * 2) + "s";
-    p.style.animationDuration = (1.5 + Math.random() * 1.5) + "s";
+    p.style.left = (Math.random() * 100) + "%";
+    p.style.top = (25 + Math.random() * 72) + "%";
+    const size = 3 + Math.random() * 6;
+    p.style.width = size + "px";
+    p.style.height = size + "px";
+    p.style.animationDelay = (Math.random() * 2.5) + "s";
+    p.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
     container.appendChild(p);
   }
 }
 
-function runCameraShake() {
-  const el = document.getElementById("winnerReveal");
-  const keyframes = [
-    { transform: "translate(0,0)" }, { transform: "translate(-5px,3px)" },
-    { transform: "translate(5px,-3px)" }, { transform: "translate(-4px,-4px)" },
-    { transform: "translate(4px,4px)" }, { transform: "translate(0,0)" }
-  ];
-  el.animate(keyframes, { duration: 400, iterations: 3 });
+function runWinnerLightningAndSparks(canvas) {
+  if (!canvas) return () => {};
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let active = true;
+  let rafId = 0;
+  const startTime = performance.now();
+  const sparks = [];
+
+  function addSpark(x, y, color) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1.5 + Math.random() * 4.5;
+    sparks.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 0.8,
+      life: 1,
+      decay: 0.018 + Math.random() * 0.02,
+      size: 1.5 + Math.random() * 2.5,
+      color
+    });
+  }
+
+  function drawBolt(x1, y1, x2, y2, displace, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 16;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    const segments = 9;
+    for (let i = 1; i < segments; i++) {
+      const t = i / segments;
+      const nx = x1 + (x2 - x1) * t + (Math.random() - 0.5) * displace;
+      const ny = y1 + (y2 - y1) * t + (Math.random() - 0.5) * displace * 0.55;
+      ctx.lineTo(nx, ny);
+    }
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function tick(now) {
+    if (!active && !sparks.length) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    const elapsed = now - startTime;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Golden lightning surge around #winnerPrizeBox (matches 00:05 in video.mp4)
+    if (active && elapsed >= 3150 && elapsed <= 4900) {
+      const box = document.getElementById("winnerPrizeBox");
+      if (box) {
+        const rect = box.getBoundingClientRect();
+        if (rect.width > 0 && Math.random() < 0.65) {
+          const yMid = rect.top + rect.height * (0.2 + Math.random() * 0.6);
+          drawBolt(rect.left - 30, yMid, rect.right + 30, yMid + (Math.random() - 0.5) * 26, 26, "#ffd447");
+          if (Math.random() < 0.5) {
+            drawBolt(rect.left + 10, rect.top, rect.right - 10, rect.bottom, 18, "#fff7cc");
+          }
+          for (let s = 0; s < 4; s++) {
+            addSpark(
+              rect.left + Math.random() * rect.width,
+              rect.top + Math.random() * rect.height,
+              Math.random() < 0.7 ? "#ffd447" : "#ffffff"
+            );
+          }
+        }
+      }
+    }
+
+    // Subtle ambient blue & gold sparks throughout the winner reveal
+    if (active && elapsed > 1200 && Math.random() < 0.35) {
+      addSpark(
+        Math.random() * canvas.width,
+        canvas.height * (0.25 + Math.random() * 0.65),
+        Math.random() < 0.25 ? "#ed8500" : "#1355a0"
+      );
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.life -= sp.decay;
+      if (sp.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = sp.life;
+      ctx.fillStyle = sp.color;
+      ctx.shadowColor = sp.color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  rafId = requestAnimationFrame(tick);
+  return () => {
+    active = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+}
+
+function buildWinnerLineup(players, teamName) {
+  const container = document.getElementById("winnerLineup");
+  if (!container) return;
+
+  const normalizedTeamName = (teamName || "").trim().toLowerCase();
+  const teamRoster = Array.isArray(players)
+    ? players.filter(player => player && player.name && (player.team || "").trim().toLowerCase() === normalizedTeamName)
+    : [];
+  const roster = (teamRoster.length ? teamRoster : (players || [])).slice(0, 4);
+
+  container.replaceChildren();
+  for (let index = 0; index < 4; index++) {
+    const player = roster[index] || { name: `PLAYER ${index + 1}` };
+    const card = document.createElement("div");
+    card.className = "champion-player";
+
+    const art = document.createElement("div");
+    art.className = "champion-player-art";
+
+    const placeholder = document.createElement("span");
+    placeholder.className = "champion-player-placeholder";
+    placeholder.textContent = (player.name || `P${index + 1}`).trim().charAt(0).toUpperCase();
+    placeholder.setAttribute("aria-hidden", "true");
+
+    const image = document.createElement("img");
+    image.alt = player.name || `Player ${index + 1}`;
+    addImageFallbacks(image, [], () => art.classList.add("is-missing"));
+    image.src = "assets/placeholder.png";
+
+    const tag = document.createElement("div");
+    tag.className = "champion-player-tag";
+    tag.textContent = player.name || `PLAYER ${index + 1}`;
+
+    art.append(placeholder, image);
+    card.append(art, tag);
+    container.appendChild(card);
+  }
 }
 
 function runWinnerReveal(teamName) {
   return new Promise(async resolve => {
     const wrap = document.getElementById("winnerReveal");
-    const trophy = document.getElementById("winnerTrophy");
     const label = document.getElementById("winnerLabel");
     const team = document.getElementById("winnerTeamName");
-    const fire1 = document.getElementById("wFire1");
-    const fire2 = document.getElementById("wFire2");
+
+    if (!wrap || !team) {
+      resolve();
+      return;
+    }
+
+    if (typeof ffStopWinnerCanvas === "function") {
+      ffStopWinnerCanvas();
+      ffStopWinnerCanvas = null;
+    }
 
     const winnerName = teamName || ffChampionTeamName || "CHAMPION";
+    buildWinnerLineup(ffMvpPlayers, winnerName);
     if (label) label.textContent = "TABLE TOPPERS";
     team.textContent = winnerName;
+
+    // Restart CSS keyframe sequence cleanly on replay
+    wrap.classList.remove("winner-reveal-active");
+    void wrap.offsetWidth;
+
+    hideHUD();
+
+    wrap.classList.add("winner-reveal-active");
     wrap.style.opacity = 1;
     wrap.style.pointerEvents = "none";
 
     spawnWinnerParticles();
-
-    await wait(200);
-    trophy.style.transition = "opacity 0.5s, transform 0.8s cubic-bezier(.2,0,.2,1.6)";
-    trophy.style.opacity = 1; trophy.style.transform = "scale(1) rotate(0)";
-    await wait(700);
-
-    runCameraShake();
-
-    fire1.style.transition = fire2.style.transition = "opacity 0.3s";
-    fire1.style.opacity = 1; fire2.style.opacity = 1;
-    await wait(300);
-
-    label.style.transition = "opacity 0.5s";
-    label.style.opacity = 1;
-    await wait(400);
-
-    team.style.transition = "opacity 0.5s, transform 0.5s";
-    team.style.opacity = 1; team.style.transform = "translateY(0)";
-
     const fireCanvas = document.getElementById("winnerCanvas");
-    runFireworks(fireCanvas);
+    ffStopWinnerCanvas = runWinnerLightningAndSparks(fireCanvas);
 
+    await wait(900);
     wrap.style.pointerEvents = "all";
 
     let done = false;
     const finish = async () => {
       if (done) return;
       done = true;
-      clearTimeout(autoTimer);
+      clearTimeout(ffWinnerAutoTimer);
+      ffWinnerAutoTimer = null;
       wrap.style.pointerEvents = "none";
-      await fadeOut(wrap, 400);
-      if (!ffPointsTableShown) {
-        await runPointsTable();
+      if (typeof ffStopWinnerCanvas === "function") {
+        ffStopWinnerCanvas();
+        ffStopWinnerCanvas = null;
       }
+      await fadeOut(wrap, 450);
+      wrap.classList.remove("winner-reveal-active");
+      showHUD();
+      await runPointsTable(() => fadeOut(wrap, 500));
       resolve();
     };
 
-    let autoTimer = setTimeout(finish, 5000);
+    clearTimeout(ffWinnerAutoTimer);
+    ffWinnerAutoTimer = setTimeout(finish, 8500 + SHOW_STAGE_EXTRA_MS + TARGETED_PAGE_EXTENSION_MS);
     wrap.onclick = finish;
   });
 }
@@ -726,7 +816,7 @@ function runWinnerReveal(teamName) {
 function runFireworks(canvas) {
   const ctx = canvas.getContext("2d");
   canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-  const colors = ["#39ff14", "#ffd700", "#fff", "#00ff88", "#ff6a00", "#ff0088"];
+  const colors = ["#20ddff", "#ffd447", "#fff", "#1676ff", "#ff6a00", "#ff3f7f"];
   let particles = [];
 
   function burst(x, y) {
@@ -750,8 +840,7 @@ function runFireworks(canvas) {
   }, 600);
 
   function tick() {
-    ctx.fillStyle = "rgba(0,0,0,0.15)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     particles = particles.filter(p => p.life > 0);
     particles.forEach(p => {
       p.x += p.vx; p.y += p.vy;
@@ -808,7 +897,7 @@ function runCelebration(teamName, mvpPlayer) {
 
     if (btn) btn.onclick = finish;
     wrap.onclick = finish;
-    setTimeout(finish, 5000);
+    setTimeout(finish, 4000 + SHOW_STAGE_EXTRA_MS);
   });
 }
 
@@ -825,8 +914,11 @@ async function runTransitionWipe() {
 }
 
 /* ---- Points Table ---- */
-async function runPointsTable() {
-  if (ffPointsTableShown) return;
+async function runPointsTable(onTableShown) {
+  if (ffPointsTableShown) {
+    if (onTableShown) await onTableShown();
+    return;
+  }
   ffPointsTableShown = true;
 
   const wrap = document.getElementById("pointsTableWrap");
@@ -834,6 +926,8 @@ async function runPointsTable() {
   const footer = document.getElementById("ptFooter");
 
   if (!wrap) return;
+  const showFooter = document.getElementById("showFooter");
+  if (showFooter) showFooter.classList.add("points-table-playing");
 
   // iframe src is set on page load (see DOMContentLoaded) with ?d= payload for OBS
 
@@ -843,20 +937,26 @@ async function runPointsTable() {
 
   await runTransitionWipe();
 
+  const frame = document.getElementById("pointsTableFrame");
+  if (frame && frame.contentWindow && typeof frame.contentWindow.ffReplay === "function") {
+    frame.contentWindow.ffReplay();
+  } else {
+    console.warn("[Show] Points table entrance could not be replayed: iframe is not ready.");
+  }
+
   await fadeIn(wrap, 800);
   await wait(1500); // Give iframe time to load and render
   if (header) header.style.opacity = 1;
   await wait(300);
   if (footer) footer.style.opacity = 1;
+  if (onTableShown) await onTableShown();
   
   // Display points table for 60 seconds then stay on screen
-  await wait(60000);
+  await wait(45000 + SHOW_STAGE_EXTRA_MS);
 }
 
 /* ============================================================
-   KEYBOARD & NAVIGATION CONTROLS
-   Click handlers for visible stage buttons by simulating click
-   on whichever "next" button is currently visible.
+   KEYBOARD & REMOTE NAVIGATION CONTROLS
    ============================================================ */
 
 function handleNextStage() {
@@ -870,8 +970,9 @@ function handleNextStage() {
 
   if (celebNext && parseFloat(getComputedStyle(celebration).opacity || "0") > 0) {
     celebNext.click();
-  } else if (tableBtn && parseFloat(getComputedStyle(winner).opacity || "0") > 0) {
-    tableBtn.click();
+  } else if (winner && parseFloat(getComputedStyle(winner).opacity || "0") > 0) {
+    if (tableBtn) tableBtn.click();
+    else winner.click();
   } else if (mvpBtn && parseFloat(getComputedStyle(mvp).opacity || "0") > 0) {
     mvpBtn.click();
   }
@@ -884,7 +985,11 @@ function handlePrevStage() {
   const mvp = document.getElementById("mvpReveal");
 
   if (pointsWrap && parseFloat(getComputedStyle(pointsWrap).opacity || "0") > 0) {
-    fadeOut(pointsWrap, 400).then(() => runWinnerReveal(ffChampionTeamName));
+    fadeOut(pointsWrap, 400).then(() => {
+      const footer = document.getElementById("showFooter");
+      if (footer) footer.classList.remove("points-table-playing");
+      return runWinnerReveal(ffChampionTeamName);
+    });
     return;
   }
 
@@ -894,9 +999,17 @@ function handlePrevStage() {
   }
 
   if (winner && parseFloat(getComputedStyle(winner).opacity || "0") > 0) {
-    if (ffMatchSixMilestone) {
-      fadeOut(winner, 400).then(() => runMVPReveal(ffMvpPlayers));
+    clearTimeout(ffWinnerAutoTimer);
+    ffWinnerAutoTimer = null;
+    if (typeof ffStopWinnerCanvas === "function") {
+      ffStopWinnerCanvas();
+      ffStopWinnerCanvas = null;
     }
+    showHUD();
+    fadeOut(winner, 400).then(() => {
+      winner.classList.remove("winner-reveal-active");
+      return runMVPAnimation(ffMvpPlayers);
+    });
     return;
   }
 
@@ -907,13 +1020,9 @@ function handlePrevStage() {
 }
 
 function setupKeyboardNavigation() {
-  const nextNavBtn = document.getElementById("showNextNavBtn");
-  const prevNavBtn = document.getElementById("showPrevNavBtn");
   const ffNextBtn = document.getElementById("ffShowNextBtn");
   const ffPrevBtn = document.getElementById("ffShowPrevBtn");
 
-  if (nextNavBtn) nextNavBtn.onclick = handleNextStage;
-  if (prevNavBtn) prevNavBtn.onclick = handlePrevStage;
   if (ffNextBtn) ffNextBtn.onclick = handleNextStage;
   if (ffPrevBtn) ffPrevBtn.onclick = handlePrevStage;
 
@@ -942,12 +1051,8 @@ async function runShow() {
   const champion = getChampionTeam();
   if (champion) ffChampionTeamName = champion.n;
 
-  // Stage 1: Black screen (0.5s)
-  await wait(500);
-
-  // Stage 2: System Boot (1s)
+  // Skip the mapping/boot screen and start directly with the show intro.
   document.getElementById("fadeOverlay").style.opacity = 0;
-  await runBoot();
 
   // Animated background fades in
   const bg = document.getElementById("animBg");
@@ -955,21 +1060,16 @@ async function runShow() {
   bg.style.opacity = 1;
   showHUD();
 
-  await openDoors();
-  await runEnergySweep();
+  await runDoorIntro();
+  await runDropIntro();
 
-  // Stage 5: Tournament Intro (must stay first)
-  await runTournamentIntro();
+  // Show the animated top-five MVP scene before the Table Toppers reveal.
+  await runMVPAnimation(ffMvpPlayers);
 
-  // Stage 6: MVP Reveal — only when total match count is a multiple of 6
-  if (ffMatchSixMilestone) {
-    await runMVPReveal(ffMvpPlayers);
-  }
-
-  // Stage 7: Champion reveal
+  // Stage 5: Champion reveal
   await runWinnerReveal(ffChampionTeamName);
 
-  // Stage 8: Points table
+  // Stage 6: Points table
   await runPointsTable();
 }
 
@@ -981,11 +1081,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Preload points table iframe with encoded data params
     const frame = document.getElementById("pointsTableFrame");
-    if (frame) frame.src = getPointsTableUrl();
+    if (frame) {
+      applyShowThemeToPointsFrame(frame);
+      frame.src = getPointsTableUrl();
+    }
     setupShowLiveRefresh();
 
     setupKeyboardNavigation();
-    runShow();
+    runShow().catch(err => {
+      console.error("Show sequence failed:", err);
+    });
   } catch (err) {
     console.error("Show failed to start:", err);
     const fade = document.getElementById("fadeOverlay");

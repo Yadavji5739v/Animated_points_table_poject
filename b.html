@@ -16,16 +16,20 @@
 
       <div class="choice-buttons">
 
-        <button class="choice-btn horizontal" onclick="window.location.href='ver.html'">
+        <button id="horizontalViewBtn" class="choice-btn horizontal" onclick="window.location.href='ver.html'">
           <span class="btn-icon">⬛⬛⬛</span>
           <span class="btn-label">HORIZONTAL VIEW</span>
           <span class="btn-desc">Wide landscape layout</span>
         </button>
 
-        <button class="choice-btn vertical" onclick="window.location.href='standings.html'">
+        <button id="verticalViewBtn" class="choice-btn vertical" onclick="window.location.href='standings.html'">
           <span class="btn-icon">▬<br>▬<br>▬</span>
           <span class="btn-label">VERTICAL VIEW</span>
           <span class="btn-desc">Tall portrait layout</span>
+        </button>
+
+        <button id="openMvpBtn" class="choice-btn mvp" onclick="window.location.href='mvp.html'">
+          <span class="btn-label">MVP</span>
         </button>
 
       </div>
@@ -40,11 +44,26 @@
       </div>
       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
       <script src="supabase-config.js"></script>
-      <script src="overlay-data.js"></script>
+      <script src="overlay-data.js?v=2"></script>
       <script>
         document.addEventListener("DOMContentLoaded", () => {
           const openBtn = document.getElementById("openLiveBtn");
           const copyBtn = document.getElementById("copyLinkBtn");
+          const horizontalViewBtn = document.getElementById("horizontalViewBtn");
+          const verticalViewBtn = document.getElementById("verticalViewBtn");
+
+          try {
+            const teamsData = JSON.parse(localStorage.getItem("ff_teams_data") || "{}");
+            const teamCount = teamsData && typeof teamsData === "object" ? Object.keys(teamsData).length : 0;
+            if (teamCount > 12) {
+              horizontalViewBtn.hidden = true;
+              verticalViewBtn.onclick = () => {
+                window.location.href = "bg.html";
+              };
+            }
+          } catch (error) {
+            console.error("Could not determine the team count for view selection.", error);
+          }
 
           function ensureOverlay() {
             const result = window.ffGenerateOverlay ? window.ffGenerateOverlay() : null;
@@ -109,6 +128,6 @@
 
   </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

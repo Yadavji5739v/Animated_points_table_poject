@@ -4,7 +4,7 @@ const MVP_KEY = "ff_mvp_players";
    SCALE POSTER TO FIT SCREEN — always perfect 16:9, no stretching
 ========================== */
 function scalePoster() {
-  const poster = document.querySelector(".poster");
+  const poster = document.getElementById("animationPoster");
   if (!poster) return;
   const scale = Math.min(
     window.innerWidth  / 1920,
@@ -84,76 +84,120 @@ function processMVP(text) {
 function loadMVP() {
   scalePoster();
 
+  const container = document.getElementById("animatedMvpPlayers");
+  if (!container) return;
+
   const data = JSON.parse(localStorage.getItem(MVP_KEY) || "{}");
-  if (!data || Object.keys(data).length === 0) {
-    fillCard("mvp1", { name: "NO DATA", team: "UPLOAD A LOG", kills: 0 });
-    fillCard("mvp2", { name: "NO DATA", team: "UPLOAD A LOG", kills: 0 });
-    fillCard("mvp3", { name: "NO DATA", team: "UPLOAD A LOG", kills: 0 });
+  const players = Object.values(data || {})
+    .filter(player => player && player.name)
+    .sort((a, b) =>
+      (Number(b.kills) || 0) - (Number(a.kills) || 0) ||
+      (Number(a.bestTeamRank) || 999) - (Number(b.bestTeamRank) || 999)
+    );
+
+  const revealDelays = { 5: "0s", 4: "2s", 3: "4s", 2: "6s", 1: "11.5s" };
+  const cards = [5, 4, 3, 2, 1].map(rank => {
+    const player = players[rank - 1] || {
+      name: `PLAYER ${rank}`,
+      team: "TEAM",
+      kills: 0
+    };
+    const card = document.createElement("article");
+    card.className = `animated-player rank-${rank}`;
+    card.style.setProperty("--reveal-delay", revealDelays[rank]);
+
+    const portraitFrame = document.createElement("div");
+    portraitFrame.className = "portrait-frame";
+
+    const portrait = document.createElement("img");
+    portrait.className = "player-portrait";
+    portrait.src = "assets/placeholder.png";
+    portrait.alt = `${player.name} character portrait`;
+
+    const rankMarker = document.createElement("span");
+    rankMarker.className = "player-rank";
+    rankMarker.textContent = `#${rank}`;
+    portraitFrame.append(portrait, rankMarker);
+
+    const info = document.createElement("div");
+    info.className = "player-info";
+
+    const name = document.createElement("h2");
+    name.className = "player-name";
+    name.textContent = player.name;
+
+    const team = document.createElement("div");
+    team.className = "player-team";
+    team.textContent = player.team || "TEAM";
+
+    const stats = document.createElement("div");
+    stats.className = "player-stats";
+    const kills = document.createElement("strong");
+    kills.textContent = `${Number(player.kills) || 0} KILLS`;
+    stats.append(kills);
+
+    info.append(name, team, stats);
+    card.append(portraitFrame, info);
+    return card;
+  });
+  container.replaceChildren(...cards);
+}
+
+async function downloadMVP() {
+  const poster = document.getElementById("animationPoster");
+  const button = document.getElementById("downloadMvpBtn");
+  if (!poster || typeof window.html2canvas !== "function") {
+    const error = new Error("The MVP poster or PNG renderer is unavailable.");
+    console.error("Could not export the MVP poster.", error);
+    alert("Could not prepare the MVP PNG. Please reload the page and try again.");
     return;
   }
 
-  const players = Object.values(data);
-  players.sort((a, b) => b.kills !== a.kills ? b.kills - a.kills : a.bestTeamRank - b.bestTeamRank);
+  const exportPoster = poster.cloneNode(true);
+  exportPoster.removeAttribute("id");
+  exportPoster.classList.add("is-exporting");
+  Object.assign(exportPoster.style, {
+    transform: "none",
+    position: "fixed",
+    left: "0",
+    top: "0",
+    zIndex: "9999",
+    margin: "0"
+  });
 
-  const [first, second, third] = players;
-  if (first) fillCard("mvp1", first);
-  if (second) fillCard("mvp2", second);
-  if (third) fillCard("mvp3", third);
-}
+  const originalBodyOverflow = document.body.style.overflow;
+  const originalButtonVisibility = button ? button.style.visibility : "";
+  document.body.style.overflow = "hidden";
+  if (button) button.style.visibility = "hidden";
+  document.body.appendChild(exportPoster);
 
-/* =====================================================
-   FILL CARD
-===================================================== */
-function fillCard(id, player) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.innerHTML = `
-    <div class="card-info">
-      <div class="kills-line">KILLS: <span class="kills-val">${player.kills}</span></div>
-      <div class="ign-line">IGN: <span class="ign-val">${player.name}</span></div>
-      <div class="team-line">TEAM NAME: <span class="team-val">${player.team}</span></div>
-    </div>
-  `;
-}
-
-/* =====================================================
-   DOWNLOAD — captures the real 1920x1080 poster directly
-   by temporarily removing the scale transform
-===================================================== */
-function downloadMVP() {
-  const poster       = document.querySelector(".poster");
-  const hideElements = document.querySelectorAll(".no-export");
-  if (!poster) return;
-
-  // Step 1: remove scale so html2canvas sees real 1920x1080 pixels
-  poster.style.transform = "none";
-  hideElements.forEach(el => el.style.visibility = "hidden");
-
-  // Step 2: capture at exactly 1920x1080 (scale:1 = 1px per px)
-  html2canvas(poster, {
-    scale: 1,
-    useCORS: true,
-    allowTaint: true,
-    backgroundColor: null,
-    width: 1920,
-    height: 1080,
-    x: 0,
-    y: 0
-  }).then(canvas => {
-    const link    = document.createElement("a");
-    link.href     = canvas.toDataURL("image/png");
+  try {
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const canvas = await window.html2canvas(exportPoster, {
+      scale: 1,
+      useCORS: true,
+      backgroundColor: "#f3ead8",
+      width: 1920,
+      height: 1080,
+      windowWidth: 1920,
+      windowHeight: 1080
+    });
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL("image/png");
     link.download = "match-mvp.png";
     link.click();
-  }).finally(() => {
-    // Step 3: restore scale
-    scalePoster();
-    hideElements.forEach(el => el.style.visibility = "");
-  });
+  } catch (error) {
+    console.error("Could not export the MVP poster.", error);
+    alert("Could not download the MVP PNG. Please try again.");
+  } finally {
+    exportPoster.remove();
+    document.body.style.overflow = originalBodyOverflow;
+    if (button) button.style.visibility = originalButtonVisibility;
+  }
 }
 
-/* =====================================================
-   NAVIGATION & RESET
-===================================================== */
 document.addEventListener("DOMContentLoaded", () => {
   loadMVP();
+  const downloadButton = document.getElementById("downloadMvpBtn");
+  if (downloadButton) downloadButton.addEventListener("click", downloadMVP);
 });

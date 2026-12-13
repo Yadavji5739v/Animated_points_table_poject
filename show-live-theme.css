@@ -1,0 +1,707 @@
+:root {
+  --green-neon: #1355a0;
+  --green-bright: #0879ed;
+  --green-lime: #1355a0;
+  --green-mid: #124f9c;
+  --green-dark: #102f59;
+  --green-glow: #ffd900;
+  --green-bar-tip: #ed8500;
+}
+
+html,
+body {
+  background: #f8fbfc;
+}
+
+.poster {
+  background:
+    repeating-linear-gradient(130deg, transparent 0 16px, rgba(24, 67, 103, 0.085) 17px 19px),
+    linear-gradient(180deg, #f8fbfc, #e8f2f5 72%, #f8fbfc);
+}
+
+.poster::before {
+  content: "TOURNAMENT";
+  position: absolute;
+  z-index: 0;
+  top: 16%;
+  left: -3%;
+  pointer-events: none;
+  color: rgba(15, 54, 91, 0.045);
+  font: 900 22vw/0.9 'Bebas Neue', Impact, sans-serif;
+  white-space: nowrap;
+  transform: rotate(-8deg);
+}
+
+.background {
+  filter: none;
+  background:
+    repeating-linear-gradient(130deg, transparent 0 16px, rgba(24, 67, 103, 0.04) 17px 19px),
+    linear-gradient(180deg, #f8fbfc, #e8f2f5 72%, #f8fbfc);
+}
+
+.background > .aurora,
+.background > .fog,
+.background > .streak,
+.background > .particles-bg,
+.background > .hex-bg,
+.background > .energy-frame,
+.background > .left-energy,
+.background > .right-energy,
+.background > .corner-light {
+  display: none;
+}
+
+.combat-grid {
+  opacity: 0.08;
+  background-image:
+    linear-gradient(rgba(19, 85, 160, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 85, 160, 0.18) 1px, transparent 1px);
+}
+
+.scanline {
+  background: linear-gradient(180deg, transparent, rgba(237, 133, 0, 0.16), transparent);
+}
+
+.target-lock {
+  border-color: rgba(16, 47, 89, 0.13);
+}
+
+.target-lock::before,
+.target-crosshair {
+  background: linear-gradient(180deg, transparent, rgba(237, 133, 0, 0.38), transparent);
+}
+
+.target-crosshair {
+  background: linear-gradient(90deg, transparent, rgba(237, 133, 0, 0.38), transparent);
+}
+.sponsor-logo {
+  filter: drop-shadow(0 3px 7px rgba(16, 47, 89, 0.2));
+}
+
+.header-divider {
+  background: linear-gradient(180deg, #ffd900, #ed8500);
+  box-shadow: 0 0 12px rgba(237, 133, 0, 0.35);
+}
+
+.title-esports {
+  color: #1355a0;
+  text-shadow: 0 3px 10px rgba(16, 47, 89, 0.16);
+}
+
+.title-phase {
+  color: #e58400;
+}
+
+.table-head {
+  color: #14365e;
+  background: linear-gradient(90deg, #ffdb00, #f5a900);
+}
+
+.table-head > div {
+  color: #14365e;
+  text-shadow: none;
+}
+
+.ver-rank {
+  border-left: 4px solid #ffd900;
+  background: #1357a4;
+}
+
+.ver-rank span {
+  color: #fff;
+}
+
+.ver-bar {
+  background: linear-gradient(108deg, #18385f 0%, #124f9c 66%, #0879ed 100%);
+  box-shadow: 0 3px 8px rgba(10, 34, 60, 0.18);
+}
+
+.ver-bar::after {
+  display: none;
+}
+
+.ver-bar > * {
+  border-left-color: rgba(255, 255, 255, 0.38);
+}
+
+.ver-team,
+.ver-stat {
+  color: #fff;
+}
+
+.ver-row.rank-first .ver-bar {
+  background: linear-gradient(108deg, #18385f 0%, #124f9c 66%, #0879ed 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 217, 0, 0.72), 0 3px 8px rgba(10, 34, 60, 0.18);
+}
+
+.row.rank-1 {
+  border-color: rgba(255, 217, 0, 0.65);
+  background: linear-gradient(90deg, rgba(255, 217, 0, 0.16), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 0 0 1px rgba(255, 217, 0, 0.24) inset, 0 0 20px rgba(237, 133, 0, 0.16);
+}
+
+.row.rank-1 .c-rank,
+.row .c-stat.total {
+  color: #ffd900;
+}
+
+.row.rank-2,
+.row.rank-3 {
+  border-color: rgba(19, 85, 160, 0.22);
+  box-shadow: 0 0 14px rgba(19, 85, 160, 0.08);
+}
+
+.champion-screen {
+  background:
+    repeating-linear-gradient(130deg, transparent 0 16px, rgba(24, 67, 103, 0.07) 17px 19px),
+    linear-gradient(180deg, #f8fbfc, #e8f2f5);
+}
+
+.champion-glow {
+  background: radial-gradient(circle, rgba(255, 217, 0, 0.24), transparent 70%);
+}
+
+.champion-trophy {
+  filter: drop-shadow(0 0 30px rgba(237, 133, 0, 0.54));
+}
+
+.champion-label {
+  background: linear-gradient(180deg, #1355a0, #ed8500);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.champion-team {
+  color: #1355a0;
+}
+
+/* Match the supplied standings animation: paired blue rows on a bright arena board. */
+:root {
+  --pad-x: 2.5vw;
+  --table-inset: 8.5vw;
+  --sponsor-top: 2.8vh;
+  --header-top: 12vh;
+  --tables-top: 36vh;
+  --footer-h: 14vh;
+  --row-h: 6.5vh;
+  --row-gap: 0.75vh;
+  --rank-w: 4.1vw;
+  --stat-w: 6vw;
+  --col-gap: 3.6vw;
+}
+
+html,
+body,
+.poster {
+  background: linear-gradient(145deg, #f8fcfd 0%, #e8f2f5 54%, #f8f6ef 100%);
+  color: #153b61;
+}
+
+.poster {
+  isolation: isolate;
+}
+
+.poster::before {
+  content: "";
+  inset: 0;
+  top: 0;
+  left: 0;
+  transform: none;
+  background:
+    radial-gradient(circle at 16% 28%, rgba(255, 255, 255, 0.9) 0 1px, transparent 3px),
+    radial-gradient(circle at 78% 24%, rgba(237, 133, 0, 0.22) 0 2px, transparent 4px),
+    linear-gradient(90deg, transparent 8%, rgba(19, 85, 160, 0.08) 8.1%, transparent 8.3%),
+    linear-gradient(0deg, transparent 19%, rgba(19, 85, 160, 0.06) 19.1%, transparent 19.3%),
+    repeating-linear-gradient(135deg, transparent 0 34px, rgba(19, 85, 160, 0.045) 35px 36px, transparent 37px 74px);
+}
+
+.poster::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(255, 255, 255, 0.48), transparent 58%),
+    linear-gradient(180deg, transparent 75%, rgba(255, 255, 255, 0.42));
+}
+
+.background {
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(248, 252, 253, 0.62), rgba(232, 242, 245, 0.28)),
+    repeating-linear-gradient(130deg, transparent 0 22px, rgba(24, 67, 103, 0.035) 23px 24px);
+}
+
+.combat-grid {
+  opacity: 0.11;
+}
+
+.scanline {
+  opacity: 0.55;
+}
+
+.target-lock {
+  display: none;
+}
+
+#particles {
+  z-index: 2;
+  opacity: 0.42;
+}
+
+.sponsor-bar {
+  top: var(--sponsor-top);
+  right: var(--pad-x);
+  left: var(--pad-x);
+  z-index: 12;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.sponsor-left .sponsor-logo {
+  height: clamp(68px, 7.5vh, 96px);
+  width: auto;
+  filter: drop-shadow(0 2px 6px rgba(16, 47, 89, 0.18));
+}
+
+.sponsor-left {
+  padding: 5px 18px 5px 8px;
+  background: linear-gradient(90deg, rgba(21, 86, 154, 0.94), rgba(21, 86, 154, 0.72));
+  clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
+  box-shadow: 0 3px 10px rgba(16, 47, 89, 0.16);
+}
+
+.sponsor-right {
+  display: flex;
+  align-items: center;
+}
+
+.sponsor-right .sponsor-logo {
+  height: clamp(68px, 7.5vh, 96px);
+  width: auto;
+}
+
+.main-header {
+  top: calc(var(--header-top) - 16px);
+  right: calc(var(--table-inset) + 9px);
+  left: calc(var(--table-inset) + 9px);
+  z-index: 11;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--col-gap) + 18px) minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+
+.header-divider {
+  display: none;
+}
+
+.header-titles {
+  grid-column: 1;
+  justify-self: start;
+  flex: none;
+  align-items: flex-start;
+  text-align: left;
+  transform: translateX(600px);
+}
+
+.title-esports {
+  margin: 0;
+  color: #15569a;
+  font-size: clamp(62px, 7vw, 108px);
+  line-height: 0.9;
+  letter-spacing: 0.035em;
+  text-shadow: 0 2px 8px rgba(16, 47, 89, 0.16);
+  text-align: left;
+}
+
+.phase-row {
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(10px, 1.4vw, 20px);
+}
+
+.phase-row::before,
+.phase-row::after {
+  content: "";
+  width: clamp(28px, 5vw, 74px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ed8500);
+}
+
+.phase-row::after {
+  transform: rotate(180deg);
+}
+
+.title-phase {
+  margin: 0;
+  color: #e58400;
+  font-size: clamp(30px, 3.8vw, 54px);
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-shadow: 0 1px 3px rgba(16, 47, 89, 0.12);
+  text-align: left;
+}
+
+.tournament-logo {
+  position: relative;
+  top: auto;
+  left: auto;
+  grid-column: 3;
+  justify-self: start;
+  width: clamp(140px, 20vh, 200px);
+  height: clamp(140px, 20vh, 200px);
+  flex: none;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  filter: drop-shadow(0 2px 6px rgba(16, 47, 89, 0.2));
+  transform: none;
+  animation: none;
+}
+
+.tables-wrapper {
+  top: var(--tables-top);
+  right: var(--table-inset);
+  bottom: var(--footer-h);
+  left: var(--table-inset);
+  gap: var(--col-gap);
+}
+
+.table-col {
+  position: relative;
+  min-width: 0;
+  padding: 8px 8px 10px;
+  border: 1px solid rgba(19, 71, 116, 0.2);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(211, 226, 234, 0.48));
+  box-shadow: 0 7px 18px rgba(16, 47, 89, 0.1), inset 0 0 24px rgba(255, 255, 255, 0.48);
+}
+
+.table-col::before,
+.table-col::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: 26px;
+  height: 19px;
+  pointer-events: none;
+}
+
+.table-col::before {
+  top: -1px;
+  left: -1px;
+  border-top: 3px solid #ed9c00;
+  border-left: 3px solid #ed9c00;
+}
+
+.table-col::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 3px solid #15569a;
+  border-bottom: 3px solid #15569a;
+}
+
+.table-head {
+  position: relative;
+  z-index: 2;
+  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(3, var(--stat-w));
+  gap: clamp(4px, 0.5vw, 8px);
+  height: clamp(30px, 4.8vh, 40px);
+  margin: 0 0 8px;
+  padding: 0 8px;
+  align-items: center;
+  background: linear-gradient(90deg, #ffdb00, #f5a900);
+  box-shadow: 0 3px 8px rgba(16, 47, 89, 0.14);
+}
+
+.table-head > div {
+  overflow: hidden;
+  color: #18395b;
+  font-size: clamp(18px, 2vw, 30px);
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  line-height: 1;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.table-head > div:nth-child(2) {
+  padding-left: 6px;
+}
+
+.ver-row {
+  position: relative;
+  height: var(--row-h);
+  margin-bottom: var(--row-gap);
+  opacity: 0;
+  transform: translateX(0);
+}
+
+.ver-rank {
+  width: var(--rank-w);
+  border-left: 3px solid #ed8500;
+  background: linear-gradient(145deg, #183d64, #0d3157);
+  box-shadow: 0 3px 8px rgba(16, 47, 89, 0.18);
+}
+
+.ver-rank span {
+  color: #fff;
+  font-size: clamp(24px, 2.4vw, 40px);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.ver-bar {
+  grid-template-columns: minmax(0, 1fr) repeat(3, var(--stat-w));
+  gap: clamp(4px, 0.45vw, 8px);
+  padding: 0 clamp(12px, 1.5vw, 22px) 0 clamp(18px, 2vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(108deg, #173f68 0%, #15569a 64%, #2580b9 100%);
+  box-shadow: 0 4px 10px rgba(10, 34, 60, 0.19);
+}
+
+.ver-bar::after {
+  display: none;
+}
+
+.ver-bar > * {
+  border-left-color: rgba(255, 255, 255, 0.28);
+}
+
+.ver-team,
+.ver-stat {
+  overflow: hidden;
+  font-size: clamp(24px, 2.4vw, 40px);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ver-team {
+  padding-left: 3px;
+}
+
+.ver-row.rank-first .ver-bar {
+  background: linear-gradient(108deg, #173f68 0%, #15569a 64%, #2580b9 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 217, 0, 0.55), 0 4px 10px rgba(10, 34, 60, 0.19);
+}
+
+.standings-ticker {
+  display: none;
+  z-index: 20;
+  height: clamp(30px, 5vh, 48px);
+  opacity: 0;
+  background: linear-gradient(90deg, #c96e17, #ed9c2c 50%, #c96e17);
+}
+
+.standings-ticker-track {
+  animation-duration: 22s;
+  font-size: clamp(13px, 1.45vw, 21px);
+  letter-spacing: 0.13em;
+  text-shadow: 0 1px 2px rgba(81, 43, 9, 0.24);
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+  :root {
+    --table-inset: 3vw;
+    --tables-top: 31vh;
+    --footer-h: 11vh;
+    --row-h: 5.4vh;
+    --row-gap: 0.45vh;
+    --rank-w: 5vw;
+    --stat-w: 7vw;
+    --col-gap: 1.6vw;
+  }
+
+  .table-col {
+    padding: 5px 3px 7px;
+  }
+
+  .table-head {
+    padding: 0 3px;
+    gap: 2px;
+  }
+
+  .table-head > div {
+    font-size: clamp(12px, 2.4vw, 17px);
+  }
+
+  .ver-bar {
+    padding-right: 8px;
+    padding-left: 12px;
+  }
+
+  .ver-team,
+  .ver-stat {
+    font-size: clamp(14px, 2.6vw, 19px);
+  }
+
+  .main-header {
+    top: 12vh;
+  }
+
+  .tournament-logo {
+    width: clamp(110px, 18vh, 150px);
+    height: clamp(110px, 18vh, 150px);
+  }
+}
+
+/* Add the illustrated arena texture behind the unchanged standings layout. */
+.poster {
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.96), transparent 58%),
+    radial-gradient(ellipse at 12% 72%, rgba(237, 133, 0, 0.09), transparent 36%),
+    linear-gradient(145deg, #fbfdfe 0%, #e5f0f5 54%, #f8f5eb 100%);
+}
+
+.poster::before {
+  content: "PLAYDEN X NONSTOP";
+  z-index: 3;
+  top: 10%;
+  left: 50%;
+  color: rgba(19, 75, 125, 0.085);
+  font: 900 clamp(100px, 13vw, 260px)/0.85 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-7deg);
+  text-shadow: 0 4px 24px rgba(19, 75, 125, 0.035);
+}
+
+.poster::after {
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(255, 255, 255, 0.42), transparent 58%),
+    linear-gradient(180deg, transparent 72%, rgba(255, 255, 255, 0.28)),
+    repeating-linear-gradient(135deg, transparent 0 17px, rgba(19, 85, 160, 0.035) 18px 19px, transparent 20px 34px);
+}
+
+.background {
+  background:
+    linear-gradient(180deg, rgba(248, 252, 253, 0.48), rgba(232, 242, 245, 0.18)),
+    repeating-linear-gradient(130deg, transparent 0 14px, rgba(24, 67, 103, 0.075) 15px 17px, transparent 18px 30px);
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 24% 20%, rgba(255, 244, 173, 0.95) 0 2px, rgba(237, 133, 0, 0.6) 3px, transparent 9px),
+    radial-gradient(ellipse 3px 50px at 24% 20%, rgba(237, 133, 0, 0.34), transparent 75%),
+    radial-gradient(ellipse 50px 3px at 24% 20%, rgba(237, 133, 0, 0.34), transparent 75%),
+    radial-gradient(ellipse 2px 28px at 24% 20%, rgba(255, 205, 55, 0.4), transparent 75%),
+    radial-gradient(ellipse 28px 2px at 24% 20%, rgba(255, 205, 55, 0.4), transparent 75%),
+    radial-gradient(circle at 83% 56%, rgba(255, 244, 173, 0.9) 0 2px, rgba(237, 133, 0, 0.5) 3px, transparent 8px),
+    radial-gradient(ellipse 2px 36px at 83% 56%, rgba(237, 133, 0, 0.28), transparent 75%),
+    radial-gradient(ellipse 36px 2px at 83% 56%, rgba(237, 133, 0, 0.28), transparent 75%),
+    radial-gradient(circle at 68% 12%, rgba(255, 244, 173, 0.85) 0 2px, rgba(237, 133, 0, 0.42) 3px, transparent 7px),
+    radial-gradient(ellipse 2px 25px at 68% 12%, rgba(237, 133, 0, 0.24), transparent 75%),
+    radial-gradient(ellipse 25px 2px at 68% 12%, rgba(237, 133, 0, 0.24), transparent 75%);
+}
+
+.background > .particles-bg {
+  display: block;
+  opacity: 0.2;
+  background-image:
+    radial-gradient(circle, rgba(237, 133, 0, 0.58) 1px, transparent 2px),
+    radial-gradient(circle, rgba(19, 85, 160, 0.32) 1px, transparent 2px);
+  background-size: 130px 130px, 210px 210px;
+  animation-duration: 26s;
+}
+
+.combat-grid {
+  opacity: 0.12;
+}
+
+.background > .aurora,
+.background > .fog,
+.background > .streak,
+.background > .hex-bg,
+.background > .energy-frame,
+.background > .left-energy,
+.background > .right-energy,
+.background > .corner-light {
+  display: none;
+}
+
+.standings-starburst {
+  position: absolute;
+  z-index: 6;
+  width: clamp(42px, 6vw, 104px);
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle, #fff8cc 0 5%, #ffd900 9%, #ed8500 28%, rgba(237, 133, 0, 0.14) 53%, transparent 72%);
+  clip-path: polygon(
+    50% 0, 57% 35%, 78% 9%, 66% 40%,
+    100% 50%, 66% 59%, 88% 91%, 57% 65%,
+    50% 100%, 43% 65%, 12% 91%, 34% 59%,
+    0 50%, 34% 41%, 21% 9%, 43% 35%
+  );
+  filter: drop-shadow(0 0 12px rgba(237, 133, 0, 0.52));
+  animation: standingsStarPulse 3.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.starburst-top {
+  top: 8%;
+  left: 23%;
+  width: clamp(64px, 8vw, 132px);
+}
+
+.starburst-left {
+  top: 37%;
+  left: 1.5%;
+  width: clamp(42px, 5vw, 82px);
+  animation-delay: 0.7s;
+}
+
+.starburst-right {
+  top: 52%;
+  right: 2%;
+  width: clamp(56px, 7vw, 116px);
+  animation-delay: 1.4s;
+}
+
+@keyframes standingsStarPulse {
+  from { opacity: 0.62; transform: scale(0.92) rotate(-5deg); }
+  to { opacity: 0.94; transform: scale(1.04) rotate(5deg); }
+}
+
+.standings-wall-label {
+  position: absolute;
+  top: 22%;
+  bottom: 20%;
+  z-index: 7;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 7px;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(16, 47, 89, 0.86), rgba(21, 86, 154, 0.62));
+  box-shadow: 0 8px 20px rgba(16, 47, 89, 0.22), inset 0 0 18px rgba(255, 255, 255, 0.08);
+  font: 800 clamp(14px, 1vw, 18px)/1 'Montserrat', Arial, sans-serif;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+  writing-mode: vertical-rl;
+  pointer-events: none;
+}
+
+.standings-wall-label {
+  inset: 22% auto 20% 1.2%;
+}
+
+.wall-left {
+  transform: rotate(180deg);
+  border-left: 3px solid #ed8500;
+}
+
+.wall-right {
+  inset: 22% 1.2% 20% auto;
+  border-right: 3px solid #ed8500;
+}

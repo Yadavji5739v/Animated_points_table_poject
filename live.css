@@ -55,6 +55,91 @@ html, body {
   z-index: 0;
 }
 
+.combat-grid,
+.scanline,
+.target-lock {
+  position: absolute;
+  pointer-events: none;
+}
+
+.combat-grid {
+  inset: 0;
+  z-index: 1;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(57, 255, 20, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.14) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  animation: combatGridDrift 18s linear infinite;
+}
+
+.scanline {
+  top: -20%;
+  left: 0;
+  right: 0;
+  height: 18%;
+  z-index: 2;
+  opacity: 0.2;
+  background: linear-gradient(180deg, transparent, rgba(57, 255, 20, 0.2), transparent);
+  animation: combatScan 9s linear infinite;
+}
+
+.target-lock {
+  width: min(52vw, 680px);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  border: 1px solid rgba(57, 255, 20, 0.12);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: targetLock 12s linear infinite;
+}
+
+.target-lock::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(57, 255, 20, 0.4), transparent);
+}
+
+.target-ring {
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgba(57, 255, 20, 0.22);
+  border-radius: 50%;
+  animation: targetRing 24s linear infinite;
+}
+
+.target-crosshair {
+  position: absolute;
+  inset: 50% 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.4), transparent);
+}
+
+@keyframes combatGridDrift {
+  to { background-position: 72px 72px; }
+}
+
+@keyframes combatScan {
+  from { transform: translateY(0); }
+  to { transform: translateY(700%); }
+}
+
+@keyframes targetLock {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes targetRing {
+  to { transform: rotate(360deg); }
+}
+
 .sponsor-bar {
   position: absolute;
   top: var(--sponsor-top);
@@ -474,6 +559,54 @@ html, body {
 }
 
 .controls.hidden { display: none; }
+
+.standings-ticker {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: clamp(44px, 6vh, 54px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(90deg, #c96e17, #ed9c2c 50%, #c96e17);
+  border-top: 2px solid rgba(255, 217, 0, 0.9);
+  box-shadow: 0 -4px 16px rgba(16, 47, 89, 0.16);
+  opacity: 0;
+}
+
+.standings-ticker-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: standingsTickerTravel 24s linear infinite;
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  font-size: clamp(14px, 1.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.standings-ticker-track span {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 1.5em;
+}
+
+.standings-ticker-track img {
+  height: clamp(22px, 3.8vh, 32px);
+  width: auto;
+  object-fit: contain;
+}
+
+.standings-ticker-track .ticker-playden-logo { height: clamp(16px, 2.4vh, 24px); }
+
+@keyframes standingsTickerTravel {
+  to { transform: translateX(-50%); }
+}
 
 .row .c-rank {
   font-size: calc(var(--stat-size) + 6px);

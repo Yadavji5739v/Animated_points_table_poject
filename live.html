@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live Overlay | FF Broadcast</title>
-  <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="live.css?v=4">
   <link rel="stylesheet" href="animated-bg.css">
 </head>
 <body>
@@ -12,6 +12,12 @@
     <canvas id="particles"></canvas>
     <!-- Background replaced with CSS gradient -->
     <div class="background">
+      <div class="combat-grid" aria-hidden="true"></div>
+      <div class="scanline" aria-hidden="true"></div>
+      <div class="target-lock" aria-hidden="true">
+        <span class="target-ring"></span>
+        <span class="target-crosshair"></span>
+      </div>
       <div class="aurora"></div>
       <div class="fog"></div>
       <div class="streak"></div>
@@ -26,10 +32,15 @@
       <div class="corner-light bl"></div>
       <div class="corner-light br"></div>
     </div>
+    <div class="standings-starburst starburst-top" aria-hidden="true"></div>
+    <div class="standings-starburst starburst-left" aria-hidden="true"></div>
+    <div class="standings-starburst starburst-right" aria-hidden="true"></div>
+    <div class="standings-wall-label wall-left" aria-hidden="true">/// NONSTOP CLASH SEASON 1 ///</div>
+    <div class="standings-wall-label wall-right" aria-hidden="true">/// NONSTOP CLASH SEASON 1 ///</div>
 
     <div class="sponsor-bar">
       <div class="sponsor-left">
-        <img src="assets/arena.png" class="sponsor-logo" alt="">
+        <img src="assets/playden.jpg" class="sponsor-logo" alt="Playden">
       </div>
       <div class="sponsor-right">
         <img src="assets/presentedby.png" class="sponsor-logo" alt="">
@@ -44,7 +55,7 @@
           <div class="title-phase" id="titlePhase">PHASE</div>
         </div>
       </div>
-      <img src="assets/asia.png" class="tournament-logo" alt="">
+      <img src="assets/clash-preview.png" class="tournament-logo" alt="Nonstop Clash Season 1">
     </div>
 
     <div class="tables-wrapper">
@@ -70,13 +81,20 @@
       </div>
     </div>
 
+    <div class="standings-ticker" aria-label="Playden and Nonstop Clash Season 1">
+      <div class="standings-ticker-track">
+        <span>PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> ///</span>
+        <span aria-hidden="true">PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> ///</span>
+      </div>
+    </div>
+
     <!-- <div class="footer-strip">
       <div class="strip-section">
         <div class="strip-text">
           <span class="strip-label">POWERED BY</span><br>
-          <span class="strip-label1">16 ARENA</span>
+          <span class="strip-label1">PLAYDEN</span>
         </div>
-        <img src="assets/arena.png" alt="" class="strip-logo">
+        <img src="assets/playden.jpg" alt="Playden" class="strip-logo">
       </div>
       <div class="strip-divider"></div>
       <div class="strip-section">
@@ -106,7 +124,6 @@
     <div id="mvpContainer" class="scene-container"></div>
     <div class="mvp-badge">🌟</div>
     <div class="champion-label">MVP</div>
-    <link rel="stylesheet" href="live.css">
     <div class="champion-team" id="mvpName">PLAYER / TEAM</div>
     <div class="champion-sub" id="mvpStats"></div>
   </div>
@@ -124,7 +141,7 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js"></script>
-  <script src="overlay-data.js"></script>
+  <script src="overlay-data.js?v=2"></script>
   <script src="live.js"></script>
   
 </body>

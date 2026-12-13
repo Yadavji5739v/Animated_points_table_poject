@@ -1,0 +1,92 @@
+@import url('ver-theme.css?v=16');
+
+/* ============================================================
+   18-TEAM HORIZONTAL STANDINGS OVERRIDES (bg.html)
+   Inherits the exact ice-blue/navy/gold broadcast look from
+   ver-theme.css while tightening vertical rhythm so 9 rows per
+   column (18 teams total) fit cleanly within 1920x1080.
+   ============================================================ */
+
+.bg-theme .ver-header {
+  top: 18px;
+  height: 196px;
+}
+
+.bg-theme .ver-event-mark {
+  font-size: 18px;
+  letter-spacing: 7px;
+}
+
+.bg-theme .title-esports,
+.bg-theme .title-phase {
+  font-size: 80px;
+}
+
+body.ver-theme.bg-theme .ver-title-row {
+  position: relative;
+  left: 50%;
+  display: grid;
+  width: calc(var(--canvas-w) - 200px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  transform: translateX(-50%);
+}
+
+body.ver-theme.bg-theme .title-esports,
+body.ver-theme.bg-theme .title-phase {
+  width: 100%;
+}
+
+body.ver-theme.bg-theme .title-esports {
+  padding-right: 40px;
+  text-align: right;
+}
+
+body.ver-theme.bg-theme .title-phase {
+  padding-left: 40px;
+  text-align: left;
+}
+
+.bg-theme .tables-wrapper {
+  top: 280px;
+  bottom: 56px;
+}
+
+.bg-theme {
+  --rank-w: 60px;
+  --stat-w: 82px;
+}
+
+.ver-theme.bg-theme .table-head {
+  height: 32px;
+  margin: 0 0 6px;
+  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(4, var(--stat-w));
+}
+
+.bg-theme .ver-bar {
+  grid-template-columns: minmax(0, 1fr) repeat(4, var(--stat-w));
+}
+
+.bg-theme .ver-row {
+  height: 67px;
+  margin-bottom: 5px;
+}
+
+.bg-theme .ver-rank span {
+  font-size: 31px;
+  font-weight: 400;
+}
+
+.bg-theme .ver-bar > * {
+  height: 44px;
+}
+
+.bg-theme .ver-bar .ver-team {
+  font-size: 29px;
+  font-weight: 500;
+}
+
+.bg-theme .ver-bar .ver-stat {
+  font-size: 31px;
+  font-weight: 500;
+}

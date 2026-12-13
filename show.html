@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <title>FF Broadcast Show</title>
-  <link rel="stylesheet" href="show.css">
+  <link rel="stylesheet" href="show.css?v=8">
+  <link rel="stylesheet" href="show-theme.css?v=20">
+  <link rel="stylesheet" href="show-intro.css?v=20">
+  <link rel="stylesheet" href="show-winner.css?v=13">
 </head>
 <body>
 
-<!-- Fade overlay for black screen -->
+<!-- Branded intro fade overlay -->
 <div id="fadeOverlay"></div>
 
 <!-- Animated Cyber Background -->
@@ -27,6 +30,17 @@
     <div class="corner-light bl"></div>
     <div class="corner-light br"></div>
   </div>
+  <div class="arena-fx" aria-hidden="true">
+    <div class="arena-grid"></div>
+    <div class="arena-horizon"></div>
+    <div class="arena-streak streak-a"></div>
+    <div class="arena-streak streak-b"></div>
+    <div class="arena-streak streak-c"></div>
+    <div class="arena-readout">
+      <span>COMBAT ARENA // LIVE</span>
+      <span class="readout-bars"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
 </div>
 
 <!-- HUD Corners -->
@@ -35,51 +49,86 @@
 <div class="hud-corner bl" id="hc3"></div>
 <div class="hud-corner br" id="hc4"></div>
 
-<!-- 1. Boot Screen -->
-<div id="bootScreen">
-  <div class="boot-scan" id="bootScan"></div>
-  <div class="boot-line" id="bl1">[ SYSTEM INITIALIZING... ]</div>
-  <div class="boot-line" id="bl2">[ LOADING HUD MODULES... ]</div>
-  <div class="boot-line" id="bl3">[ CALIBRATING BROADCAST... ]</div>
-  <div class="boot-line" id="bl4">[ READY ]</div>
-  <div class="boot-bar-wrap"><div class="boot-bar" id="bootBarFill"></div></div>
+<!-- 1. Split-door opening -->
+<div id="doorIntro" aria-hidden="true">
+  <div class="door-halo"></div>
+  <div class="door-logo">
+    <img src="assets/clash-preview.png" alt="Nonstop Clash Season 1">
+  </div>
+  <div class="door-panel door-panel-left">
+    <span></span><i></i>
+  </div>
+  <div class="door-panel door-panel-right">
+    <span></span><i></i>
+  </div>
+  <div class="door-floor"></div>
+  <div class="door-readout">NONSTOP CLASH // SEASON 1</div>
 </div>
 
-<!-- 2. Cyber Doors -->
-<div id="doorsWrap">
-  <div class="door" id="doorLeft"></div>
-  <div class="door door-right" id="doorRight"></div>
-</div>
-<div class="door-seam" id="doorSeam"></div>
+<!-- 2. Video-matched Nonstop Clash intro -->
+<div id="dropIntro" aria-hidden="true">
+  <div class="intro-grid"></div>
+  <div class="intro-particles"></div>
+  <div class="intro-beams"></div>
 
-<!-- 3. Energy Sweep -->
-<div id="energySweep">
-  <div class="sweep-beam" id="sweepBeam"></div>
-  <div class="sweep-smoke"></div>
+  <div class="intro-brand">
+    <img src="assets/clash-preview.png" alt="Nonstop Clash Season 1" class="intro-logo">
+    <div class="intro-presents">SEASON 1</div>
+  </div>
+
+  <div class="intro-side-card intro-side-left">
+    <div class="intro-card-label">POWERED BY</div>
+    <img src="assets/playden.jpg" alt="Playden">
+  </div>
+  <div class="intro-side-card intro-side-right">
+    <div class="intro-card-label">CO-POWERED BY</div>
+    <img src="assets/nonstop.png" alt="Nonstop Gaming">
+  </div>
+
+  <div class="intro-main-panel">
+    <div class="intro-event-name"><span>NONSTOP</span><span>CLASH</span></div>
+    <div class="intro-divider"><span></span><b></b><span></span></div>
+    <div class="intro-copowered">CO-POWERED BY <strong>NON-STOP GAMING</strong></div>
+    <div class="intro-prize"><span>PRIZE POOL</span><b>₹ 50,000</b></div>
+  </div>
+
+  <div class="intro-social">
+    <span class="intro-social-mark">◎</span>
+    <span class="intro-social-mark intro-youtube">▶</span>
+    <span class="intro-social-mark">●</span>
+    <span>NONSTOPGAMING</span>
+  </div>
+
+  <div class="intro-ticker">
+    <div class="intro-ticker-track">
+      <span>PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> ///</span>
+      <span aria-hidden="true">PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> ///</span>
+    </div>
+  </div>
 </div>
 
 <!-- 4. Tournament Intro -->
-<div id="tournamentIntro">
+<div id="tournamentIntro" hidden>
   <!-- Left Side Partner Panel -->
   <div class="ti-side-panel ti-left-panel">
     <div class="ti-side-label">POWERED BY</div>
     <div class="ti-side-logo-wrap">
-      <img src="assets/arena.png" alt="16 Arena" class="ti-side-logo">
+      <img src="assets/playden.jpg" alt="Playden" class="ti-side-logo">
     </div>
-    <!-- <div class="ti-side-text">16 ARENA</div> -->
+    <!-- <div class="ti-side-text">PLAYDEN</div> -->
   </div>
 
   <!-- Center Content -->
   <div class="ti-center">
     <!-- Top Badge -->
     <div class="ti-top-logo-wrap">
-      <img src="assets/asia.png" alt="Nonstop Gaming" class="ti-top-logo">
+      <img src="assets/clash.png" alt="Nonstop Clash Season 1" class="ti-top-logo">
     </div>
 
-    <!-- Kick Invitational Badge -->
+    <!-- Nonstop Clash Season 1 badge -->
     <div class="title-content">
       <div class="title-text">
-        KICK INVITATIONAL PRESENTS
+        NONSTOP CLASH SEASON 1
       </div>
       
       <div class="title-underline"></div>
@@ -89,7 +138,7 @@
     </div>
     <div class="ti-badge" id="tiBadge"></div>
     <!-- Main Title -->
-    <div class="ti-title" id="tiTitle">POWERED BY 16 ARENA</div>
+    <div class="ti-title" id="tiTitle">NONSTOP CLASH</div>
 
     <!-- Subtitle -->
     <div class="ti-sub" id="tiSub"></div>
@@ -112,7 +161,7 @@
 </div>
     <!-- Bottom Logo -->
     <div class="ti-bottom-logo-wrap">
-      PRIZE POOL :- 40,000 INR
+      PRIZE POOL :- 50,000 INR
     </div>
 
     <!-- Social Icons -->
@@ -161,16 +210,101 @@
   </div>
 </div>
 
-<!-- 6. Winner Reveal -->
+<!-- 6. Winner Reveal (Video-matched Table Toppers / Champions sequence) -->
 <div id="winnerReveal">
   <div class="winner-bg"></div>
-  <canvas id="winnerCanvas"></canvas>
+  <div class="winner-cyber-grid" aria-hidden="true"></div>
+  <div class="winner-shards" aria-hidden="true"></div>
+
+  <!-- Symmetrical PCB Circuit Board Traces -->
+  <svg class="winner-circuits" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="circuit-paths" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left circuits -->
+      <path d="M 600 480 L 470 480 L 420 430 L 260 430 L 210 380 L 70 380" />
+      <path d="M 600 520 L 440 520 L 390 560 L 210 560 L 160 610 L 40 610" />
+      <path d="M 620 430 L 520 430 L 460 360 L 300 360 L 240 300 L 110 300" />
+      <path d="M 620 580 L 510 580 L 450 660 L 270 660 L 210 720 L 80 720" />
+      <path d="M 760 380 L 720 310 L 580 310 L 520 250 L 360 250" />
+      <path d="M 740 660 L 680 740 L 500 740 L 430 810 L 240 810" />
+      <!-- Right circuits (mirrored) -->
+      <path d="M 1320 480 L 1450 480 L 1500 430 L 1660 430 L 1710 380 L 1850 380" />
+      <path d="M 1320 520 L 1480 520 L 1530 560 L 1710 560 L 1760 610 L 1880 610" />
+      <path d="M 1300 430 L 1400 430 L 1460 360 L 1620 360 L 1680 300 L 1810 300" />
+      <path d="M 1300 580 L 1410 580 L 1470 660 L 1650 660 L 1710 720 L 1840 720" />
+      <path d="M 1160 380 L 1200 310 L 1340 310 L 1400 250 L 1560 250" />
+      <path d="M 1180 660 L 1240 740 L 1420 740 L 1490 810 L 1680 810" />
+    </g>
+    <g class="circuit-nodes">
+      <circle cx="260" cy="430" r="4" /><circle cx="70" cy="380" r="5" />
+      <circle cx="210" cy="560" r="4" /><circle cx="40" cy="610" r="5" />
+      <circle cx="300" cy="360" r="4" /><circle cx="110" cy="300" r="5" />
+      <circle cx="270" cy="660" r="4" /><circle cx="80" cy="720" r="5" />
+      <circle cx="360" cy="250" r="5" /><circle cx="240" cy="810" r="5" />
+      <circle cx="1660" cy="430" r="4" /><circle cx="1850" cy="380" r="5" />
+      <circle cx="1710" cy="560" r="4" /><circle cx="1880" cy="610" r="5" />
+      <circle cx="1620" cy="360" r="4" /><circle cx="1810" cy="300" r="5" />
+      <circle cx="1650" cy="660" r="4" /><circle cx="1840" cy="720" r="5" />
+      <circle cx="1560" cy="250" r="5" /><circle cx="1680" cy="810" r="5" />
+    </g>
+  </svg>
+
   <div class="winner-particles-container" id="winnerParticles"></div>
-  <div class="winner-fire" id="wFire1">🔥</div>
-  <div class="winner-trophy" id="winnerTrophy">🏆</div>
-  <div class="winner-fire" id="wFire2">🔥</div>
-  <div class="winner-label" id="winnerLabel">CHAMPIONS</div>
-  <div class="winner-team-name" id="winnerTeamName">TEAM NAME</div>
+  <canvas id="winnerCanvas"></canvas>
+
+  <div class="winner-corner-logos" aria-label="Tournament sponsors">
+    <div class="winner-corner-logo winner-corner-logo-playden">
+      <img src="assets/playden-transparent.png" alt="Playden">
+    </div>
+    <div class="winner-corner-logo winner-corner-logo-nonstop">
+      <img src="assets/nonstop.png" alt="Nonstop Gaming">
+    </div>
+  </div>
+
+  <!-- Phase 2: Horizontal Cyan Lens Flare & Header Label -->
+  <div class="winner-flare-wrap" aria-hidden="true">
+    <div class="winner-flare-beam"></div>
+    <div class="winner-flare-core"></div>
+  </div>
+  <div class="winner-label" id="winnerLabel">TABLE TOPPERS</div>
+
+  <!-- Rising Holographic Pedestal -->
+  <div class="winner-pedestal" aria-hidden="true"></div>
+
+  <!-- Center Chamfered Tech HUD Frame -->
+  <div class="winner-hud-frame" id="winnerHudFrame">
+    <span class="hud-bracket tl" aria-hidden="true"></span>
+    <span class="hud-bracket tr" aria-hidden="true"></span>
+    <span class="hud-bracket bl" aria-hidden="true"></span>
+    <span class="hud-bracket br" aria-hidden="true"></span>
+
+    <strong class="winner-team-name" id="winnerTeamName">TEAM NAME</strong>
+
+    <div class="winner-hud-divider">
+      <span></span><b></b><span></span>
+    </div>
+
+    <div class="winner-prize-box" id="winnerPrizeBox">
+      <span class="winner-lightning-sweep" aria-hidden="true"></span>
+      <span class="winner-prize-text">🏆 #1 TABLE TOPPERS 🏆</span>
+    </div>
+
+    <div class="winner-lineup" id="winnerLineup" aria-label="Winning team players"></div>
+  </div>
+
+  <!-- Phase 4: Social Pill & Angled Cyber Bottom Ticker -->
+  <div class="winner-social-pill">
+    <span class="winner-social-icon" aria-hidden="true">◎</span>
+    <span class="winner-social-icon winner-yt" aria-hidden="true">▶</span>
+    <span class="winner-social-icon" aria-hidden="true">◈</span>
+    <span>NONSTOPGAMING</span>
+  </div>
+
+  <div class="winner-ticker" aria-hidden="true">
+    <div class="winner-ticker-track">
+      <span><i>//</i> TABLE TOPPERS <i>//</i> PLAY WITH PRIDE <i>//</i> CHAMPIONS <i>//</i> NONSTOP CLASH</span>
+      <span><i>//</i> TABLE TOPPERS <i>//</i> PLAY WITH PRIDE <i>//</i> CHAMPIONS <i>//</i> NONSTOP CLASH</span>
+    </div>
+  </div>
 </div>
 
 <!-- 7. Champion Celebration -->
@@ -200,11 +334,16 @@
   <!-- 10. Power Off -->
 <div id="powerOff"></div>
 
-<!-- Floating Navigation Bar -->
-<div id="showNavBar" class="show-nav-bar">
-  <button id="showPrevNavBtn" class="show-nav-btn">◄ PREV</button>
-  <button id="showNextNavBtn" class="show-nav-btn">NEXT ►</button>
-</div>
+  <div id="mvpAnimationOverlay" aria-hidden="true">
+    <iframe id="mvpAnimationFrame" title="Top five MVP animation"></iframe>
+  </div>
+
+  <footer id="showFooter" class="show-footer animation-footer" aria-label="Tournament footer">
+    <div class="ticker-track">
+      <span>PLAY WITH PRIDE <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> <b>///</b> PLAY EXCLUSIVELY ON PLAYDEN APP <b>///</b> NONSTOP CLASH SEASON 1 <img class="ticker-clash-logo" src="assets/clash.png" alt=""> <b>///</b> NONSTOP GAMING <img class="ticker-nonstop-logo" src="assets/nonstop.png" alt=""> <b>///</b></span>
+      <span aria-hidden="true">PLAY WITH PRIDE <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> <b>///</b> PLAY EXCLUSIVELY ON PLAYDEN APP <b>///</b> NONSTOP CLASH SEASON 1 <img class="ticker-clash-logo" src="assets/clash.png" alt=""> <b>///</b> NONSTOP GAMING <img class="ticker-nonstop-logo" src="assets/nonstop.png" alt=""> <b>///</b></span>
+    </div>
+  </footer>
 
 <!-- Hidden navigation buttons for keyboard / remote triggers -->
 <button id="ffShowPrevBtn" style="display:none"></button>
@@ -212,7 +351,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="supabase-config.js"></script>
-<script src="overlay-data.js"></script>
-<script src="show.js"></script>
+<script src="overlay-data.js?v=2"></script>
+<script src="show.js?v=9"></script>
 </body>
 </html>

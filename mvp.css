@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -483,4 +485,343 @@ html, body {
   color: #e8a800;
   letter-spacing: 1px;
   font-family: Impact, Arial, sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #071a2c;
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+}
+
+body {
+  padding: 0;
+}
+
+.poster.mvp-poster {
+  width: 1920px;
+  height: 1080px;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(255, 255, 255, 0.96), transparent 58%),
+    repeating-linear-gradient(130deg, transparent 0 18px, rgba(24, 67, 103, 0.055) 19px 21px),
+    linear-gradient(180deg, #f8fbfc, #e8f2f5 72%, #f8fbfc);
+}
+
+.poster.mvp-poster::before {
+  content: none;
+}
+
+.mvp-header {
+  position: absolute;
+  inset: 20px 70px auto;
+  height: 230px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.mvp-brand-logo {
+  display: block;
+  width: 210px;
+  height: 105px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 7px rgba(16, 47, 89, 0.2));
+}
+
+.mvp-playden-logo {
+  width: 220px;
+  margin-top: 12px;
+  filter: brightness(0) drop-shadow(0 3px 4px rgba(16, 47, 89, 0.12));
+}
+
+.mvp-nonstop-logo {
+  width: 270px;
+  height: 190px;
+}
+
+.mvp-title-group {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.mvp-tournament-logo {
+  width: 132px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px rgba(16, 47, 89, 0.2));
+}
+
+.mvp-heading {
+  margin: 0;
+  color: #1355a0;
+  font: 800 78px/0.9 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 12px;
+  text-indent: 12px;
+  text-shadow: 0 2px 6px rgba(16, 47, 89, 0.14);
+}
+
+.mvp-section {
+  position: absolute;
+  top: 270px;
+  right: 70px;
+  bottom: 94px;
+  left: 70px;
+  z-index: 1;
+}
+
+.mvp-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1.26fr 1fr 0.9fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
+  align-items: end;
+}
+
+.mvp-card.rank-1 {
+  grid-column: 3;
+  grid-row: 1;
+  height: 100%;
+  z-index: 2;
+}
+
+.mvp-card.rank-2 {
+  grid-column: 2;
+  grid-row: 1;
+  height: 86%;
+}
+
+.mvp-card.rank-3 {
+  grid-column: 4;
+  grid-row: 1;
+  height: 86%;
+}
+
+.mvp-card.rank-4 {
+  grid-column: 1;
+  grid-row: 1;
+  height: 80%;
+}
+
+.mvp-card.rank-5 {
+  grid-column: 5;
+  grid-row: 1;
+  height: 80%;
+}
+
+.mvp-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid rgba(19, 85, 160, 0.32);
+  border-top: 5px solid #ed8500;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(16, 47, 89, 0.16);
+}
+
+.mvp-card::before {
+  content: none;
+  display: none;
+}
+
+.mvp-card.rank-1 {
+  border-color: #eaa500;
+  border-top-color: #ffd900;
+  box-shadow: 0 12px 30px rgba(175, 115, 0, 0.24);
+}
+
+.mvp-player-visual {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(255, 255, 255, 0.98), transparent 58%),
+    repeating-linear-gradient(135deg, transparent 0 20px, rgba(19, 85, 160, 0.055) 21px 23px),
+    linear-gradient(145deg, #f8fbfc, #dceaf2);
+}
+
+.mvp-player-visual::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(16, 47, 89, 0.12));
+  pointer-events: none;
+}
+
+.mvp-rank {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  min-width: 62px;
+  padding: 8px 12px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  color: #fff;
+  background: #1355a0;
+  font: 700 28px/1 'Bebas Neue', Impact, sans-serif;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(16, 47, 89, 0.24);
+}
+
+.rank-1 .mvp-rank {
+  color: #17385c;
+  background: linear-gradient(135deg, #fff2a1, #ffd900);
+}
+
+.mvp-player-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 40px 12px 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.mvp-player-details {
+  position: relative;
+  z-index: 2;
+  min-height: 188px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 18px 18px 16px;
+  border-top: 4px solid #ed8500;
+  color: #fff;
+  background: linear-gradient(110deg, #102f59, #1355a0);
+  text-align: center;
+}
+
+.rank-1 .mvp-player-details {
+  border-top-color: #ffd900;
+  background: linear-gradient(110deg, #102f59, #15569a);
+}
+
+.mvp-player-name {
+  overflow: hidden;
+  color: #fff;
+  font: 800 32px/1.05 'Barlow Condensed', Arial, sans-serif;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mvp-player-kills {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  color: #ffd900;
+  font: 700 25px/1 'Barlow Condensed', Arial, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.mvp-player-kills strong {
+  color: #fff;
+  font: 800 38px/1 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.mvp-player-team {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.88);
+  font: 600 22px/1.1 'Barlow Condensed', Arial, sans-serif;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mvp-player-team::before {
+  content: "TEAM: ";
+  color: #ffd900;
+}
+
+.mvp-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  height: 76px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-top: 4px solid #ffd900;
+  color: #fff;
+  background: linear-gradient(90deg, #c96e17, #ed9c2c 50%, #c96e17);
+  box-shadow: 0 -3px 14px rgba(16, 47, 89, 0.16);
+}
+
+.mvp-footer-track {
+  width: max-content;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  animation: mvp-footer-roll 28s linear infinite;
+}
+
+.mvp-footer-track span {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 36px;
+  font: 700 26px/1 'Barlow Condensed', Arial, sans-serif;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.mvp-footer-track img {
+  width: auto;
+  height: 38px;
+  object-fit: contain;
+}
+
+.mvp-download-button {
+  position: fixed;
+  right: 24px;
+  bottom: 14px;
+  z-index: 20;
+  padding: 12px 24px;
+  border: 2px solid #ffd900;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #1355a0, #102f59);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  font: 700 24px 'Barlow Condensed', Arial, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.mvp-download-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ed8500, #d66b00);
+}
+
+@keyframes mvp-footer-roll {
+  to { transform: translateX(-50%); }
 }

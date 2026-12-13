@@ -265,35 +265,65 @@ function ffRenderRows(data) {
 /* ---------------- entrance timeline (GSAP) ---------------- */
 function ffPlayEntrance(onComplete) {
   ffState = "standings";
-  const rows = Array.from(document.querySelectorAll(".ver-row"));
-  if (!rows.length) return null;
+  const leftRows = Array.from(document.querySelectorAll("#verLeftTable .ver-row"));
+  const rightRows = Array.from(document.querySelectorAll("#verRightTable .ver-row"));
+  const rowCount = Math.max(leftRows.length, rightRows.length);
+  if (!rowCount) return null;
 
   if (ffEntranceTimeline) {
     ffEntranceTimeline.kill();
     ffEntranceTimeline = null;
   }
 
-  gsap.set([".title-esports", ".title-phase", ".ver-row"], { opacity: 0, x: 60 });
+  gsap.set(".table-col", { opacity: 0, y: 20, scaleY: 0.96, transformOrigin: "center top" });
+  gsap.set(".title-esports", { opacity: 0, x: -100 });
+  gsap.set(".title-phase", { opacity: 0, y: 20 });
+  gsap.set(".table-head", { opacity: 0, y: -16 });
+  gsap.set(leftRows, { opacity: 0, x: -56 });
+  gsap.set(rightRows, { opacity: 0, x: 56 });
+  gsap.set(".standings-ticker", { opacity: 0, y: 20 });
 
   // Do not auto-repeat entrance; repeat causes confusing restarts when advancing
   ffEntranceTimeline = gsap.timeline({ repeat: 0, onComplete: onComplete });
   ffEntranceTimeline.fromTo(
+    ".table-col",
+    { opacity: 0, y: 20, scaleY: 0.96 },
+    { opacity: 1, y: 0, scaleY: 1, duration: 0.6, ease: "power2.out" }
+  );
+  ffEntranceTimeline.fromTo(
     ".title-esports",
-    { x: -120, opacity: 0 },
-    { x: 0, opacity: 1, duration: 0.9 }
+    { x: -100, opacity: 0 },
+    { x: 0, opacity: 1, duration: 0.75, ease: "power2.out" },
+    "-=0.25"
   );
   ffEntranceTimeline.fromTo(
     ".title-phase",
-    { x: -120, opacity: 0 },
-    { x: 0, opacity: 1, duration: 0.7 },
-    "-=${0.6}"
+    { y: 20, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+    "-=0.3"
+  );
+  ffEntranceTimeline.fromTo(
+    ".table-head",
+    { y: -16, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+    "-=0.15"
   );
 
+  for (let index = 0; index < rowCount; index += 1) {
+    const rowPair = [leftRows[index], rightRows[index]].filter(Boolean);
+    ffEntranceTimeline.fromTo(
+      rowPair,
+      { x: index % 2 === 0 ? -56 : 56, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.48, ease: "power2.out" },
+      index === 0 ? "-=0.05" : "+=0.12"
+    );
+  }
+
   ffEntranceTimeline.fromTo(
-    rows,
-    { x: 60, opacity: 0 },
-    { x: 0, opacity: 1, duration: 0.55, ease: "power2.out", stagger: 0.14 },
-    "-=0.4"
+    ".standings-ticker",
+    { y: 20, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+    "-=0.1"
   );
 
   return ffEntranceTimeline;
@@ -318,7 +348,6 @@ function ffReplay() {
     ffEntranceTimeline = null;
   }
 
-  gsap.set([".title-esports", ".title-phase", ".ver-row"], { opacity: 0, x: 60 });
   ffPlayEntrance();
 }
 
@@ -666,7 +695,7 @@ function ffExportVideo() {
     ctx.font = "700 18px Arial";
     ctx.fillStyle = "#ff9d00";
     ctx.shadowBlur = 0;
-    ctx.fillText("POWERED BY 16 ARENA", W / 2, y + 122);
+    ctx.fillText("POWERED BY PLAYDEN", W / 2, y + 122);
     ctx.restore();
   }
 
