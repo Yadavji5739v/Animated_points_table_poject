@@ -309,7 +309,7 @@ body,
   flex: none;
   align-items: flex-start;
   text-align: left;
-  transform: translateX(600px);
+  transform: translateX(300px);
 }
 
 .title-esports {
@@ -412,7 +412,7 @@ body,
 .table-head {
   position: relative;
   z-index: 2;
-  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(3, var(--stat-w));
+  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(4, var(--stat-w));
   gap: clamp(4px, 0.5vw, 8px);
   height: clamp(30px, 4.8vh, 40px);
   margin: 0 0 8px;
@@ -472,7 +472,7 @@ body.has-18-teams .ver-rank span {
 }
 
 .ver-bar {
-  grid-template-columns: minmax(0, 1fr) repeat(3, var(--stat-w));
+  grid-template-columns: minmax(0, 1fr) repeat(4, var(--stat-w));
   gap: clamp(4px, 0.45vw, 8px);
   padding: 0 clamp(12px, 1.5vw, 22px) 0 clamp(18px, 2vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -491,8 +491,8 @@ body.has-18-teams .ver-rank span {
 .ver-team,
 .ver-stat {
   overflow: hidden;
-  font-size: clamp(24px, 2.4vw, 40px);
-  font-weight: 100;
+  font-size: clamp(22px, 2.2vw, 36px);
+  font-weight: 400;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -502,11 +502,11 @@ body.has-18-teams .ver-rank span {
 }
 
 body.has-18-teams .ver-team {
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-size: clamp(22px, 2.3vw, 30px);
 }
 
 body.has-18-teams .ver-stat {
-  font-size: clamp(30px, 2.5vw, 32px);
+  font-size: clamp(28px, 2.3vw, 30px);
 }
 
 .ver-row.rank-first .ver-bar {

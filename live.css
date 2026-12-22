@@ -2,7 +2,7 @@
    LIVE OVERLAY THEME — matching ver.html broadcast style
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@1,700;1,800;0,700;0,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,200;0,400;0,600;0,700;1,700;1,800&display=swap');
 
 :root {
   --green-neon:    #39FF14;
@@ -200,7 +200,7 @@ html, body {
   font-size: clamp(80px, 6vw, 140px);
   line-height: 0.9;
   font-weight: 700;
-  margin-left: 290px;
+  margin-left: 250px;
   letter-spacing: 4px;
   text-transform: uppercase;
   color: var(--green-glow);
@@ -217,7 +217,7 @@ html, body {
   font-size: clamp(42px, 3.5vw, 72px);
   font-weight: 700;
   letter-spacing: 3px;
-  margin-left: 290px;
+  margin-left: 250px;
   margin-bottom:-300px;
   text-transform: uppercase;
   color: #fff;
@@ -228,7 +228,7 @@ html, body {
   width: 280px;
   height: 280px;
   object-fit: contain;
-  margin-right: 300px;
+  margin-right: 250px;
   background: radial-gradient(circle, rgba(0,0,0,0.7) 10%, transparent 65%);
   border-radius: 50%;
   filter: drop-shadow(0 0 22px rgba(0, 0, 0, 0.8));
@@ -268,7 +268,7 @@ html, body {
 
 .table-head {
   display: grid;
-  grid-template-columns: var(--rank-w) 1fr var(--stat-w) var(--stat-w) var(--stat-w);
+  grid-template-columns: var(--rank-w) 1fr repeat(4, var(--stat-w));
   gap: 12px;
   padding: 0 8px 16px;
   margin-top: 100px;
@@ -339,7 +339,7 @@ body.has-18-teams .ver-rank span {
 .ver-bar {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr var(--stat-w) var(--stat-w) var(--stat-w);
+  grid-template-columns: 1fr repeat(4, var(--stat-w));
   align-items: center;
   gap: 8px;
   background: var(--green-lime);
@@ -366,7 +366,7 @@ body.has-18-teams .ver-rank span {
 .ver-team {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 33px;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--green-dark);
@@ -383,13 +383,13 @@ body.has-18-teams .ver-team {
 .ver-stat {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 34px;
-  font-weight: 350;
+  font-weight: 400;
   color: var(--green-dark);
   text-align: center;
 }
 
 body.has-18-teams .ver-stat {
-  font-size: clamp(20px, 2vw, 29px);
+  font-size: clamp(10px, 2vw, 29px);
 }
 
 .ver-row.rank-first .ver-bar {
