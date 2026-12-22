@@ -241,6 +241,7 @@ function ffBuildRowHTML(team, rank) {
       <div class="ver-rank"><span>${rank}</span></div>
       <div class="ver-bar">
         <div class="ver-team">${team.n}</div>
+        <div class="ver-stat">${team.g}</div>
         <div class="ver-stat">${team.p}</div>
         <div class="ver-stat">${team.k}</div>
         <div class="ver-stat">${team.t}</div>
