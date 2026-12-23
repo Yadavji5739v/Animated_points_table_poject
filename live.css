@@ -268,7 +268,7 @@ html, body {
 
 .table-head {
   display: grid;
-  grid-template-columns: var(--rank-w) 1fr repeat(4, var(--stat-w));
+  grid-template-columns: var(--rank-w) 1fr repeat(3, var(--stat-w));
   gap: 12px;
   padding: 0 8px 16px;
   margin-top: 100px;
@@ -339,7 +339,7 @@ body.has-18-teams .ver-rank span {
 .ver-bar {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr repeat(4, var(--stat-w));
+  grid-template-columns: 1fr repeat(3, var(--stat-w));
   align-items: center;
   gap: 8px;
   background: var(--green-lime);
