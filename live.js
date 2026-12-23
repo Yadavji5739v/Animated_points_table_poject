@@ -241,7 +241,6 @@ function ffBuildRowHTML(team, rank) {
       <div class="ver-rank"><span>${rank}</span></div>
       <div class="ver-bar">
         <div class="ver-team">${team.n}</div>
-        <div class="ver-stat">${team.g}</div>
         <div class="ver-stat">${team.p}</div>
         <div class="ver-stat">${team.k}</div>
         <div class="ver-stat">${team.t}</div>
@@ -261,7 +260,7 @@ function ffRenderRows(data) {
   rightEl.innerHTML = teams.slice(teamsPerColumn).map((t, i) => ffBuildRowHTML(t, teamsPerColumn + i + 1)).join("");
   document.body.classList.toggle("has-18-teams", teams.length > 12);
 
-  const titleParts = (data.title || "ESPORTS STANDINGS").split(" ");
+  const titleParts = (data.title || "OVERALL STANDINGS").split(" ");
   document.getElementById("titleMain").textContent = titleParts.shift() || "ESPORTS";
   document.getElementById("titlePhase").textContent = titleParts.join(" ") || "PHASE";
 }

@@ -412,7 +412,7 @@ body,
 .table-head {
   position: relative;
   z-index: 2;
-  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(4, var(--stat-w));
+  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(3, var(--stat-w));
   gap: clamp(4px, 0.5vw, 8px);
   height: clamp(30px, 4.8vh, 40px);
   margin: 0 0 8px;
@@ -472,7 +472,7 @@ body.has-18-teams .ver-rank span {
 }
 
 .ver-bar {
-  grid-template-columns: minmax(0, 1fr) repeat(4, var(--stat-w));
+  grid-template-columns: minmax(0, 1fr) repeat(3, var(--stat-w));
   gap: clamp(4px, 0.45vw, 8px);
   padding: 0 clamp(12px, 1.5vw, 22px) 0 clamp(18px, 2vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.25);
