@@ -353,7 +353,7 @@ body,
 
 .tournament-logo {
   position: relative;
-  top: auto;
+  top: -25px;
   left: auto;
   grid-column: 3;
   justify-self: start;
