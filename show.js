@@ -28,6 +28,18 @@ function fadeIn(el, dur = 500) {
     setTimeout(r, dur);
   });
 }
+
+function resolveWinnerTeamLogo(teamName) {
+  const byName = window.TEAM_MEDIA_BY_NAME || {};
+  const byRank = window.TEAM_MEDIA_BY_RANK || {};
+  const normalizedName = String(teamName || "").trim().toUpperCase();
+  const matchedByName =
+    (typeof window.resolveTeamMediaByName === "function" && window.resolveTeamMediaByName(teamName)) ||
+    byName[normalizedName] ||
+    Object.entries(byName).find(([key]) => key.trim().toUpperCase() === normalizedName)?.[1];
+  const file = (matchedByName && matchedByName.logo) || byRank[1]?.logo || "1.png";
+  return `assets/logo/${file}`;
+}
 function fadeOut(el, dur = 500) {
   return new Promise(r => {
     el.style.transition = `opacity ${dur}ms ease`;
@@ -125,14 +137,30 @@ function getChampionTeam() {
       });
       const top = teams[0];
       const name = top && (top.name || top.n);
-      if (name) return { n: name, players: Array.isArray(top.players) ? top.players : [] };
+      if (name) {
+        return {
+          n: name,
+          players: Array.isArray(top.players) ? top.players : [],
+          k: Number(top.kills ?? top.k) || 0,
+          p: Number(top.pos ?? top.p) || 0,
+          t: Number(top.total ?? top.t) || 0
+        };
+      }
     }
 
     const store = JSON.parse(localStorage.getItem(FF_OVERLAYS_KEY) || "{}");
     const keys = Object.keys(store);
     if (!keys.length) return null;
     const latest = store[keys[keys.length - 1]];
-    return latest && latest.teams && latest.teams[0] ? latest.teams[0] : null;
+    const fallback = latest && latest.teams && latest.teams[0];
+    if (!fallback) return null;
+    return {
+      n: fallback.n || fallback.name || "CHAMPION",
+      players: Array.isArray(fallback.players) ? fallback.players : [],
+      k: Number(fallback.k ?? fallback.kills) || 0,
+      p: Number(fallback.p ?? fallback.pos) || 0,
+      t: Number(fallback.t ?? fallback.total) || 0
+    };
   } catch (e) { return null; }
 }
 
@@ -151,7 +179,7 @@ function getPointsTableUrl() {
   } else if (d) {
     iframeParams.set("d", d);
   }
-  return `live.html?${iframeParams.toString()}`;
+  return `live.html?v=4&${iframeParams.toString()}`;
 }
 
 function applyShowThemeToPointsFrame(frame) {
@@ -161,6 +189,7 @@ function applyShowThemeToPointsFrame(frame) {
       console.warn("[Show] Points table theme could not be applied: frame document is unavailable.");
       return;
     }
+
     const nonstopLogo = frameDocument.querySelector(".sponsor-right .sponsor-logo");
     if (nonstopLogo) {
       nonstopLogo.src = new URL("assets/nonstop.png", frameDocument.URL).href;
@@ -171,12 +200,39 @@ function applyShowThemeToPointsFrame(frame) {
     const themeLink = frameDocument.createElement("link");
     themeLink.id = "show-live-theme";
     themeLink.rel = "stylesheet";
-    themeLink.href = new URL("show-live-theme.css?v=22", window.location.href).href;
+    themeLink.href = new URL("show-live-theme.css?v=43", window.location.href).href;
+
+    const titleMain = frameDocument.getElementById("titleMain");
+    const titlePhase = frameDocument.getElementById("titlePhase");
+    if (titleMain) titleMain.textContent = "ESPORTS";
+    if (titlePhase) titlePhase.textContent = "STANDINGS";
     frameDocument.head.appendChild(themeLink);
   };
 
   frame.addEventListener("load", applyTheme);
   applyTheme();
+}
+
+function setupShowFooterCountryLogos() {
+  document.querySelectorAll(".show-footer-country").forEach(country => {
+    const candidates = (country.dataset.logoFiles || "").split(",").filter(Boolean);
+    const image = country.querySelector("img");
+    let candidateIndex = 0;
+
+    const tryNextLogo = () => {
+      if (!image) return;
+      if (candidateIndex >= candidates.length) {
+        image.remove();
+        return;
+      }
+      image.src = `assets/country/${candidates[candidateIndex++]}`;
+    };
+
+    if (image) {
+      image.addEventListener("error", tryNextLogo);
+      tryNextLogo();
+    }
+  });
 }
 
 function refreshPointsTableFrame() {
@@ -424,28 +480,107 @@ function hideHUD() {
   });
 }
 
-/* ---- Animated sponsor and tournament Intro ---- */
-async function runDoorIntro() {
-  const wrap = document.getElementById("doorIntro");
-  if (!wrap) return;
+/* ---- 20-second code-rendered intro ---- */
+async function runDropIntro() {
+  const wrap = document.getElementById("codeIntro");
+  const scene1 = document.getElementById("codeScene1");
+  const scene2 = document.getElementById("codeScene2");
+  if (!wrap || !scene1 || !scene2) return;
+
   hideHUD();
-  wrap.classList.add("door-active");
-  await fadeIn(wrap, 250);
-  await wait(7000);
-  await fadeOut(wrap, 350);
+  wrap.style.display = "block";
+  wrap.classList.add("code-active");
+  scene1.classList.add("code-active");
+  scene2.classList.remove("code-active");
+  startCodeEmbers();
+  setupCodeCountryLogos();
+  await fadeIn(wrap, 600);
+  await wait(10000);
+  scene1.classList.remove("code-active");
+  scene2.classList.add("code-active");
+  await wait(18000);
+  await fadeOut(wrap, 600);
+  stopCodeEmbers();
   wrap.style.display = "none";
+  wrap.classList.remove("code-active");
+  scene1.classList.remove("code-active");
+  scene2.classList.remove("code-active");
   showHUD();
 }
 
-async function runDropIntro() {
-  const wrap = document.getElementById("dropIntro");
-  hideHUD();
-  wrap.classList.add("drop-active");
-  await fadeIn(wrap, 300);
-  await wait(7500 + SHOW_STAGE_EXTRA_MS + TARGETED_PAGE_EXTENSION_MS);
-  await fadeOut(wrap, 450);
-  wrap.style.display = "none";
-  showHUD();
+function setupCodeCountryLogos() {
+  document.querySelectorAll("#codeIntro .code-nation-card").forEach(card => {
+    const candidates = (card.dataset.logoFiles || "").split(",").filter(Boolean);
+    const image = card.querySelector("img");
+    let candidateIndex = 0;
+
+    const tryNextLogo = () => {
+      if (!image) return;
+      if (candidateIndex >= candidates.length) {
+        image.remove();
+        return;
+      }
+      image.src = `assets/country/${candidates[candidateIndex++]}`;
+    };
+
+    if (image) {
+      image.addEventListener("error", tryNextLogo);
+      tryNextLogo();
+    }
+  });
+}
+
+let codeEmberFrame = 0;
+let codeEmbers = [];
+
+function startCodeEmbers() {
+  const canvas = document.getElementById("codeEmbers");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  codeEmbers = Array.from({ length: 110 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.5 + 0.8,
+    vx: (Math.random() - 0.5) * 0.6,
+    vy: -(Math.random() * 1.4 + 0.4),
+    alpha: Math.random() * 0.7 + 0.3,
+    pulse: Math.random() * Math.PI * 2
+  }));
+
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    codeEmbers.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * (0.85 + Math.sin(p.pulse) * 0.15), 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245, 183, 39, ${p.alpha * (0.72 + Math.sin(p.pulse) * 0.28)})`;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = "#f5b727";
+      ctx.fill();
+      p.x += p.vx;
+      p.y += p.vy;
+      p.pulse += 0.025;
+      if (p.y < -10) {
+        p.y = canvas.height + 10;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+    codeEmberFrame = requestAnimationFrame(draw);
+  };
+  draw();
+}
+
+function stopCodeEmbers() {
+  cancelAnimationFrame(codeEmberFrame);
+  codeEmberFrame = 0;
+  codeEmbers = [];
 }
 
 /* ---- MVP Reveal ---- */
@@ -561,6 +696,7 @@ async function runMVPAnimation(players) {
     )
     .slice(0, 5);
   const animationUrl = new URL("mvp_animation.html", window.location.href);
+  animationUrl.searchParams.set("v", "4");
   animationUrl.searchParams.set("players", JSON.stringify(rankedPlayers));
 
   const frameLoaded = new Promise((resolve, reject) => {
@@ -578,12 +714,17 @@ async function runMVPAnimation(players) {
   }
 
   overlay.setAttribute("aria-hidden", "false");
+  document.body.classList.add("mvp-animation-show-footer");
   overlay.classList.add("is-visible");
-  await wait(17_000);
-  overlay.classList.remove("is-visible");
-  overlay.setAttribute("aria-hidden", "true");
-  await wait(350);
-  frame.src = "about:blank";
+  try {
+    await wait(17_000);
+  } finally {
+    overlay.classList.remove("is-visible");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("mvp-animation-show-footer");
+    await wait(350);
+    frame.src = "about:blank";
+  }
 }
 
 /* ---- Winner Reveal ---- */
@@ -752,8 +893,12 @@ function buildWinnerLineup(playerNames, teamName) {
 
     const image = document.createElement("img");
     image.alt = playerName || `Player ${index + 1}`;
-    addImageFallbacks(image, [], () => art.classList.add("is-missing"));
-    image.src = "assets/placeholder.png";
+    addImageFallbacks(
+      image,
+      [`assets/player/${index + 1}.png`, "assets/placeholder.png"],
+      () => art.classList.add("is-missing")
+    );
+    image.src = `assets/player/${encodeURIComponent(playerName)}.png`;
 
     const tag = document.createElement("div");
     tag.className = "champion-player-tag";
@@ -770,6 +915,10 @@ function runWinnerReveal(teamName) {
     const wrap = document.getElementById("winnerReveal");
     const label = document.getElementById("winnerLabel");
     const team = document.getElementById("winnerTeamName");
+    const teamLogo = document.getElementById("winnerTeamLogo");
+    const elims = document.getElementById("winnerElims");
+    const pPoints = document.getElementById("winnerPPoints");
+    const total = document.getElementById("winnerTotal");
 
     if (!wrap || !team) {
       resolve();
@@ -786,6 +935,14 @@ function runWinnerReveal(teamName) {
     buildWinnerLineup(champion && champion.players || [], winnerName);
     if (label) label.textContent = "TABLE TOPPERS";
     team.textContent = winnerName;
+    if (elims) elims.textContent = champion && champion.k || 0;
+    if (pPoints) pPoints.textContent = champion && champion.p || 0;
+    if (total) total.textContent = champion && champion.t || 0;
+    if (teamLogo) {
+      addImageFallbacks(teamLogo, ["assets/placeholder.png"], () => teamLogo.classList.add("is-missing"));
+      teamLogo.src = resolveWinnerTeamLogo(winnerName);
+      teamLogo.alt = `${winnerName} team logo`;
+    }
 
     // Restart CSS keyframe sequence cleanly on replay
     wrap.classList.remove("winner-reveal-active");
@@ -943,7 +1100,21 @@ async function runPointsTable(onTableShown) {
 
   if (!wrap) return;
   const showFooter = document.getElementById("showFooter");
-  if (showFooter) showFooter.classList.add("points-table-playing");
+  if (showFooter) {
+    showFooter.classList.add("points-table-playing");
+    let teamCount = Array.isArray(ffShowPayload && ffShowPayload.teams)
+      ? ffShowPayload.teams.length
+      : 0;
+    if (!teamCount) {
+      try {
+        teamCount = Object.keys(JSON.parse(localStorage.getItem(FF_STORAGE_KEY) || "{}")).length;
+      } catch (error) {
+        console.warn("[Show] Could not read the team count for footer visibility.", error);
+        teamCount = 0;
+      }
+    }
+    showFooter.classList.toggle("hide-for-24-teams", teamCount > 18);
+  }
 
   // iframe src is set on page load (see DOMContentLoaded) with ?d= payload for OBS
 
@@ -1003,7 +1174,10 @@ function handlePrevStage() {
   if (pointsWrap && parseFloat(getComputedStyle(pointsWrap).opacity || "0") > 0) {
     fadeOut(pointsWrap, 400).then(() => {
       const footer = document.getElementById("showFooter");
-      if (footer) footer.classList.remove("points-table-playing");
+      if (footer) {
+        footer.classList.remove("points-table-playing");
+        footer.classList.remove("hide-for-24-teams");
+      }
       return runWinnerReveal(ffChampionTeamName);
     });
     return;
@@ -1076,7 +1250,6 @@ async function runShow() {
   bg.style.opacity = 1;
   showHUD();
 
-  await runDoorIntro();
   await runDropIntro();
 
   // Show the animated top-five MVP scene before the Table Toppers reveal.
@@ -1102,6 +1275,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       frame.src = getPointsTableUrl();
     }
     setupShowLiveRefresh();
+    setupShowFooterCountryLogos();
 
     setupKeyboardNavigation();
     runShow().catch(err => {

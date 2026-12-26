@@ -1,0 +1,68 @@
+.page-energy-oval {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(72vw, 1100px);
+  height: min(36vh, 360px);
+  border: 2px solid rgba(0, 240, 255, 0.42);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  box-shadow:
+    0 0 26px rgba(0, 240, 255, 0.18),
+    inset 0 0 34px rgba(245, 183, 39, 0.10);
+  animation: pageOvalMove 7s ease-in-out infinite alternate;
+}
+
+.page-energy-oval::before,
+.page-energy-oval::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-energy-oval::before {
+  inset: 9%;
+  border: 1px solid rgba(245, 183, 39, 0.32);
+  box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.12);
+  animation: pageOvalSpin 10s linear infinite;
+}
+
+.page-energy-oval::after {
+  top: 50%;
+  left: -12%;
+  width: 124%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.8), rgba(245, 183, 39, 0.72), transparent);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+  transform: translateY(-50%);
+  animation: pageOvalSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes pageOvalMove {
+  0% {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(0.96);
+  }
+  100% {
+    transform: translate(-50%, -48%) rotate(7deg) scale(1.04);
+  }
+}
+
+@keyframes pageOvalSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pageOvalSweep {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(-50%) translateX(-18%);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-50%) translateX(18%);
+  }
+}
