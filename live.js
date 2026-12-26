@@ -234,13 +234,45 @@ function ffInitParticles() {
 }
 
 /* ---------------- rendering rows ---------------- */
+function ffResolveTeamMedia(teamName, rank) {
+  const byName = window.TEAM_MEDIA_BY_NAME || {};
+  const byRank = window.TEAM_MEDIA_BY_RANK || {};
+  const normalizedName = String(teamName || "").trim().toUpperCase();
+  const matchedByName =
+    (typeof window.resolveTeamMediaByName === "function" && window.resolveTeamMediaByName(teamName)) ||
+    byName[normalizedName] ||
+    Object.entries(byName).find(([key]) => key.trim().toUpperCase() === normalizedName)?.[1];
+  const matchedByRank = byRank[rank] || {};
+  const countryFile = (matchedByName && matchedByName.country) || matchedByRank.country || `${rank}.png`;
+  const logoFile = (matchedByName && matchedByName.logo) || matchedByRank.logo || `${rank}.png`;
+
+  return {
+    countrySrc: `assets/country/${countryFile}`,
+    logoSrc: `assets/logo/${logoFile}`,
+    countryFile,
+    logoFile
+  };
+}
+
 function ffBuildRowHTML(team, rank) {
   const rowClass = rank === 1 ? "ver-row rank-first" : "ver-row";
+  const media = ffResolveTeamMedia(team.n, rank);
   return `
     <div class="${rowClass}">
       <div class="ver-rank"><span>${rank}</span></div>
       <div class="ver-bar">
-        <div class="ver-team">${team.n}</div>
+        <div class="ver-team">
+          <span class="team-flag-slot" title="assets/country/${media.countryFile}">
+            <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
+            <span class="slot-label">${media.countryFile}</span>
+          </span>
+          <span class="team-logo-slot" title="assets/logo/${media.logoFile}">
+            <img class="team-logo-img" src="${media.logoSrc}" alt="${media.logoFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
+            <span class="slot-label">${media.logoFile}</span>
+          </span>
+          <span class="team-name-text">${team.n}</span>
+        </div>
+        <div class="ver-stat">${team.b || 0}</div>
         <div class="ver-stat">${team.p}</div>
         <div class="ver-stat">${team.k}</div>
         <div class="ver-stat">${team.t}</div>
@@ -258,7 +290,9 @@ function ffRenderRows(data) {
   const teamsPerColumn = Math.ceil(teams.length / 2);
   leftEl.innerHTML = teams.slice(0, teamsPerColumn).map((t, i) => ffBuildRowHTML(t, i + 1)).join("");
   rightEl.innerHTML = teams.slice(teamsPerColumn).map((t, i) => ffBuildRowHTML(t, teamsPerColumn + i + 1)).join("");
-  document.body.classList.toggle("has-18-teams", teams.length > 12);
+  document.body.classList.toggle("has-18-teams", teams.length > 12 && teams.length <= 18);
+  document.body.classList.toggle("has-24-teams", teams.length > 18);
+  document.body.classList.toggle("has-no-footer", teams.length > 18);
 
   const titleParts = (data.title || "OVERALL STANDINGS").split(" ");
   document.getElementById("titleMain").textContent = titleParts.shift() || "ESPORTS";
@@ -699,7 +733,7 @@ function ffExportVideo() {
     ctx.font = "700 18px Arial";
     ctx.fillStyle = "#ff9d00";
     ctx.shadowBlur = 0;
-    ctx.fillText("POWERED BY PLAYDEN", W / 2, y + 122);
+    ctx.fillText("POWERED BY NONSTOP GAMING", W / 2, y + 122);
     ctx.restore();
   }
 

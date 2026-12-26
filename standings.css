@@ -211,8 +211,7 @@ body {
   grid-template-columns:
     var(--col-rank) var(--col-team) var(--col-stat) var(--col-stat) var(--col-stat) var(--col-stat) var(--col-stat);
   column-gap: var(--col-gap);
-  background: #00FF00;
-  /* solid neon green bar */
+  background: linear-gradient(180deg, #ffe32a 0%, #ffc400 52%, #e7a900 100%);
   border-radius: 6px;
   padding: 0 10px;
   height: 50px;
@@ -226,9 +225,9 @@ body {
   justify-content: center;
   text-align: center;
   font-family: 'Montserrat', 'Arial', sans-serif;
-  font-size: 26px;
-  font-weight: 700;
-  color: #001a00;
+  font-size: 34px;
+  font-weight: 900;
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   background: transparent;
@@ -475,7 +474,7 @@ body {
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: linear-gradient(90deg, #df8100, #f5a500, #d66b00);
+  background: linear-gradient(90deg, #f2b600, #ffe32a 50%, #f2b600);
   z-index: 50;
 }
 
@@ -496,8 +495,8 @@ body {
 .standings-footer-track span {
   display: inline-flex;
   align-items: center;
-  color: #fff;
-  font: 500 24px 'Barlow Condensed', Arial, sans-serif;
+  color: #000000;
+  font: 900 28px 'Barlow Condensed', Arial, sans-serif;
   letter-spacing: 0.08em;
 }
 

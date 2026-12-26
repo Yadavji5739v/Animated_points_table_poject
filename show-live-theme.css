@@ -4,23 +4,25 @@
   --green-lime: #1355a0;
   --green-mid: #124f9c;
   --green-dark: #102f59;
-  --green-glow: #ffd900;
-  --green-bar-tip: #ed8500;
+  --green-glow: #38bdf8;
+  --green-bar-tip: #0284c7;
 }
 
 html,
 body {
-  background: #f8fbfc;
+  background: #020a0b;
 }
 
 .poster {
   background:
-    repeating-linear-gradient(130deg, transparent 0 16px, rgba(24, 67, 103, 0.085) 17px 19px),
-    linear-gradient(180deg, #f8fbfc, #e8f2f5 72%, #f8fbfc);
+    radial-gradient(ellipse 72% 48% at 50% 4%, rgba(22, 176, 152, 0.34), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 15% 55%, rgba(13, 110, 103, 0.30), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 85% 55%, rgba(13, 110, 103, 0.30), transparent 60%),
+    linear-gradient(180deg, #062b2b 0%, #041a1b 58%, #031112 100%);
 }
 
 .poster::before {
-  content: "TOURNAMENT";
+  content: "";
   position: absolute;
   z-index: 0;
   top: 16%;
@@ -35,8 +37,10 @@ body {
 .background {
   filter: none;
   background:
-    repeating-linear-gradient(130deg, transparent 0 16px, rgba(24, 67, 103, 0.04) 17px 19px),
-    linear-gradient(180deg, #f8fbfc, #e8f2f5 72%, #f8fbfc);
+    radial-gradient(ellipse 68% 46% at 50% 4%, rgba(34, 182, 162, 0.32), transparent 66%),
+    radial-gradient(ellipse 52% 48% at 0% 96%, rgba(16, 112, 102, 0.34), transparent 62%),
+    radial-gradient(ellipse 52% 48% at 100% 0%, rgba(18, 120, 108, 0.30), transparent 62%),
+    linear-gradient(160deg, #062b2b 0%, #041819 46%, #031112 100%);
 }
 
 .background > .aurora,
@@ -59,7 +63,7 @@ body {
 }
 
 .scanline {
-  background: linear-gradient(180deg, transparent, rgba(237, 133, 0, 0.16), transparent);
+  background: linear-gradient(180deg, transparent, rgba(2, 132, 199, 0.16), transparent);
 }
 
 .target-lock {
@@ -68,33 +72,33 @@ body {
 
 .target-lock::before,
 .target-crosshair {
-  background: linear-gradient(180deg, transparent, rgba(237, 133, 0, 0.38), transparent);
+  background: linear-gradient(180deg, transparent, rgba(2, 132, 199, 0.38), transparent);
 }
 
 .target-crosshair {
-  background: linear-gradient(90deg, transparent, rgba(237, 133, 0, 0.38), transparent);
+  background: linear-gradient(90deg, transparent, rgba(2, 132, 199, 0.38), transparent);
 }
 .sponsor-logo {
   filter: drop-shadow(0 3px 7px rgba(16, 47, 89, 0.2));
 }
 
 .header-divider {
-  background: linear-gradient(180deg, #ffd900, #ed8500);
-  box-shadow: 0 0 12px rgba(237, 133, 0, 0.35);
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.35);
 }
 
 .title-esports {
-  color: #1355a0;
-  text-shadow: 0 3px 10px rgba(16, 47, 89, 0.16);
+  color: #ffffff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
 
 .title-phase {
-  color: #e58400;
+  color: #38bdf8;
 }
 
 .table-head {
   color: #14365e;
-  background: linear-gradient(90deg, #ffdb00, #f5a900);
+  background: linear-gradient(90deg, #ffffff, #f2f7fa);
 }
 
 .table-head > div {
@@ -103,8 +107,8 @@ body {
 }
 
 .ver-rank {
-  border-left: 4px solid #ffd900;
-  background: #1357a4;
+  border-left: 4px solid #38bdf8;
+  background: #0a4544;
 }
 
 .ver-rank span {
@@ -112,8 +116,8 @@ body {
 }
 
 .ver-bar {
-  background: linear-gradient(108deg, #18385f 0%, #124f9c 66%, #0879ed 100%);
-  box-shadow: 0 3px 8px rgba(10, 34, 60, 0.18);
+  background: linear-gradient(108deg, #0a4544 0%, #0b3f3f 66%, #0a4d4b 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.30);
 }
 
 .ver-bar::after {
@@ -130,19 +134,19 @@ body {
 }
 
 .ver-row.rank-first .ver-bar {
-  background: linear-gradient(108deg, #18385f 0%, #124f9c 66%, #0879ed 100%);
-  box-shadow: inset 0 0 0 2px rgba(255, 217, 0, 0.72), 0 3px 8px rgba(10, 34, 60, 0.18);
+  background: linear-gradient(108deg, #0a4544 0%, #0b3f3f 66%, #0a4d4b 100%);
+  box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.72), 0 3px 8px rgba(0, 0, 0, 0.30);
 }
 
 .row.rank-1 {
-  border-color: rgba(255, 217, 0, 0.65);
-  background: linear-gradient(90deg, rgba(255, 217, 0, 0.16), rgba(255, 255, 255, 0.05));
-  box-shadow: 0 0 0 1px rgba(255, 217, 0, 0.24) inset, 0 0 20px rgba(237, 133, 0, 0.16);
+  border-color: rgba(56, 189, 248, 0.65);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.24) inset, 0 0 20px rgba(2, 132, 199, 0.16);
 }
 
 .row.rank-1 .c-rank,
 .row .c-stat.total {
-  color: #ffd900;
+  color: #38bdf8;
 }
 
 .row.rank-2,
@@ -153,20 +157,20 @@ body {
 
 .champion-screen {
   background:
-    repeating-linear-gradient(130deg, transparent 0 16px, rgba(24, 67, 103, 0.07) 17px 19px),
-    linear-gradient(180deg, #f8fbfc, #e8f2f5);
+    repeating-linear-gradient(130deg, transparent 0 16px, rgba(22, 148, 134, 0.10) 17px 19px),
+    linear-gradient(180deg, #062122, #041516);
 }
 
 .champion-glow {
-  background: radial-gradient(circle, rgba(255, 217, 0, 0.24), transparent 70%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 70%);
 }
 
 .champion-trophy {
-  filter: drop-shadow(0 0 30px rgba(237, 133, 0, 0.54));
+  filter: drop-shadow(0 0 30px rgba(2, 132, 199, 0.54));
 }
 
 .champion-label {
-  background: linear-gradient(180deg, #1355a0, #ed8500);
+  background: linear-gradient(180deg, #1355a0, #0284c7);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -178,29 +182,35 @@ body {
 /* Match the supplied standings animation: paired blue rows on a bright arena board. */
 :root {
   --pad-x: 2.5vw;
-  --table-inset: 8.5vw;
+  --table-inset: 5vw;
   --sponsor-top: 2.8vh;
   --header-top: 12vh;
-  --tables-top: 36vh;
+  --tables-top: 27vh;
   --footer-h: 14vh;
   --row-h: 6.5vh;
   --row-gap: 0.75vh;
   --rank-w: 4.1vw;
-  --stat-w: 6vw;
+  --stat-w: clamp(56px, 3.3vw, 66px);
   --col-gap: 3.6vw;
 }
 
 body.has-18-teams {
-  --tables-top: 30vh;
+  --tables-top: 25vh;
   --row-h: 5.7vh;
+  --row-gap: 0.4vh;
+}
+
+body.has-24-teams {
+  --tables-top: 22vh;
+  --row-h: 6.1vh;
   --row-gap: 0.4vh;
 }
 
 html,
 body,
 .poster {
-  background: linear-gradient(145deg, #f8fcfd 0%, #e8f2f5 54%, #f8f6ef 100%);
-  color: #153b61;
+  background: linear-gradient(180deg, #062122 0%, #041516 58%, #072221 100%);
+  color: #ffffff;
 }
 
 .poster {
@@ -214,11 +224,9 @@ body,
   left: 0;
   transform: none;
   background:
-    radial-gradient(circle at 16% 28%, rgba(255, 255, 255, 0.9) 0 1px, transparent 3px),
-    radial-gradient(circle at 78% 24%, rgba(237, 133, 0, 0.22) 0 2px, transparent 4px),
-    linear-gradient(90deg, transparent 8%, rgba(19, 85, 160, 0.08) 8.1%, transparent 8.3%),
-    linear-gradient(0deg, transparent 19%, rgba(19, 85, 160, 0.06) 19.1%, transparent 19.3%),
-    repeating-linear-gradient(135deg, transparent 0 34px, rgba(19, 85, 160, 0.045) 35px 36px, transparent 37px 74px);
+    radial-gradient(circle at 16% 28%, rgba(0, 240, 255, 0.18) 0 1px, transparent 3px),
+    radial-gradient(circle at 78% 24%, rgba(245, 183, 39, 0.20) 0 2px, transparent 4px),
+    repeating-linear-gradient(135deg, transparent 0 34px, rgba(22, 148, 134, 0.10) 35px 36px, transparent 37px 74px);
 }
 
 .poster::after {
@@ -228,15 +236,15 @@ body,
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 32%, rgba(255, 255, 255, 0.48), transparent 58%),
-    linear-gradient(180deg, transparent 75%, rgba(255, 255, 255, 0.42));
+    radial-gradient(ellipse at 50% 32%, rgba(36, 174, 158, 0.16), transparent 58%),
+    linear-gradient(180deg, transparent 75%, rgba(0, 0, 0, 0.32));
 }
 
 .background {
   z-index: 0;
   background:
-    linear-gradient(180deg, rgba(248, 252, 253, 0.62), rgba(232, 242, 245, 0.28)),
-    repeating-linear-gradient(130deg, transparent 0 22px, rgba(24, 67, 103, 0.035) 23px 24px);
+    linear-gradient(180deg, rgba(6, 33, 34, 0.72), rgba(4, 21, 22, 0.38)),
+    repeating-linear-gradient(130deg, transparent 0 22px, rgba(22, 148, 134, 0.08) 23px 24px);
 }
 
 .combat-grid {
@@ -266,16 +274,16 @@ body,
 }
 
 .sponsor-left .sponsor-logo {
-  height: clamp(36px, 4.4vh, 52px);
+  height: clamp(82px, 9vh, 110px);
   width: auto;
-  filter: drop-shadow(0 2px 6px rgba(16, 47, 89, 0.18));
+  filter: drop-shadow(0 3px 8px rgba(0, 240, 255, 0.42));
 }
 
 .sponsor-left {
-  padding: 5px 18px 5px 8px;
-  background: linear-gradient(90deg, rgba(21, 86, 154, 0.94), rgba(21, 86, 154, 0.72));
-  clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
-  box-shadow: 0 3px 10px rgba(16, 47, 89, 0.16);
+  padding: 0;
+  background: none;
+  clip-path: none;
+  box-shadow: none;
 }
 
 .sponsor-right {
@@ -294,9 +302,13 @@ body,
   left: calc(var(--table-inset) + 9px);
   z-index: 11;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(var(--col-gap) + 18px) minmax(0, 1fr);
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 0;
+}
+
+body.has-24-teams .main-header {
+  top: calc(var(--header-top) - 8vh);
 }
 
 .header-divider {
@@ -305,27 +317,27 @@ body,
 
 .header-titles {
   grid-column: 1;
-  justify-self: start;
+  justify-self: center;
   flex: none;
-  align-items: flex-start;
-  text-align: left;
-  transform: translateX(300px);
+  align-items: center;
+  text-align: center;
+  transform: none;
 }
 
 .title-esports {
   margin: 0;
-  color: #15569a;
+  color: #ffffff;
   font-size: clamp(62px, 7vw, 108px);
   line-height: 0.9;
   letter-spacing: 0.035em;
-  text-shadow: 0 2px 8px rgba(16, 47, 89, 0.16);
-  text-align: left;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  text-align: center;
 }
 
 .phase-row {
   width: 100%;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: clamp(10px, 1.4vw, 20px);
 }
 
@@ -334,7 +346,7 @@ body,
   content: "";
   width: clamp(28px, 5vw, 74px);
   height: 2px;
-  background: linear-gradient(90deg, transparent, #ed8500);
+  background: linear-gradient(90deg, transparent, #0284c7);
 }
 
 .phase-row::after {
@@ -343,29 +355,24 @@ body,
 
 .title-phase {
   margin: 0;
-  color: #e58400;
+  color: #38bdf8;
   font-size: clamp(30px, 3.8vw, 54px);
   line-height: 1;
   letter-spacing: 0.13em;
   text-shadow: 0 1px 3px rgba(16, 47, 89, 0.12);
-  text-align: left;
+  text-align: center;
 }
 
 .tournament-logo {
-  position: relative;
-  top: auto;
-  left: auto;
-  grid-column: 3;
-  justify-self: start;
-  width: clamp(180px, 25vh, 240px);
-  height: clamp(180px, 25vh, 240px);
-  flex: none;
-  margin: 0;
-  border-radius: 0;
-  background: none;
-  filter: drop-shadow(0 2px 6px rgba(16, 47, 89, 0.2));
-  transform: none;
-  animation: none;
+  display: none;
+}
+
+.standings-brand-logo {
+  top: calc(50% - 12px);
+}
+
+body.has-24-teams .standings-brand-logo {
+  top: calc(50% + 5vh - 12px);
 }
 
 .tables-wrapper {
@@ -381,8 +388,9 @@ body,
   min-width: 0;
   padding: 8px 8px 10px;
   border: 1px solid rgba(19, 71, 116, 0.2);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(211, 226, 234, 0.48));
-  box-shadow: 0 7px 18px rgba(16, 47, 89, 0.1), inset 0 0 24px rgba(255, 255, 255, 0.48);
+  border-color: rgba(56, 189, 248, 0.16);
+  background: rgba(2, 20, 21, 0.18);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.20), inset 0 0 24px rgba(0, 240, 255, 0.03);
 }
 
 .table-col::before,
@@ -398,8 +406,8 @@ body,
 .table-col::before {
   top: -1px;
   left: -1px;
-  border-top: 3px solid #ed9c00;
-  border-left: 3px solid #ed9c00;
+  border-top: 3px solid #0284c7;
+  border-left: 3px solid #0284c7;
 }
 
 .table-col::after {
@@ -412,14 +420,14 @@ body,
 .table-head {
   position: relative;
   z-index: 2;
-  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(3, var(--stat-w));
+  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(4, var(--stat-w));
   gap: clamp(4px, 0.5vw, 8px);
   height: clamp(30px, 4.8vh, 40px);
   margin: 0 0 8px;
   padding: 0 8px;
   align-items: center;
-  background: linear-gradient(90deg, #ffdb00, #f5a900);
-  box-shadow: 0 3px 8px rgba(16, 47, 89, 0.14);
+  background: linear-gradient(90deg, #ffffff, #f2f7fa);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
 }
 
 body.has-18-teams .table-head {
@@ -442,6 +450,10 @@ body.has-18-teams .table-head > div {
   white-space: nowrap;
 }
 
+.table-head > div:not(:nth-child(2)) {
+  font-size: clamp(14px, 1vw, 20px);
+}
+
 .table-head > div:nth-child(2) {
   padding-left: 6px;
 }
@@ -456,9 +468,9 @@ body.has-18-teams .table-head > div {
 
 .ver-rank {
   width: var(--rank-w);
-  border-left: 3px solid #ed8500;
-  background: linear-gradient(145deg, #183d64, #0d3157);
-  box-shadow: 0 3px 8px rgba(16, 47, 89, 0.18);
+  border-left: 3px solid #0284c7;
+  background: linear-gradient(145deg, #0a4544, #062d2d);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
 }
 
 .ver-rank span {
@@ -471,13 +483,17 @@ body.has-18-teams .ver-rank span {
   font-size: clamp(20px, 2vw, 32px);
 }
 
+body.has-24-teams .ver-rank span {
+  font-size: clamp(26px, 2.6vw, 42px);
+}
+
 .ver-bar {
-  grid-template-columns: minmax(0, 1fr) repeat(3, var(--stat-w));
+  grid-template-columns: minmax(0, 1fr) repeat(4, var(--stat-w));
   gap: clamp(4px, 0.45vw, 8px);
   padding: 0 clamp(12px, 1.5vw, 22px) 0 clamp(18px, 2vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  background: linear-gradient(108deg, #173f68 0%, #15569a 64%, #2580b9 100%);
-  box-shadow: 0 4px 10px rgba(10, 34, 60, 0.19);
+  background: linear-gradient(108deg, #0a4544 0%, #0b3f3f 64%, #0a4d4b 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 
 .ver-bar::after {
@@ -501,6 +517,103 @@ body.has-18-teams .ver-rank span {
   padding-left: 3px;
 }
 
+.ver-team {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.7vw, 10px);
+}
+
+.team-name-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-flag-slot,
+.team-logo-slot {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(4, 22, 23, 0.9);
+}
+
+.team-flag-slot {
+  width: clamp(42px, 4vw, 52px);
+  height: clamp(28px, 3vh, 34px);
+  border: 1px solid rgba(110, 224, 206, 0.35);
+  border-radius: 3px;
+}
+
+.team-logo-slot {
+  width: clamp(44px, 5vh, 54px);
+  height: clamp(44px, 5vh, 54px);
+  border: 1.5px solid rgba(56, 189, 248, 0.5);
+  border-radius: 50%;
+}
+
+.team-flag-img,
+.team-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.team-flag-img {
+  object-fit: cover;
+}
+
+.team-logo-img {
+  object-fit: contain;
+  padding: 2px;
+}
+
+.slot-label {
+  display: none;
+  padding: 2px;
+  font-size: 9px;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.team-flag-slot.missing .slot-label,
+.team-logo-slot.missing .slot-label {
+  display: block;
+}
+
+body.has-18-teams .team-flag-slot {
+  width: 34px;
+  height: 22px;
+}
+
+body.has-18-teams .team-logo-slot {
+  width: 34px;
+  height: 34px;
+}
+
+body.has-24-teams .team-flag-slot {
+  width: 42px;
+  height: 28px;
+}
+
+body.has-24-teams .team-logo-slot {
+  width: 44px;
+  height: 44px;
+}
+
+body.has-24-teams .team-logo-img {
+  width: 112%;
+  height: 112%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  padding: 0;
+  transform: scale(1.12);
+}
+
 body.has-18-teams .ver-team {
   font-size: clamp(22px, 2.3vw, 30px);
 }
@@ -509,9 +622,49 @@ body.has-18-teams .ver-stat {
   font-size: clamp(28px, 2.3vw, 30px);
 }
 
+body.has-24-teams .ver-team {
+  font-size: clamp(32px, 3vw, 48px);
+}
+
+body.has-24-teams .ver-stat {
+  font-size: clamp(20px, 1.55vw, 30px);
+}
+
+.ver-team {
+  font-size: clamp(20px, 1.4vw, 27px);
+}
+
+.ver-stat {
+  font-size: clamp(20px, 1.55vw, 30px);
+}
+
+body.has-18-teams .ver-team {
+  font-size: clamp(20px, 1.4vw, 27px);
+}
+
+body.has-18-teams .ver-stat {
+  font-size: clamp(20px, 1.55vw, 30px);
+}
+
+body.has-24-teams .ver-team {
+  font-size: clamp(20px, 1.4vw, 27px);
+}
+
+.table-head > div:not(:nth-child(2)) {
+  font-size: clamp(14px, 1vw, 20px);
+}
+
+body.has-24-teams.has-no-footer .tables-wrapper {
+  bottom: 0;
+}
+
+body.has-24-teams.has-no-footer .standings-ticker {
+  display: none !important;
+}
+
 .ver-row.rank-first .ver-bar {
-  background: linear-gradient(108deg, #173f68 0%, #15569a 64%, #2580b9 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 217, 0, 0.55), 0 4px 10px rgba(10, 34, 60, 0.19);
+  background: linear-gradient(108deg, #0a4544 0%, #0b3f3f 64%, #0a4d4b 100%);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.55), 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 
 .standings-ticker {
@@ -519,7 +672,7 @@ body.has-18-teams .ver-stat {
   z-index: 20;
   height: clamp(30px, 5vh, 48px);
   opacity: 0;
-  background: linear-gradient(90deg, #c96e17, #ed9c2c 50%, #c96e17);
+  background: linear-gradient(90deg, #0369a1, #0ea5e9 50%, #0369a1);
 }
 
 .standings-ticker-track {
@@ -532,12 +685,12 @@ body.has-18-teams .ver-stat {
 @media (max-aspect-ratio: 4 / 5) {
   :root {
     --table-inset: 3vw;
-    --tables-top: 31vh;
+    --tables-top: 30vh;
     --footer-h: 11vh;
     --row-h: 5.4vh;
     --row-gap: 0.45vh;
     --rank-w: 5vw;
-    --stat-w: 7vw;
+    --stat-w: clamp(48px, 4.2vw, 66px);
     --col-gap: 1.6vw;
   }
 
@@ -577,13 +730,13 @@ body.has-18-teams .ver-stat {
 /* Add the illustrated arena texture behind the unchanged standings layout. */
 .poster {
   background:
-    radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.96), transparent 58%),
-    radial-gradient(ellipse at 12% 72%, rgba(237, 133, 0, 0.09), transparent 36%),
-    linear-gradient(145deg, #fbfdfe 0%, #e5f0f5 54%, #f8f5eb 100%);
+    radial-gradient(ellipse at 50% 34%, rgba(36, 174, 158, 0.18), transparent 58%),
+    radial-gradient(ellipse at 12% 72%, rgba(245, 183, 39, 0.10), transparent 36%),
+    linear-gradient(145deg, #062526 0%, #041819 54%, #031112 100%);
 }
 
 .poster::before {
-  content: "PLAYDEN X NONSTOP";
+  content: "RIVALS OF ASIA";
   z-index: 3;
   top: 10%;
   left: 50%;
@@ -597,15 +750,15 @@ body.has-18-teams .ver-stat {
 
 .poster::after {
   background:
-    radial-gradient(ellipse at 50% 32%, rgba(255, 255, 255, 0.42), transparent 58%),
-    linear-gradient(180deg, transparent 72%, rgba(255, 255, 255, 0.28)),
-    repeating-linear-gradient(135deg, transparent 0 17px, rgba(19, 85, 160, 0.035) 18px 19px, transparent 20px 34px);
+    radial-gradient(ellipse at 50% 32%, rgba(36, 174, 158, 0.16), transparent 58%),
+    linear-gradient(180deg, transparent 72%, rgba(0, 0, 0, 0.28)),
+    repeating-linear-gradient(135deg, transparent 0 17px, rgba(22, 148, 134, 0.08) 18px 19px, transparent 20px 34px);
 }
 
 .background {
   background:
-    linear-gradient(180deg, rgba(248, 252, 253, 0.48), rgba(232, 242, 245, 0.18)),
-    repeating-linear-gradient(130deg, transparent 0 14px, rgba(24, 67, 103, 0.075) 15px 17px, transparent 18px 30px);
+    linear-gradient(180deg, rgba(6, 37, 38, 0.62), rgba(4, 24, 25, 0.22)),
+    repeating-linear-gradient(130deg, transparent 0 14px, rgba(22, 148, 134, 0.09) 15px 17px, transparent 18px 30px);
 }
 
 .background::before {
@@ -615,24 +768,24 @@ body.has-18-teams .ver-stat {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 24% 20%, rgba(255, 244, 173, 0.95) 0 2px, rgba(237, 133, 0, 0.6) 3px, transparent 9px),
-    radial-gradient(ellipse 3px 50px at 24% 20%, rgba(237, 133, 0, 0.34), transparent 75%),
-    radial-gradient(ellipse 50px 3px at 24% 20%, rgba(237, 133, 0, 0.34), transparent 75%),
+    radial-gradient(circle at 24% 20%, rgba(217, 243, 255, 0.95) 0 2px, rgba(2, 132, 199, 0.6) 3px, transparent 9px),
+    radial-gradient(ellipse 3px 50px at 24% 20%, rgba(2, 132, 199, 0.34), transparent 75%),
+    radial-gradient(ellipse 50px 3px at 24% 20%, rgba(2, 132, 199, 0.34), transparent 75%),
     radial-gradient(ellipse 2px 28px at 24% 20%, rgba(255, 205, 55, 0.4), transparent 75%),
     radial-gradient(ellipse 28px 2px at 24% 20%, rgba(255, 205, 55, 0.4), transparent 75%),
-    radial-gradient(circle at 83% 56%, rgba(255, 244, 173, 0.9) 0 2px, rgba(237, 133, 0, 0.5) 3px, transparent 8px),
-    radial-gradient(ellipse 2px 36px at 83% 56%, rgba(237, 133, 0, 0.28), transparent 75%),
-    radial-gradient(ellipse 36px 2px at 83% 56%, rgba(237, 133, 0, 0.28), transparent 75%),
-    radial-gradient(circle at 68% 12%, rgba(255, 244, 173, 0.85) 0 2px, rgba(237, 133, 0, 0.42) 3px, transparent 7px),
-    radial-gradient(ellipse 2px 25px at 68% 12%, rgba(237, 133, 0, 0.24), transparent 75%),
-    radial-gradient(ellipse 25px 2px at 68% 12%, rgba(237, 133, 0, 0.24), transparent 75%);
+    radial-gradient(circle at 83% 56%, rgba(217, 243, 255, 0.9) 0 2px, rgba(2, 132, 199, 0.5) 3px, transparent 8px),
+    radial-gradient(ellipse 2px 36px at 83% 56%, rgba(2, 132, 199, 0.28), transparent 75%),
+    radial-gradient(ellipse 36px 2px at 83% 56%, rgba(2, 132, 199, 0.28), transparent 75%),
+    radial-gradient(circle at 68% 12%, rgba(217, 243, 255, 0.85) 0 2px, rgba(2, 132, 199, 0.42) 3px, transparent 7px),
+    radial-gradient(ellipse 2px 25px at 68% 12%, rgba(2, 132, 199, 0.24), transparent 75%),
+    radial-gradient(ellipse 25px 2px at 68% 12%, rgba(2, 132, 199, 0.24), transparent 75%);
 }
 
 .background > .particles-bg {
   display: block;
   opacity: 0.2;
   background-image:
-    radial-gradient(circle, rgba(237, 133, 0, 0.58) 1px, transparent 2px),
+    radial-gradient(circle, rgba(2, 132, 199, 0.58) 1px, transparent 2px),
     radial-gradient(circle, rgba(19, 85, 160, 0.32) 1px, transparent 2px);
   background-size: 130px 130px, 210px 210px;
   animation-duration: 26s;
@@ -659,14 +812,14 @@ body.has-18-teams .ver-stat {
   width: clamp(42px, 6vw, 104px);
   aspect-ratio: 1;
   background:
-    radial-gradient(circle, #fff8cc 0 5%, #ffd900 9%, #ed8500 28%, rgba(237, 133, 0, 0.14) 53%, transparent 72%);
+    radial-gradient(circle, #d9f3ff 0 5%, #38bdf8 9%, #0284c7 28%, rgba(2, 132, 199, 0.14) 53%, transparent 72%);
   clip-path: polygon(
     50% 0, 57% 35%, 78% 9%, 66% 40%,
     100% 50%, 66% 59%, 88% 91%, 57% 65%,
     50% 100%, 43% 65%, 12% 91%, 34% 59%,
     0 50%, 34% 41%, 21% 9%, 43% 35%
   );
-  filter: drop-shadow(0 0 12px rgba(237, 133, 0, 0.52));
+  filter: drop-shadow(0 0 12px rgba(2, 132, 199, 0.52));
   animation: standingsStarPulse 3.4s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -725,10 +878,10 @@ body.has-18-teams .ver-stat {
 
 .wall-left {
   transform: rotate(180deg);
-  border-left: 3px solid #ed8500;
+  border-left: 3px solid #0284c7;
 }
 
 .wall-right {
   inset: 22% 1.2% 20% auto;
-  border-right: 3px solid #ed8500;
+  border-right: 3px solid #0284c7;
 }

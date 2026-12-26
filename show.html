@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>FF Broadcast Show</title>
+  <title>Rivals of Asia Broadcast Show</title>
   <link rel="stylesheet" href="show.css?v=9">
-  <link rel="stylesheet" href="show-theme.css?v=20">
-  <link rel="stylesheet" href="show-intro.css?v=24">
-  <link rel="stylesheet" href="show-winner.css?v=14">
+  <link rel="stylesheet" href="show-theme.css?v=21">
+  <link rel="stylesheet" href="show-intro.css?v=36">
+  <link rel="stylesheet" href="show-winner.css?v=36">
+  <link rel="stylesheet" href="page-energy-oval.css?v=1">
 </head>
 <body>
+<div class="page-energy-oval" aria-hidden="true"></div>
 
 <!-- Branded intro fade overlay -->
 <div id="fadeOverlay"></div>
@@ -49,87 +51,56 @@
 <div class="hud-corner bl" id="hc3"></div>
 <div class="hud-corner br" id="hc4"></div>
 
-<!-- 1. Split-door opening -->
-<div id="doorIntro" aria-hidden="true">
-  <div class="door-halo"></div>
-  <div class="door-logo">
-    <img src="assets/clash-preview.png" alt="Nonstop Clash Season 1">
-  </div>
-  <div class="door-panel door-panel-left">
-    <span></span><i></i>
-  </div>
-  <div class="door-panel door-panel-right">
-    <span></span><i></i>
-  </div>
-  <div class="door-floor"></div>
-  <div class="door-readout">PLAYDEN x NONSTOP CLASH // SEASON 1</div>
-</div>
+<!-- 1. 20-second code-rendered Rivals of Asia intro -->
+<div id="codeIntro" aria-hidden="true">
+  <div class="code-grid-floor"></div>
+  <div class="code-spotlight code-spotlight-left"></div>
+  <div class="code-spotlight code-spotlight-right"></div>
+  <canvas id="codeEmbers"></canvas>
 
-<!-- 2. Video-matched Nonstop Clash intro -->
-<div id="dropIntro" aria-hidden="true">
-  <div class="intro-grid"></div>
-  <div class="intro-particles"></div>
-  <div class="intro-beams"></div>
-
-  <div class="intro-brand">
-    <img src="assets/clash-preview.png" alt="Nonstop Clash Season 1" class="intro-logo">
-    <div class="intro-presents">SEASON 1</div>
-  </div>
-
-  <div class="intro-side-card intro-side-left">
-    <div class="intro-card-label">POWERED BY</div>
-    <img src="assets/playdan.png" alt="Playden">
-  </div>
-  <div class="intro-side-card intro-side-right">
-    <div class="intro-card-label">CO-POWERED BY</div>
-    <img src="assets/nonstop.png" alt="Nonstop Gaming">
-  </div>
-
-  <div class="intro-main-panel">
-    <div class="intro-event-name"><span>NONSTOP</span><span>CLASH S1</span></div>
-    <div class="intro-divider"><span></span><b></b><span></span></div>
-    <div class="intro-copowered">CO-POWERED BY <strong>NON-STOP GAMING</strong></div>
-    <div class="intro-copowered">POWERED BY <strong>PLAYDEN</strong></div>
-    <div class="intro-prize"><span>PRIZE POOL</span><b>₹ 50,000</b></div>
-  </div>
-
-  <div class="intro-social">
-    <img class="intro-social-mark" src="assets/social-instagram.png" alt="Instagram">
-    <img class="intro-social-mark" src="assets/social-youtube.png" alt="YouTube">
-    <img class="intro-social-mark intro-kick" src="assets/social-kick.png" alt="Kick">
-    <span>NONSTOPGAMING</span>
-  </div>
-
-  <div class="intro-ticker">
-    <div class="intro-ticker-track">
-      <span>PLAYDEN App <img class="ticker-playden-logo" src="assets/playdan.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playdan.png" alt=""> ///</span>
-      <span aria-hidden="true">PLAYDEN App <img class="ticker-playden-logo" src="assets/playdan.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playdan.png" alt=""> ///</span>
+  <section id="codeScene1" class="code-scene code-scene-one">
+    <img src="assets/new_logo.png" class="code-roa-logo" alt="Rivals of Asia">
+    <!-- <div class="code-badge">Official Tournament Broadcast</div> -->
+    <h1 class="code-main-title">Rivals of Asia</h1>
+    <div class="code-divider"></div>
+    <div class="code-prize-box">
+      <div class="code-prize-label">Prize Pool</div>
+      <div class="code-prize-amount">₹ 1,00,000</div>
     </div>
-  </div>
+  </section>
+
+  <section id="codeScene2" class="code-scene code-scene-two">
+    <div class="code-logo-row">
+      <img src="assets/nonstop.png" class="code-nonstop-logo" alt="Nonstop Gaming">
+    </div>
+    <div class="code-powered-label">Powered By</div>
+    <div class="code-powered-brand">Nonstop Gaming</div>
+    <div class="code-teams-label">Teams from Asian countries</div>
+    <div class="code-nations-track">
+      <div class="code-nation-card" data-logo-files="india.png" style="--nation-delay: 0s"><img alt="India flag"><b>India</b></div>
+      <div class="code-nation-card" data-logo-files="nepal.jpg" style="--nation-delay: 2s"><img alt="Nepal flag"><b>Nepal</b></div>
+      <div class="code-nation-card" data-logo-files="vietnam.webp" style="--nation-delay: 4s"><img alt="Vietnam flag"><b>Vietnam</b></div>
+      <div class="code-nation-card" data-logo-files="thailand.webp" style="--nation-delay: 6s"><img alt="Thailand flag"><b>Thailand</b></div>
+      <div class="code-nation-card" data-logo-files="pakistan.webp" style="--nation-delay: 8s"><img alt="Pakistan flag"><b>Pakistan</b></div>
+      <div class="code-nation-card" data-logo-files="bangladesh.jpg" style="--nation-delay: 10s"><img alt="Bangladesh flag"><b>Bangladesh</b></div>
+      <div class="code-nation-card" data-logo-files="indonesia.webp" style="--nation-delay: 12s"><img alt="Indonesia flag"><b>Indonesia</b></div>
+    </div>
+  </section>
 </div>
 
 <!-- 4. Tournament Intro -->
 <div id="tournamentIntro" hidden>
-  <!-- Left Side Partner Panel -->
-  <div class="ti-side-panel ti-left-panel">
-    <div class="ti-side-label">POWERED BY</div>
-    <div class="ti-side-logo-wrap">
-      <img src="assets/playdan.png" alt="Playden" class="ti-side-logo">
-    </div>
-    <!-- <div class="ti-side-text">PLAYDEN</div> -->
-  </div>
-
   <!-- Center Content -->
   <div class="ti-center">
     <!-- Top Badge -->
     <div class="ti-top-logo-wrap">
-      <img src="assets/clash.png" alt="Nonstop Clash Season 1" class="ti-top-logo">
+      <img src="assets/new_logo.png" alt="Rivals of Asia" class="ti-top-logo">
     </div>
 
-    <!-- Nonstop Clash Season 1 badge -->
+    <!-- Rivals of Asia badge -->
     <div class="title-content">
       <div class="title-text">
-        NONSTOP CLASH SEASON 1
+        RIVALS OF ASIA
       </div>
       
       <div class="title-underline"></div>
@@ -139,7 +110,7 @@
     </div>
     <div class="ti-badge" id="tiBadge"></div>
     <!-- Main Title -->
-    <div class="ti-title" id="tiTitle">NONSTOP CLASH</div>
+    <div class="ti-title" id="tiTitle">RIVALS OF ASIA</div>
 
     <!-- Subtitle -->
     <div class="ti-sub" id="tiSub"></div>
@@ -149,7 +120,7 @@
 
     <div class="copowered-content">
         <div class="copowered-text">
-            CO-POWERED BY NON-STOP GAMING
+            RIVALS OF ASIA • POWERED BY NONSTOP GAMING
         </div>
 
         <div class="copowered-line">
@@ -162,7 +133,7 @@
 </div>
     <!-- Bottom Logo -->
     <div class="ti-bottom-logo-wrap">
-      PRIZE POOL :- 50,000 INR
+      PRIZE POOL :- 1,00,000 INR
     </div>
 
     <!-- Social Icons -->
@@ -182,7 +153,7 @@
 
   <!-- Right Side Partner Panel -->
   <div class="ti-side-panel ti-right-panel">
-    <div class="ti-side-label">CO-POWERED BY</div>
+    <div class="ti-side-label">POWERED BY</div>
     <div class="ti-side-logo-wrap">
       <img src="assets/nonstop.png" alt="Nonstop Gaming" class="ti-side-logo1">
     </div>
@@ -245,9 +216,6 @@
   <canvas id="winnerCanvas"></canvas>
 
   <div class="winner-corner-logos" aria-label="Tournament sponsors">
-    <div class="winner-corner-logo winner-corner-logo-playden">
-      <img src="assets/playdan.png" alt="Playden">
-    </div>
     <div class="winner-corner-logo winner-corner-logo-nonstop">
       <img src="assets/nonstop.png" alt="Nonstop Gaming">
     </div>
@@ -270,7 +238,10 @@
     <span class="hud-bracket bl" aria-hidden="true"></span>
     <span class="hud-bracket br" aria-hidden="true"></span>
 
-    <strong class="winner-team-name" id="winnerTeamName">TEAM NAME</strong>
+    <div class="winner-team-identity">
+      <img id="winnerTeamLogo" class="winner-team-logo" alt="Team logo">
+      <strong class="winner-team-name" id="winnerTeamName">TEAM NAME</strong>
+    </div>
 
     <div class="winner-hud-divider">
       <span></span><b></b><span></span>
@@ -279,6 +250,12 @@
     <div class="winner-prize-box" id="winnerPrizeBox">
       <span class="winner-lightning-sweep" aria-hidden="true"></span>
       <span class="winner-prize-text">🏆 #1 TABLE TOPPERS 🏆</span>
+    </div>
+
+    <div class="winner-stats" id="winnerStats">
+      <div class="winner-stat"><span>ELIMS</span><strong id="winnerElims">0</strong></div>
+      <div class="winner-stat"><span>P.POINT</span><strong id="winnerPPoints">0</strong></div>
+      <div class="winner-stat"><span>TOTAL</span><strong id="winnerTotal">0</strong></div>
     </div>
 
     <div class="winner-lineup" id="winnerLineup" aria-label="Winning team players"></div>
@@ -294,8 +271,8 @@
 
   <div class="winner-ticker" aria-hidden="true">
     <div class="winner-ticker-track">
-      <span><i>//</i> TABLE TOPPERS <i>//</i> PLAY WITH PRIDE <i>//</i> CHAMPIONS <i>//</i> NONSTOP CLASH</span>
-      <span><i>//</i> TABLE TOPPERS <i>//</i> PLAY WITH PRIDE <i>//</i> CHAMPIONS <i>//</i> NONSTOP CLASH</span>
+      <span><i>//</i> RIVALS OF ASIA <i>//</i> POWERED BY NONSTOP GAMING <i>//</i></span>
+      <span><i>//</i> RIVALS OF ASIA <i>//</i> POWERED BY NONSTOP GAMING <i>//</i></span>
     </div>
   </div>
 </div>
@@ -333,8 +310,38 @@
 
   <footer id="showFooter" class="show-footer animation-footer" aria-label="Tournament footer">
     <div class="ticker-track">
-      <span>PLAY WITH PRIDE <img class="ticker-playden-logo" src="assets/playdan.png" alt=""> <b>///</b> PLAY EXCLUSIVELY ON PLAYDEN APP <b>///</b> NONSTOP CLASH SEASON 1 <img class="ticker-clash-logo" src="assets/clash.png" alt=""> <b>///</b> NONSTOP GAMING <img class="ticker-nonstop-logo" src="assets/nonstop.png" alt=""> <b>///</b></span>
-      <span aria-hidden="true">PLAY WITH PRIDE <img class="ticker-playden-logo" src="assets/playdan.png" alt=""> <b>///</b> PLAY EXCLUSIVELY ON PLAYDEN APP <b>///</b> NONSTOP CLASH SEASON 1 <img class="ticker-clash-logo" src="assets/clash.png" alt=""> <b>///</b> NONSTOP GAMING <img class="ticker-nonstop-logo" src="assets/nonstop.png" alt=""> <b>///</b></span>
+      <div class="show-footer-sequence">
+        <div class="show-footer-side">RIVALS OF ASIA<img src="assets/new_logo.png" class="show-footer-roa-logo" alt="Rivals of Asia"></div>
+        <div class="show-footer-center">
+          <span>POWERED BY NONSTOP GAMING</span>
+          <img src="assets/nonstop.png" class="show-footer-nonstop-logo" alt="Nonstop Gaming">
+          <span>• TEAMS FROM</span>
+          <div class="show-footer-country" data-logo-files="india.png"><span>INDIA</span><img alt="India flag"></div>
+          <div class="show-footer-country" data-logo-files="vietnam.webp"><span>VIETNAM</span><img alt="Vietnam flag"></div>
+          <div class="show-footer-country" data-logo-files="thailand.webp"><span>THAILAND</span><img alt="Thailand flag"></div>
+          <div class="show-footer-country" data-logo-files="nepal.jpg"><span>NEPAL</span><img alt="Nepal flag"></div>
+          <div class="show-footer-country" data-logo-files="bangladesh.jpg"><span>BANGLADESH</span><img alt="Bangladesh flag"></div>
+          <div class="show-footer-country" data-logo-files="pakistan.webp"><span>PAKISTAN</span><img alt="Pakistan flag"></div>
+          <div class="show-footer-country" data-logo-files="indonesia.webp"><span>INDONESIA</span><img alt="Indonesia flag"></div>
+        </div>
+        <div class="show-footer-side">RIVALS OF ASIA<img src="assets/new_logo.png" class="show-footer-roa-logo" alt="Rivals of Asia"></div>
+      </div>
+      <div class="show-footer-sequence" aria-hidden="true">
+        <!-- <div class="show-footer-side">RIVALS OF ASIA<img src="assets/new_logo.png" class="show-footer-roa-logo" alt="Rivals of Asia"></div> -->
+        <div class="show-footer-center">
+          <span>POWERED BY NONSTOP GAMING</span>
+          <img src="assets/nonstop.png" class="show-footer-nonstop-logo" alt="Nonstop Gaming">
+          <span>• TEAMS FROM</span>
+          <div class="show-footer-country" data-logo-files="india.png"><span>INDIA</span><img alt="India flag"></div>
+          <div class="show-footer-country" data-logo-files="vietnam.webp"><span>VIETNAM</span><img alt="Vietnam flag"></div>
+          <div class="show-footer-country" data-logo-files="thailand.webp"><span>THAILAND</span><img alt="Thailand flag"></div>
+          <div class="show-footer-country" data-logo-files="nepal.jpg"><span>NEPAL</span><img alt="Nepal flag"></div>
+          <div class="show-footer-country" data-logo-files="bangladesh.jpg"><span>BANGLADESH</span><img alt="Bangladesh flag"></div>
+          <div class="show-footer-country" data-logo-files="pakistan.webp"><span>PAKISTAN</span><img alt="Pakistan flag"></div>
+          <div class="show-footer-country" data-logo-files="indonesia.webp"><span>INDONESIA</span><img alt="Indonesia flag"></div>
+        </div>
+        <div class="show-footer-side">RIVALS OF ASIA<img src="assets/new_logo.png" class="show-footer-roa-logo" alt="Rivals of Asia"></div>
+      </div>
     </div>
   </footer>
 
@@ -344,7 +351,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="supabase-config.js"></script>
-<script src="overlay-data.js?v=4"></script>
-<script src="show.js?v=13"></script>
+<script src="overlay-data.js?v=5"></script>
+<script src="team-media.js?v=1"></script>
+<script src="show.js?v=50"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 const STORAGE_KEY = "ff_teams_data";
 const OVERLAY_TITLE_KEY = "ff_overlay_title";
 const MAX_TEAMS = 12;
-const MAX_BG_TEAMS = 18;
+const MAX_BG_TEAMS = 24;
 
 (function setupBackToChoiceRedirect() {
   const BACK_REDIRECT_KEY = "ff_back_to_b_ts";
@@ -431,6 +431,69 @@ document.addEventListener("DOMContentLoaded", () => {
   return 0;
 });
 
+  const teamCount = teams.length;
+  const bgRowHeight = teamCount <= 12
+    ? 58
+    : teamCount <= 19
+      ? Math.max(64, 84 - ((teamCount - 13) * 4))
+      : teamCount === 20
+        ? 62
+        : Math.max(58, 62 - (teamCount - 20));
+  document.body.style.setProperty("--bg-row-height", `${bgRowHeight.toFixed(2)}px`);
+  document.body.classList.toggle("has-bg-footer", teamCount > 12 && teamCount < 20);
+
+  document.querySelectorAll(".bg-footer .footer-country, .pointable-theme .footer-country").forEach(country => {
+    const candidates = (country.dataset.logoFiles || "").split(",").filter(Boolean);
+    const image = country.querySelector("img");
+    let candidateIndex = 0;
+
+    const tryNextLogo = () => {
+      if (!image) return;
+      if (candidateIndex >= candidates.length) {
+        image.remove();
+        return;
+      }
+      image.src = `assets/country/${candidates[candidateIndex++]}`;
+    };
+
+    if (image) {
+      image.addEventListener("error", tryNextLogo);
+      tryNextLogo();
+    }
+  });
+
+  /* =====================
+     Shared helpers for Country Flag & Team Logo (team-media.js)
+     Used by standings.html, ver.html, and bg.html
+  ===================== */
+  const resolveTeamMedia = (teamName, rank) => {
+    const byName = window.TEAM_MEDIA_BY_NAME || {};
+    const byRank = window.TEAM_MEDIA_BY_RANK || {};
+    const normalizedName = String(teamName || "").trim().toUpperCase();
+    const matchedByName =
+      (typeof window.resolveTeamMediaByName === "function" && window.resolveTeamMediaByName(teamName)) ||
+      byName[normalizedName] ||
+      Object.entries(byName).find(([key]) => key.trim().toUpperCase() === normalizedName)?.[1];
+    const matchedByRank = byRank[rank] || {};
+
+    const countryFile = (matchedByName && matchedByName.country) || matchedByRank.country || `${rank}.png`;
+    const logoFile = (matchedByName && matchedByName.logo) || matchedByRank.logo || `${rank}.png`;
+
+    return {
+      countryFile,
+      logoFile,
+      countrySrc: `assets/country/${countryFile}`,
+      logoSrc: `assets/logo/${logoFile}`
+    };
+  };
+
+  const TROPHY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="roaGoldCup" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff0a6"/><stop offset="55%" stop-color="#e5b342"/><stop offset="100%" stop-color="#a8731b"/></linearGradient></defs><path fill="url(#roaGoldCup)" d="M19 4h-2V3a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1H5a1 1 0 0 0-1 1v2a4 4 0 0 0 3.24 3.92A5.01 5.01 0 0 0 11 14.9V18H8.5a1 1 0 0 0-1 1v2h9v-2a1 1 0 0 0-1-1H13v-3.1a5.01 5.01 0 0 0 3.76-3.98A4 4 0 0 0 20 7V5a1 1 0 0 0-1-1ZM6 7V6h1v2.82A2 2 0 0 1 6 7Zm12 0a2 2 0 0 1-1 1.82V6h1v1Z"/></svg>`;
+
+  const buildTotalBoxSvg = (strokeColor) => `
+    <svg class="total-chamfer-svg" viewBox="0 0 112 86" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="1,1 111,1 111,72 98,85 1,85" fill="#062222" stroke="${strokeColor}" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+    </svg>
+  `;
 
   /* =====================
      NORMAL (standings.html)
@@ -439,38 +502,94 @@ document.addEventListener("DOMContentLoaded", () => {
   if (table) {
     table.innerHTML = "";
     teams.slice(0, MAX_TEAMS).forEach((t, i) => {
+      const rank = i + 1;
+      const rankClass =
+        rank === 1 ? "rank-first" :
+        rank === 2 ? "rank-second" :
+        rank === 3 ? "rank-third" : "";
+      const totalStroke =
+        rank === 1 ? "#ecc052" :
+        rank === 2 ? "#cfd8de" :
+        rank === 3 ? "#d4925a" : "#d4a94c";
+      const media = resolveTeamMedia(t.name, rank);
+      const trophyHtml = rank === 1 ? `<span class="rank-trophy" aria-hidden="true">${TROPHY_SVG}</span>` : "";
+
       table.innerHTML += `
-        <div class="row">
-          <div class="cell-rank">${i + 1}</div>
-          <div class="cell-team">${t.name}</div>
-          <div class="cell-stat">${t.booyah || 0}</div>
-          <div class="cell-stat">${t.kills}</div>
-          <div class="cell-stat">${t.pos}</div>
-          <div class="cell-stat">${t.total}</div>
+        <div class="row roa-row ${rankClass}">
+          <div class="cell-rank">${rank}</div>
+          <div class="roa-bar">
+            <div class="cell-team">
+              <span class="team-flag-slot" title="assets/country/${media.countryFile}">
+                <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
+                <span class="slot-label">${media.countryFile}</span>
+              </span>
+              <span class="team-logo-slot" title="assets/logo/${media.logoFile}">
+                <img class="team-logo-img" src="${media.logoSrc}" alt="${media.logoFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
+                <span class="slot-label">${media.logoFile}</span>
+              </span>
+              <span class="team-name-text">${t.name}</span>
+              ${trophyHtml}
+            </div>
+            <div class="cell-stat">${t.booyah || 0}</div>
+            <div class="cell-stat">${t.kills}</div>
+            <div class="cell-stat">${t.pos}</div>
+            <div class="cell-stat stat-total">${buildTotalBoxSvg(totalStroke)}<span class="total-value">${t.total}</span></div>
+          </div>
         </div>
       `;
     });
   }
 
   /* =====================
-     VER VIEW (ver.html) & 18-TEAM VIEW (bg.html)
+     VER VIEW (ver.html) & 24-TEAM VIEW (bg.html)
+     Loads country flags from assets/country/ and team logos from assets/logo/.
+     Edit filenames in team-media.js (supports matching by team name OR rank).
   ===================== */
   const renderVerRow = (t, rank, container, showBgStats = false) => {
-    const rowClass = rank === 1 ? "ver-row rank-first" : "ver-row";
+    const rankClass =
+      rank === 1 ? "rank-first" :
+      rank === 2 ? "rank-second" :
+      rank === 3 ? "rank-third" : "";
+    const rowClass = rankClass ? `ver-row ${rankClass}` : "ver-row";
+
+    const totalStroke =
+      rank === 1 ? "#ecc052" :
+      rank === 2 ? "#cfd8de" :
+      rank === 3 ? "#d4925a" : "#d4a94c";
+
+    const media = resolveTeamMedia(t.name, rank);
+
+    const totalCell = `<div class="ver-stat stat-total">${buildTotalBoxSvg(totalStroke)}<span class="total-value">${t.total}</span></div>`;
+
     const stats = showBgStats
       ? `<div class="ver-stat">${t.booyah || 0}</div>
         <div class="ver-stat">${t.games || 0}</div>
         <div class="ver-stat">${t.pos}</div>
         <div class="ver-stat">${t.kills}</div>
-        <div class="ver-stat">${t.total}</div>`
-      : `<div class="ver-stat">${t.kills}</div>
+        ${totalCell}`
+      : `<div class="ver-stat">${t.booyah || 0}</div>
+        <div class="ver-stat">${t.kills}</div>
         <div class="ver-stat">${t.pos}</div>
-        <div class="ver-stat">${t.total}</div>`;
+        ${totalCell}`;
+
+    const trophyHtml = rank === 1 ? `<span class="rank-trophy" aria-hidden="true">${TROPHY_SVG}</span>` : "";
+
     container.innerHTML += `
       <div class="${rowClass}">
-        <div class="ver-rank"><span>${rank}</span></div>
+        <div class="ver-rank"><span class="rank-shield">${rank}</span></div>
         <div class="ver-bar">
-          <div class="ver-team">${t.name}</div>
+          <div class="ver-team">
+            <span class="team-flag-slot" title="assets/country/${media.countryFile}">
+              <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
+              <span class="slot-label">${media.countryFile}</span>
+            </span>
+            <span class="team-logo-slot" title="assets/logo/${media.logoFile}">
+              <img class="team-logo-img" src="${media.logoSrc}" alt="${media.logoFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
+              <span class="slot-label">${media.logoFile}</span>
+            </span>
+            <span class="team-name-text">${t.name}</span>
+            ${trophyHtml}
+          </div>
           ${stats}
         </div>
       </div>
@@ -493,7 +612,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =====================
-     HORIZONTAL 18 TEAMS (bg.html)
+     HORIZONTAL 24 TEAMS (bg.html)
   ===================== */
   const left = document.getElementById("leftTable");
   const right = document.getElementById("rightTable");
@@ -637,24 +756,38 @@ async function downloadImage() {
   poster.style.top = "0";
 
   // html2canvas drops CSS repeating-linear-gradient(130deg, ...); rasterize the
-  // diagonal lines onto a PNG background layer for standings/ver/bg exports.
+  // diagonal lines onto a PNG background layer for both standings and rivals themes.
   const isStandingsTheme = document.body.classList.contains("pointable-theme");
-  const isVerOrBgTheme = document.body.classList.contains("ver-theme") || document.body.classList.contains("bg-theme");
-  if (isStandingsTheme || isVerOrBgTheme) {
-    const posterWidth = poster.offsetWidth || (isStandingsTheme ? 1080 : 1920);
-    const posterHeight = poster.offsetHeight || (isStandingsTheme ? 1350 : 1080);
+  const isRivalsTheme = document.body.classList.contains("rivals-theme");
+  if (isStandingsTheme && !isRivalsTheme) {
+    const posterWidth = poster.offsetWidth || 1080;
+    const posterHeight = poster.offsetHeight || 1350;
     const diagUrl = createDiagonalBgDataUrl(posterWidth, posterHeight, {
       angleDeg: 130,
-      spacing: isStandingsTheme ? 18 : 19,
+      spacing: 18,
       lineWidth: 2.2,
-      lineColor: isStandingsTheme ? "rgba(19, 63, 101, 0.11)" : "rgba(24, 67, 103, 0.095)",
-      radialHighlight: isStandingsTheme
+      lineColor: "rgba(19, 63, 101, 0.11)",
+      radialHighlight: true
     });
-    const baseGrad = isStandingsTheme
-      ? "linear-gradient(180deg, #fbfdfe, #e7f1f5 76%, #f9fcfd)"
-      : "linear-gradient(180deg, #f8fbfc, #e8f2f5 72%, #f8fbfc)";
+    const baseGrad = "linear-gradient(180deg, #fbfdfe, #e7f1f5 76%, #f9fcfd)";
     poster.style.backgroundImage = `url("${diagUrl}"), ${baseGrad}`;
     poster.style.backgroundSize = "100% 100%";
+  } else if (isRivalsTheme) {
+    const bgLayer = poster.querySelector(".arena-bg-image");
+    if (bgLayer) {
+      const posterWidth = poster.offsetWidth || 1920;
+      const posterHeight = poster.offsetHeight || 1080;
+      const diagUrl = createDiagonalBgDataUrl(posterWidth, posterHeight, {
+        angleDeg: 146,
+        spacing: 28,
+        lineWidth: 2,
+        lineColor: "rgba(56, 212, 192, 0.085)",
+        radialHighlight: false
+      });
+      bgLayer.dataset.origBg = bgLayer.style.backgroundImage || "";
+      bgLayer.style.backgroundImage = `url("${diagUrl}")`;
+      bgLayer.style.backgroundSize = "100% 100%";
+    }
   }
 
   try {
@@ -674,6 +807,11 @@ async function downloadImage() {
       item.parent.replaceChild(item.input, item.span);
     });
     Object.assign(poster.style, originalPosterStyle);
+    const bgLayerRestore = poster.querySelector(".arena-bg-image");
+    if (bgLayerRestore && "origBg" in bgLayerRestore.dataset) {
+      bgLayerRestore.style.backgroundImage = bgLayerRestore.dataset.origBg;
+      delete bgLayerRestore.dataset.origBg;
+    }
     elementsToHide.forEach((element, index) => {
       element.style.display = originalDisplays[index];
     });

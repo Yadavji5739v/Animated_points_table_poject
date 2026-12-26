@@ -396,7 +396,7 @@ body {
         90deg,
         transparent,
         #20ddff 20%,
-        #ffd447 50%,
+        #38bdf8 50%,
         #20ddff 80%,
         transparent
     );
@@ -444,11 +444,11 @@ body {
 .copowered-side {
     width: 90px;
     height: 2px;
-    background: #ffd000;
+    background: #38bdf8;
 
     box-shadow:
-        0 0 5px rgba(255, 208, 0, 0.7),
-        0 0 10px rgba(255, 208, 0, 0.3);
+        0 0 5px rgba(56, 189, 248, 0.7),
+        0 0 10px rgba(56, 189, 248, 0.3);
 }
 
 .copowered-content {
@@ -460,7 +460,7 @@ body {
 /* TEXT */
 
 .copowered-text {
-    color: #ffd000;
+    color: #38bdf8;
 
     font-size: 32px;
     font-weight: 700;
@@ -476,7 +476,7 @@ body {
     white-space: nowrap;
 
     text-shadow:
-        0 0 5px rgba(255, 208, 0, 0.4);
+        0 0 5px rgba(56, 189, 248, 0.4);
 }
 
 /* GREEN LINE UNDER TEXT */
@@ -529,13 +529,13 @@ body {
 .ti-sub {
   font-size: 35px;
   letter-spacing: 5px;
-  color: #ffd447;
+  color: #38bdf8;
   text-transform: uppercase;
   margin: 20px 0 40px 0;
   opacity: 0;
   transform: translateY(20px);
   /* text-shadow: 
-    0 0 15px rgba(255, 212, 71, 0.8),
+    0 0 15px rgba(56, 189, 248, 0.8),
     0 0 30px rgba(32, 221, 255, 0.4); */
   text-align: center;
   font-weight: 700;
@@ -689,8 +689,8 @@ body {
   margin-top: -150px;
   margin-bottom: 280px;
   text-transform: uppercase;
-  color: #ffd447;
-  /* text-shadow: 0 0 30px #b1ff14, 0 0 60px rgba(255, 243, 20, 0.4); */
+  color: #38bdf8;
+  /* text-shadow: 0 0 30px #b1ff14, 0 0 60px rgba(56, 189, 248, 0.4); */
   opacity: 0;
   transform: translateY(-40px);
   z-index: 5;
@@ -762,8 +762,8 @@ body {
 .rank-1 .mvp-card {
   width: 390px;
   min-height: 200px;
-  border-color: #ffd700;
-  box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+  border-color: #38bdf8;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
 }
 
 .card-info {
@@ -910,7 +910,7 @@ body {
   z-index: 5;
   opacity: 0;
   transform: scale(0) rotate(-20deg);
-  filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.9));
+  filter: drop-shadow(0 0 40px rgba(56, 189, 248, 0.9));
   animation-play-state: paused;
 }
 
@@ -1032,7 +1032,7 @@ body {
   font-size: 150px;
   z-index: 5;
   animation: celebTrophy 1.5s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.9));
+  filter: drop-shadow(0 0 50px rgba(56, 189, 248, 0.9));
 }
 
 @keyframes celebTrophy {
@@ -1051,7 +1051,7 @@ body {
   letter-spacing: 8px;
   text-transform: uppercase;
   z-index: 5;
-  background: linear-gradient(180deg, #ffd700, #20ddff);
+  background: linear-gradient(180deg, #38bdf8, #20ddff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-align: center;
@@ -1070,11 +1070,11 @@ body {
 .celeb-mvp-badge {
   font-size: 28px;
   letter-spacing: 4px;
-  color: #ffd700;
+  color: #38bdf8;
   text-transform: uppercase;
   z-index: 5;
   margin-top: 12px;
-  text-shadow: 0 0 15px #ffd700;
+  text-shadow: 0 0 15px #38bdf8;
   opacity: 0.9;
 }
 

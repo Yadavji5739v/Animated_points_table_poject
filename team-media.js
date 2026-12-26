@@ -1,0 +1,103 @@
+/* =====================================================================
+   TEAM FLAG & LOGO IMAGE SETTINGS (Used by ver.html and bg.html)
+   ---------------------------------------------------------------------
+   Drop your image files into:
+     - assets/country/   -> Country flag images
+     - assets/logo/      -> Team logo images
+
+   Then type the EXACT filename (with extension, e.g. .png / .jpg / .webp)
+   in EITHER section below:
+
+   OPTION A (Recommended): Match by TEAM NAME
+     Logos stay attached to the right team even when rankings change!
+     Example:
+       "S8UL": { country: "india.png", logo: "s8ul.png" },
+
+   OPTION B: Match by RANK NUMBER (1 to 18)
+     Used automatically if a team is not listed in Option A.
+     Just save images as 1.png, 2.png, ... OR change the filenames below.
+   ===================================================================== */
+
+// OPTION A: Match by Team Name (UPPERCASE team name as shown in table)
+window.TEAM_MEDIA_BY_NAME = {
+  "iQOO TOTAL GAMING":  { aliases: ["IQOO TG", "TG", "TG ESPORTS", "TOTAL GAMING"], country: "india.png", logo: "iqoo-total-gaming.png" },
+  "GODLIKE ESPORTS":    { aliases: ["GL", "GODLIKE"],                 country: "india.png",       logo: "godlike-esports.png" },
+  "RNT XSPARK":         { aliases: ["RNT", "RNT ESPORTS"],            country: "india.png",       logo: "rnt-xspark.png" },
+  "MUNNA BHAI GAMING":  { aliases: ["MBG", "MUNNA BHAI", "MUNNA"],    country: "india.png",       logo: "munna-bhai-gaming.png" },
+  "WAG":                { aliases: ["WAG ESPORTS"],                    country: "vietnam.webp",   logo: "wag.png" },
+  "TITANIC ESP":        { aliases: ["TT", "TITANIC", "TITANIC ESPORTS"], country: "thailand.webp", logo: "titanic-esp.png" },
+
+  "iQOO OG X ELITE":    { aliases: ["IQOO OG", "OG ELITE", "OG", "IQOO OG X"], country: "india.png", logo: "iqoo-og-x-elite.png" },
+  "CLUTZA ESPORTS":     { aliases: ["CTZ", "CLUTZA"],                  country: "india.png",       logo: "clutza-esports.png" },
+  "INFINITY ESP":       { aliases: ["INF", "INFINITY"],                country: "bangladesh.jpg", logo: "infinity-esp.png" },
+  "TEAM FLASH":         { aliases: ["TF", "FLASH"],                    country: "vietnam.webp",   logo: "team-flash.png" },
+  "BTR ACADEMY":        { aliases: ["BTR", "BIGETRON", "BIGETRON ACADEMY"], country: "indonesia.webp", logo: "btr-academy.png" },
+  "SINGH GAMING":       { aliases: ["SINGH", "SINGH GAMING ESPORTS"],  country: "india.png",       logo: "singh-gaming.png" },
+
+  "TEAM APEX GAMING":   { aliases: ["TEAM APEX", "APEX GAMING", "TAG", "APEX"], country: "india.png", logo: "team-apex-gaming.jpeg" },
+  "NG PROS":            { aliases: ["NG", "NONSTOP PROS", "NONSTOP GAMING"], country: "india.png", logo: "ng-pros.png" },
+  "DRS GAMING":         { aliases: ["DRS", "DRS ESPORTS"],             country: "nepal.jpg", logo: "drs-gaming.png" },
+  "AVIDA":              { aliases: ["AVIDA ESPORTS"],                    country: "thailand.webp", logo: "avida.png" },
+  "DESI GAMER ESPORT":  { aliases: ["DESI GAMER", "DG", "DESI GAMER ESPORTS"], country: "india.png", logo: "desi-gamer-esport.png" },
+  "GOW":                { aliases: ["GOW ESPORTS"],                      country: "vietnam.webp", logo: "gow.png" },
+
+  "RESURRECTION ESP":   { aliases: ["RESURRECTION", "RES", "RES ESPORTS"], country: "india.png", logo: "resurrection-esp.png" },
+  "S8UL ESPORTS":       { aliases: ["S8UL", "S8UL ESP"],                 country: "india.png", logo: "s8ul-esports.png" },
+  "HOTSHOT":            { aliases: ["HOTSHOTS", "HOTSHOT ESPORTS"],       country: "pakistan.webp", logo: "hotshot.jpg" },
+  "HORAA ESP":          { aliases: ["HORAA", "HORAA ESPORTS"],            country: "nepal.jpg", logo: "horaa-esp.png" },
+  "P ESPORTS":          { aliases: ["P ESP", "PE", "P ESPORT"],           country: "vietnam.webp", logo: "p-esports.jpg" },
+  "DESI CHHORA ESP":    { aliases: ["DESI CHHORA", "DCE", "DESI CHHORA ESPORTS"], country: "india.png", logo: "desi-chhora-esp.png" }
+};
+
+window.resolveTeamMediaByName = (teamName) => {
+  const normalize = value => String(value || "")
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const normalizedName = normalize(teamName);
+  if (!normalizedName) return null;
+
+  const entries = Object.entries(window.TEAM_MEDIA_BY_NAME || {});
+  const exactMatch = entries.find(([name, media]) =>
+    normalize(name) === normalizedName ||
+    (media.aliases || []).some(alias => normalize(alias) === normalizedName)
+  );
+  if (exactMatch) return exactMatch[1];
+
+  if (normalizedName.length < 3) return null;
+
+  const partialMatches = entries.filter(([name, media]) => {
+    const candidates = [name, ...(media.aliases || [])].map(normalize);
+    return candidates.some(candidate =>
+      candidate.length >= 3 &&
+      (candidate.includes(normalizedName) || normalizedName.includes(candidate))
+    );
+  });
+
+  return partialMatches.length === 1 ? partialMatches[0][1] : null;
+};
+
+// OPTION B: Match by Rank Position (1 to 12 for ver.html, 1 to 18 for bg.html)
+// Files are loaded from: assets/country/<country> and assets/logo/<logo>
+window.TEAM_MEDIA_BY_RANK = {
+  1:  { country: "1.png",  logo: "1.png"  },
+  2:  { country: "2.png",  logo: "2.png"  },
+  3:  { country: "3.png",  logo: "3.png"  },
+  4:  { country: "4.png",  logo: "4.png"  },
+  5:  { country: "5.png",  logo: "5.png"  },
+  6:  { country: "6.png",  logo: "6.png"  },
+  7:  { country: "7.png",  logo: "7.png"  },
+  8:  { country: "8.png",  logo: "8.png"  },
+  9:  { country: "9.png",  logo: "9.png"  },
+  10: { country: "10.png", logo: "10.png" },
+  11: { country: "11.png", logo: "11.png" },
+  12: { country: "12.png", logo: "12.png" },
+  13: { country: "13.png", logo: "13.png" },
+  14: { country: "14.png", logo: "14.png" },
+  15: { country: "15.png", logo: "15.png" },
+  16: { country: "16.png", logo: "16.png" },
+  17: { country: "17.png", logo: "17.png" },
+  18: { country: "18.png", logo: "18.png" }
+};

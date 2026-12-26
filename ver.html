@@ -3,44 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FF Points Table</title>
+  <title>Rivals of Asia – Overall Standings</title>
   <link rel="stylesheet" href="ver.css">
   <link rel="stylesheet" href="premium-ui.css">
   <link rel="stylesheet" href="animated-bg.css">
-  <link rel="stylesheet" href="ver-theme.css?v=18">
+  <link rel="stylesheet" href="ver-theme.css?v=31">
 </head>
-<body class="ver-theme">
+<body class="ver-theme rivals-theme">
   <main class="poster">
-    <div class="page-watermark" aria-hidden="true">
-      <span>PLAYDEN x NONSTOP</span>
-      <span>PLAYDEN x NONSTOP</span>
-      <span>PLAYDEN x NONSTOP</span>
-    </div>
+    <!-- Professional Esports Arena Backdrop -->
     <div class="ver-background" aria-hidden="true">
-      <div class="ver-plane"></div>
-      <div class="ver-spark spark-one"></div>
-      <div class="ver-spark spark-two"></div>
+      <div class="arena-bg-image"></div>
+      <div class="arena-overlay"></div>
+      <div class="arena-spotlights"></div>
+      <div class="arena-hud-lines"></div>
+      <div class="arena-frame"></div>
     </div>
 
+    <!-- Diagonal Esports Background Watermark -->
+    <div class="page-watermark" aria-hidden="true">
+      <span>RIVALS OF ASIA</span>
+      <span>RIVALS OF ASIA</span>
+      <span>RIVALS OF ASIA</span>
+      <span>RIVALS OF ASIA</span>
+      <span>RIVALS OF ASIA</span>
+      <span>RIVALS OF ASIA</span>
+      <span>RIVALS OF ASIA</span>
+      <span>RIVALS OF ASIA</span>
+    </div>
+
+    <!-- Broadcast Header -->
     <header class="ver-header">
-      <img src="assets/playden-navy.png" class="ver-logo ver-logo-playden" alt="Playden">
-      <div class="ver-center-stack">
-        <img src="assets/clash.png" class="ver-logo-center" alt="Nonstop Clash Season 1">
-        <div class="ver-title">
-          <div class="ver-title-row">
-            <input type="text" class="title-esports" value="OVERALL" aria-label="Main title">
-            <input type="text" class="title-phase" value="STANDINGS" aria-label="Subtitle">
-          </div>
+      <div class="broadcast-badge">
+        <div class="org-logo-wrap">
+          <img src="assets/nonstop.png" class="ver-logo ver-logo-org" alt="Nonstop Gaming">
         </div>
       </div>
-      <img src="assets/nonstop.png" class="ver-logo ver-logo-right" alt="Nonstop Gaming">
+
+      <div class="ver-center-stack">
+        <div class="ver-logo-frame">
+          <img src="assets/new_logo.png" class="ver-logo-center" alt="Rivals of Asia">
+        </div>
+      </div>
+
     </header>
 
+    <!-- Main Title Block -->
+    <section class="ver-title" aria-label="Standings title">
+      <div class="ver-title-row">
+        <input type="text" class="title-esports" value="GRAND FINALS" aria-label="Main title" autocomplete="off" spellcheck="false">
+        <input type="text" class="title-phase" value="OVERALL STANDINGS" aria-label="Subtitle" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="ver-subtitle-row">
+        <span class="subtitle-line" aria-hidden="true"></span>
+        <!-- <input type="text" class="ver-subtitle" id="subtitleInput" value="BATTLE FOR SUPREMACY" aria-label="Event tagline" autocomplete="off" spellcheck="false"> -->
+        <span class="subtitle-line" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- Two-Column Standings Tables (12 Teams: 1–6 left, 7–12 right) -->
     <section class="tables-wrapper" aria-label="Team standings">
       <div class="table-col">
         <div class="table-head">
-          <div class="head-spacer"></div>
-          <div>TEAM NAME</div>
+          <div class="th-rank">RANK</div>
+          <div class="th-team">TEAM</div>
+          <div>BOOYAH</div>
           <div>ELIMS</div>
           <div>P.POINT</div>
           <div>TOTAL</div>
@@ -49,8 +76,9 @@
       </div>
       <div class="table-col">
         <div class="table-head">
-          <div class="head-spacer"></div>
-          <div>TEAM NAME</div>
+          <div class="th-rank">RANK</div>
+          <div class="th-team">TEAM</div>
+          <div>BOOYAH</div>
           <div>ELIMS</div>
           <div>P.POINT</div>
           <div>TOTAL</div>
@@ -59,16 +87,28 @@
       </div>
     </section>
 
-    <footer class="ver-footer" aria-hidden="true">
-      <div class="ver-footer-track">
-        <span>PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> ///</span>
-        <span aria-hidden="true">PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> /// Nonstop Clash Season 1 <img src="assets/clash.png" alt=""> /// #Play Exclusively On PLAYDEN App <img class="ticker-playden-logo" src="assets/playden-transparent.png" alt=""> ///</span>
+    <!-- Gold Broadcast Footer Bar -->
+    <footer class="ver-footer bg-footer">
+      <div class="footer-item footer-left">
+        RIVALS OF ASIA
+      </div>
+      <div class="footer-item footer-center">
+        <span>POWERED BY NONSTOP GAMING</span>
+        <img src="assets/nonstop.png" class="footer-nonstop-logo" alt="Nonstop Gaming">
+        <span> TEAMS FROM</span>
+        <span class="footer-country" data-logo-files="india.png"><span>INDIA</span><img alt="India flag"></span>
+        <span class="footer-country" data-logo-files="vietnam.webp"><span>VIETNAM</span><img alt="Vietnam flag"></span>
+        <span class="footer-country" data-logo-files="thailand.webp"><span>THAILAND</span><img alt="Thailand flag"></span>
+        <span class="footer-country" data-logo-files="nepal.jpg"><span>NEPAL</span><img alt="Nepal flag"></span>
+        <span class="footer-country" data-logo-files="bangladesh.jpg"><span>BANGLADESH</span><img alt="Bangladesh flag"></span>
+        <span class="footer-country" data-logo-files="pakistan.webp"><span>PAKISTAN</span><img alt="Pakistan flag"></span>
+        <span class="footer-country" data-logo-files="indonesia.webp"><span>INDONESIA</span><img alt="Indonesia flag"></span>
       </div>
     </footer>
   </main>
 
   <div class="ver-controls download-wrapper no-export">
-    <button class="upload-btn" onclick="window.location.href='index.html';">Upload More Files</button>
+    <button id="uploadMoreBtn" class="upload-btn" onclick="window.location.href='index.html';">Upload More Files</button>
     <button id="downloadBtn" class="download-btn">Download PNG</button>
     <button id="resetBtn" class="reset-btn">Reset Standings</button>
   </div>
@@ -76,7 +116,8 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js"></script>
-  <script src="script.js?v=6"></script>
+  <script src="team-media.js?v=1"></script>
+  <script src="script.js?v=23"></script>
   <script>
     const verPoster = document.querySelector(".poster");
     function fitVerPoster() {
@@ -85,6 +126,58 @@
     }
     fitVerPoster();
     window.addEventListener("resize", fitVerPoster);
+
+    // Keep title inputs snugly sized around their text
+    function fitInlineInput(input, minW = 80, pad = 16) {
+      if (!input) return;
+      const styles = getComputedStyle(input);
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.font = `${styles.fontWeight} ${styles.fontSize} ${styles.fontFamily}`;
+      const spacing = parseFloat(styles.letterSpacing) || 0;
+      const text = (input.value || input.placeholder || " ").toUpperCase();
+      const width = ctx.measureText(text).width + spacing * Math.max(text.length - 1, 0) + pad;
+      input.style.width = `${Math.max(minW, Math.ceil(width))}px`;
+    }
+
+    const metaInput = document.getElementById("matchMetaInput");
+    const subtitleInput = document.getElementById("subtitleInput");
+    const titleInputs = [
+      { el: document.querySelector(".title-esports"), min: 140, pad: 18 },
+      { el: document.querySelector(".title-phase"), min: 180, pad: 18 },
+      { el: subtitleInput, min: 180, pad: 24 },
+      { el: metaInput, min: 220, pad: 18 }
+    ];
+
+    // Persist optional match pill and subtitle text
+    if (metaInput) {
+      const savedMeta = localStorage.getItem("ff_rivals_match_meta");
+      if (savedMeta) metaInput.value = savedMeta;
+      metaInput.addEventListener("input", () => {
+        localStorage.setItem("ff_rivals_match_meta", metaInput.value);
+        fitInlineInput(metaInput, 220, 18);
+      });
+    }
+    if (subtitleInput) {
+      const savedSub = localStorage.getItem("ff_rivals_subtitle");
+      if (savedSub) subtitleInput.value = savedSub;
+      subtitleInput.addEventListener("input", () => {
+        localStorage.setItem("ff_rivals_subtitle", subtitleInput.value);
+        fitInlineInput(subtitleInput, 180, 24);
+      });
+    }
+
+    const fitAll = () => titleInputs.forEach(({ el, min, pad }) => fitInlineInput(el, min, pad));
+    titleInputs.forEach(({ el, min, pad }) => {
+      if (!el) return;
+      el.addEventListener("input", () => fitInlineInput(el, min, pad));
+    });
+    fitAll();
+    window.addEventListener("load", fitAll);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitAll);
+    }
   </script>
 </body>
 </html>
