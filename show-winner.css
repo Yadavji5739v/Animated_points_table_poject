@@ -506,6 +506,10 @@
   animation: winnerTeamLogoIn 650ms cubic-bezier(.16, .84, .25, 1) 4s forwards;
 }
 
+#winnerReveal.winner-reveal-active .winner-team-identity .winner-team-name {
+  animation: winnerTeamLogoIn 650ms cubic-bezier(.16, .84, .25, 1) 4s forwards;
+}
+
 .winner-hud-divider {
   width: 78%;
   display: grid;
