@@ -244,13 +244,9 @@ function ffResolveTeamMedia(teamName, rank) {
     Object.entries(byName).find(([key]) => key.trim().toUpperCase() === normalizedName)?.[1];
   const matchedByRank = byRank[rank] || {};
   const countryFile = (matchedByName && matchedByName.country) || matchedByRank.country || `${rank}.png`;
-  const logoFile = (matchedByName && matchedByName.logo) || matchedByRank.logo || `${rank}.png`;
-
   return {
     countrySrc: `assets/country/${countryFile}`,
-    logoSrc: `assets/logo/${logoFile}`,
-    countryFile,
-    logoFile
+    countryFile
   };
 }
 
@@ -265,10 +261,6 @@ function ffBuildRowHTML(team, rank) {
           <span class="team-flag-slot" title="assets/country/${media.countryFile}">
             <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
             <span class="slot-label">${media.countryFile}</span>
-          </span>
-          <span class="team-logo-slot" title="assets/logo/${media.logoFile}">
-            <img class="team-logo-img" src="${media.logoSrc}" alt="${media.logoFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
-            <span class="slot-label">${media.logoFile}</span>
           </span>
           <span class="team-name-text">${team.n}</span>
         </div>

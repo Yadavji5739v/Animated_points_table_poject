@@ -463,7 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =====================
-     Shared helpers for Country Flag & Team Logo (team-media.js)
+     Shared helper for Country Flags (team-media.js)
      Used by standings.html, ver.html, and bg.html
   ===================== */
   const resolveTeamMedia = (teamName, rank) => {
@@ -477,13 +477,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const matchedByRank = byRank[rank] || {};
 
     const countryFile = (matchedByName && matchedByName.country) || matchedByRank.country || `${rank}.png`;
-    const logoFile = (matchedByName && matchedByName.logo) || matchedByRank.logo || `${rank}.png`;
-
     return {
       countryFile,
-      logoFile,
-      countrySrc: `assets/country/${countryFile}`,
-      logoSrc: `assets/logo/${logoFile}`
+      countrySrc: `assets/country/${countryFile}`
     };
   };
 
@@ -523,10 +519,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
                 <span class="slot-label">${media.countryFile}</span>
               </span>
-              <span class="team-logo-slot" title="assets/logo/${media.logoFile}">
-                <img class="team-logo-img" src="${media.logoSrc}" alt="${media.logoFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
-                <span class="slot-label">${media.logoFile}</span>
-              </span>
               <span class="team-name-text">${t.name}</span>
               ${trophyHtml}
             </div>
@@ -542,7 +534,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================
      VER VIEW (ver.html) & 24-TEAM VIEW (bg.html)
-     Loads country flags from assets/country/ and team logos from assets/logo/.
+     Loads country flags from assets/country/.
      Edit filenames in team-media.js (supports matching by team name OR rank).
   ===================== */
   const renderVerRow = (t, rank, container, showBgStats = false) => {
@@ -582,10 +574,6 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="team-flag-slot" title="assets/country/${media.countryFile}">
               <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
               <span class="slot-label">${media.countryFile}</span>
-            </span>
-            <span class="team-logo-slot" title="assets/logo/${media.logoFile}">
-              <img class="team-logo-img" src="${media.logoSrc}" alt="${media.logoFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
-              <span class="slot-label">${media.logoFile}</span>
             </span>
             <span class="team-name-text">${t.name}</span>
             ${trophyHtml}

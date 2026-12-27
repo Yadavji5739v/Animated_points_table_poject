@@ -179,7 +179,7 @@ function getPointsTableUrl() {
   } else if (d) {
     iframeParams.set("d", d);
   }
-  return `live.html?v=4&${iframeParams.toString()}`;
+  return `live.html?v=5&${iframeParams.toString()}`;
 }
 
 function applyShowThemeToPointsFrame(frame) {
