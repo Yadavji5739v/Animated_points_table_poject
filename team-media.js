@@ -22,7 +22,7 @@
 window.TEAM_MEDIA_BY_NAME = {
   "iQOO TOTAL GAMING":  { aliases: ["IQOO TG", "TG", "TG ESPORTS", "TOTAL GAMING"], country: "india.png", logo: "iqoo-total-gaming.png" },
   "GODLIKE ESPORTS":    { aliases: ["GL", "GODLIKE"],                 country: "india.png",       logo: "godlike-esports.png" },
-  "RNT XSPARK":         { aliases: ["RNT", "RNT ESPORTS"],            country: "india.png",       logo: "rnt-xspark.png" },
+  "RNT XSPARK":         { aliases: ["RNT", "RNTX", "RNT ESPORTS", "RNT XSPARK"], country: "india.png",       logo: "rnt-xspark.png" },
   "MUNNA BHAI GAMING":  { aliases: ["MBG", "MUNNA BHAI", "MUNNA"],    country: "india.png",       logo: "munna-bhai-gaming.png" },
   "WAG":                { aliases: ["WAG ESPORTS"],                    country: "vietnam.webp",   logo: "wag.png" },
   "TITANIC ESP":        { aliases: ["TT", "TTN", "TITANIC", "TITANIC ESPORTS"], country: "thailand.webp", logo: "titanic-esp.png" },
