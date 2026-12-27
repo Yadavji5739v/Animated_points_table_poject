@@ -397,6 +397,8 @@ body.rivals-theme .broadcast-badge {
 /* Solid crisp fills with rich drop-shadows so html2canvas renders identically */
 .title-esports {
   color: #f4fafa;
+  position: relative;
+  top: 12px;
   text-shadow:
     0 2px 0 rgba(16, 48, 48, 0.9),
     0 6px 24px rgba(0, 0, 0, 0.72),
@@ -405,6 +407,8 @@ body.rivals-theme .broadcast-badge {
 
 .title-phase {
   color: #38bdf8;
+  position: relative;
+  top: 12px;
   text-shadow:
     0 2px 0 rgba(74, 48, 10, 0.92),
     0 6px 24px rgba(0, 0, 0, 0.75),
