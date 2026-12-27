@@ -966,7 +966,7 @@ body.rivals-theme .poster * {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 5px;
+  gap: 10px;
   margin-left: 4px;
 }
 
