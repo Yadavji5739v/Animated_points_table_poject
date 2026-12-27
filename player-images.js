@@ -1,4 +1,9 @@
 (() => {
+  const playerImageAliases = {
+    "BTR ACADEMY": {
+      ELJIEE: "ejlie.jpg"
+    }
+  };
   const normalize = value => String(value || "")
     .trim()
     .toUpperCase()
@@ -55,8 +60,14 @@
   };
 
   const findClosestImage = (teamName, playerName) => {
-    const imageFiles = getTeamImageFiles(teamName);
+    const teamFolder = getTeamFolder(teamName);
+    const imageFiles = getTeamImageFiles(teamFolder);
     const playerTokens = tokens(playerName);
+    const aliasedImage = playerTokens
+      .map(token => (playerImageAliases[teamFolder] || {})[token])
+      .find(fileName => imageFiles.includes(fileName));
+    if (aliasedImage) return aliasedImage;
+
     const closestImage = imageFiles
       .map(fileName => {
         const fileStem = fileName.replace(/\.[^.]+$/, "");
