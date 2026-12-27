@@ -698,6 +698,12 @@ body {
   object-position: center bottom;
 }
 
+.mvp-player-image.is-placeholder {
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
 .mvp-player-details {
   position: relative;
   z-index: 2;

@@ -689,9 +689,9 @@
 }
 
 #winnerReveal .champion-player-art img.is-placeholder {
-  object-fit: contain;
-  object-position: center bottom;
-  background: #fff;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
   filter: none;
 }
 
@@ -1146,6 +1146,8 @@
   opacity: 1;
   transform: none;
   animation: none;
+  font-style: normal;
+  text-shadow: none;
 }
 
 body.mvp-animation-show-footer #showFooter {
