@@ -723,16 +723,17 @@ body {
   align-items: flex-end;
   justify-content: center;
   position: relative;
+  overflow: hidden;
   z-index: 10;
   margin-bottom: -2px;
 }
 
 .player-img {
-  height: 400px;
-  width: auto;
-  max-width: 380px;
-  object-fit: contain;
-  margin-top:150px;
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center top;
   display: block;
 }
 
@@ -742,8 +743,9 @@ body {
 } */
 
 .rank-1 .player-img {
-  height: 460px;
-  max-width: 430px;
+  height: 100%;
+  width: 100%;
+  max-width: none;
 }
 
 .mvp-card {

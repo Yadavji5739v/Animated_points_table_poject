@@ -111,8 +111,8 @@ function loadMVP() {
 
     const portrait = document.createElement("img");
     portrait.className = "player-portrait";
-    portrait.src = "assets/placeholder.png";
     portrait.alt = `${player.name} character portrait`;
+    window.setPlayerPortrait(portrait, player.team, player.name);
 
     const rankMarker = document.createElement("span");
     rankMarker.className = "player-rank";

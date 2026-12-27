@@ -622,7 +622,7 @@ function buildMVPCards(players) {
     wrap.innerHTML = `
       <div class="rank-badge">${rankLabels[i]}</div>
       <div class="player-img-wrap">
-        <img class="player-img" src="assets/placeholder.png" alt="player">
+        <img class="player-img" alt="Player portrait">
       </div>
       <div class="mvp-card">
         <div class="card-info">
@@ -631,6 +631,9 @@ function buildMVPCards(players) {
           <div class="team-line">TEAM NAME: <span class="team-val">${(p.team || "—").toUpperCase()}</span></div>
         </div>
       </div>`;
+    const portrait = wrap.querySelector(".player-img");
+    portrait.alt = `${p.name || "Player"} portrait`;
+    window.setPlayerPortrait(portrait, p.team, p.name);
     container.appendChild(wrap);
   });
 }
@@ -870,16 +873,41 @@ function buildWinnerLineup(playerNames, teamName) {
   if (!container) return;
 
   const roster = Array.isArray(playerNames)
-    ? playerNames.filter(name => typeof name === "string" && name.trim()).slice(0, 4)
+    ? playerNames.filter(name => typeof name === "string" && name.trim()).slice(0, 5)
     : [];
+  const imageFiles = window.getTeamPlayerImages(teamName);
+  const lineup = [];
+  const usedFiles = new Set();
 
-  if (roster.length < 4) {
-    console.warn(`[Show] Found ${roster.length} player name(s) for the top-point team "${teamName}". Check the uploaded match log for all four player names.`);
+  roster.forEach(playerName => {
+    const fileName = window.findClosestTeamPlayerImage(teamName, playerName);
+    const image = imageFiles.find(entry => entry.fileName === fileName);
+    if (!image || usedFiles.has(fileName)) return;
+    lineup.push({ playerName: image.playerName, fileName });
+    usedFiles.add(fileName);
+  });
+
+  imageFiles.forEach(image => {
+    if (lineup.length >= 5 || usedFiles.has(image.fileName)) return;
+    lineup.push(image);
+    usedFiles.add(image.fileName);
+  });
+
+  roster.forEach(playerName => {
+    if (lineup.length >= 5) return;
+    lineup.push({ playerName, fileName: null });
+  });
+
+  while (lineup.length < 5) {
+    lineup.push({ playerName: `PLAYER ${lineup.length + 1}`, fileName: null });
+  }
+
+  if (imageFiles.length < 5) {
+    console.warn(`[Show] Found ${imageFiles.length} player image(s) for "${teamName}". Add up to five portraits to assets/player-images/${teamName}.`);
   }
 
   container.replaceChildren();
-  for (let index = 0; index < 4; index++) {
-    const playerName = roster[index] || `PLAYER ${index + 1}`;
+  lineup.forEach(({ playerName, fileName }, index) => {
     const card = document.createElement("div");
     card.className = "champion-player";
 
@@ -893,12 +921,11 @@ function buildWinnerLineup(playerNames, teamName) {
 
     const image = document.createElement("img");
     image.alt = playerName || `Player ${index + 1}`;
-    addImageFallbacks(
-      image,
-      [`assets/player/${index + 1}.png`, "assets/placeholder.png"],
-      () => art.classList.add("is-missing")
-    );
-    image.src = `assets/player/${encodeURIComponent(playerName)}.png`;
+    if (fileName) {
+      window.setPlayerImageFile(image, teamName, fileName);
+    } else {
+      window.setPlayerPortrait(image, teamName, playerName);
+    }
 
     const tag = document.createElement("div");
     tag.className = "champion-player-tag";
@@ -907,7 +934,7 @@ function buildWinnerLineup(playerNames, teamName) {
     art.append(placeholder, image);
     card.append(art, tag);
     container.appendChild(card);
-  }
+  });
 }
 
 function runWinnerReveal(teamName) {
