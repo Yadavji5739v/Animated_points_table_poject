@@ -21,13 +21,13 @@
 // OPTION A: Match by Team Name (UPPERCASE team name as shown in table)
 window.TEAM_MEDIA_BY_NAME = {
   "iQOO TOTAL GAMING":  { aliases: ["IQOO TG", "TG", "TG ESPORTS", "TOTAL GAMING"], country: "india.png", logo: "iqoo-total-gaming.png" },
-  "GODLIKE ESPORTS":    { aliases: ["GL", "GODLIKE"],                 country: "india.png",       logo: "godlike-esports.png" },
+  "GODLIKE ESPORTS":    { aliases: ["GL", "GODLIKE", "GODL"],         country: "india.png",       logo: "godlike-esports.png" },
   "RNT XSPARK":         { aliases: ["RNT", "RNTX", "RNT ESPORTS", "RNT XSPARK"], country: "india.png",       logo: "rnt-xspark.png" },
   "MUNNA BHAI GAMING":  { aliases: ["MBG", "MUNNA BHAI", "MUNNA"],    country: "india.png",       logo: "munna-bhai-gaming.png" },
   "WAG":                { aliases: ["WAG ESPORTS"],                    country: "vietnam.webp",   logo: "wag.png" },
   "TITANIC ESP":        { aliases: ["TT", "TTN", "TITANIC", "TITANIC ESPORTS"], country: "thailand.webp", logo: "titanic-esp.png" },
 
-  "iQOO OG X ELITE":    { aliases: ["IQOO OG", "OG ELITE", "OG", "IQOO OG X"], country: "india.png", logo: "iqoo-og-x-elite.png" },
+  "iQOO OG X ELITE":    { aliases: ["IQOO OG", "OG ELITE", "OG", "IQOO OG X", "IQOO OGXELITE", "IQOOOGXELITE"], country: "india.png", logo: "iqoo-og-x-elite.png" },
   "CLUTZA ESPORTS":     { aliases: ["CTZ", "CLUTZA"],                  country: "india.png",       logo: "clutza-esports.png" },
   "INFINITY ESP":       { aliases: ["INF", "INFINITY"],                country: "bangladesh.jpg", logo: "infinity-esp.png" },
   "TEAM FLASH":         { aliases: ["TF", "FLASH"],                    country: "vietnam.webp",   logo: "team-flash.png" },
