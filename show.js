@@ -40,6 +40,14 @@ function resolveWinnerTeamLogo(teamName) {
   const file = (matchedByName && matchedByName.logo) || byRank[1]?.logo || "1.png";
   return `assets/logo/${file}`;
 }
+
+function getWinnerTeamWordmark(teamName) {
+  const words = String(teamName || "").toUpperCase().match(/[A-Z0-9]+/g) || [];
+  return words.find(word => word.length <= 3) ||
+    words.map(word => word.charAt(0)).join("").slice(0, 4) ||
+    "TEAM";
+}
+
 function fadeOut(el, dur = 500) {
   return new Promise(r => {
     el.style.transition = `opacity ${dur}ms ease`;
@@ -584,19 +592,6 @@ function stopCodeEmbers() {
 }
 
 /* ---- MVP Reveal ---- */
-function addImageFallbacks(image, fallbackSources, onMissing) {
-  let fallbackIndex = 0;
-  image.addEventListener("error", () => {
-    if (fallbackIndex < fallbackSources.length) {
-      image.src = fallbackSources[fallbackIndex++];
-      return;
-    }
-
-    if (onMissing) onMissing();
-    image.remove();
-  });
-}
-
 function buildMVPCards(players) {
   const container = document.getElementById("mvpCardsContainer");
   if (!container) return;
@@ -938,6 +933,8 @@ function runWinnerReveal(teamName) {
     const label = document.getElementById("winnerLabel");
     const team = document.getElementById("winnerTeamName");
     const teamLogo = document.getElementById("winnerTeamLogo");
+    const teamIdentity = teamLogo && teamLogo.closest(".winner-team-identity");
+    const teamWordmark = document.getElementById("winnerTeamWordmark");
     const elims = document.getElementById("winnerElims");
     const pPoints = document.getElementById("winnerPPoints");
     const total = document.getElementById("winnerTotal");
@@ -961,7 +958,11 @@ function runWinnerReveal(teamName) {
     if (pPoints) pPoints.textContent = champion && champion.p || 0;
     if (total) total.textContent = champion && champion.t || 0;
     if (teamLogo) {
-      addImageFallbacks(teamLogo, ["assets/placeholder.png"], () => teamLogo.classList.add("is-missing"));
+      if (teamIdentity && teamWordmark) {
+        teamIdentity.classList.remove("has-wordmark");
+        teamWordmark.textContent = getWinnerTeamWordmark(winnerName);
+        teamLogo.onerror = () => teamIdentity.classList.add("has-wordmark");
+      }
       teamLogo.src = resolveWinnerTeamLogo(winnerName);
       teamLogo.alt = `${winnerName} team logo`;
     }
