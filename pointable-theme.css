@@ -709,8 +709,8 @@ body.pointable-theme .team-name-text {
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
   text-shadow: none;
 }
 

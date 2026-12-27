@@ -513,8 +513,8 @@ body.has-18-teams .ver-stat {
 .team-name-text {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .team-flag-slot,

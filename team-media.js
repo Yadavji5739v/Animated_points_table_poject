@@ -49,34 +49,63 @@ window.TEAM_MEDIA_BY_NAME = {
   "DESI CHHORA ESP":    { aliases: ["DESI CHHORA", "DCE", "DESI CHHORA ESPORTS"], country: "india.png", logo: "desi-chhora-esp.png" }
 };
 
-window.resolveTeamMediaByName = (teamName) => {
-  const normalize = value => String(value || "")
+const normalizeTeamMediaName = value => String(value || "")
     .trim()
     .toUpperCase()
     .replace(/[^A-Z0-9]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const normalizedName = normalize(teamName);
+
+const resolveTeamMediaEntry = teamName => {
+  const normalizedName = normalizeTeamMediaName(teamName);
   if (!normalizedName) return null;
 
   const entries = Object.entries(window.TEAM_MEDIA_BY_NAME || {});
   const exactMatch = entries.find(([name, media]) =>
-    normalize(name) === normalizedName ||
-    (media.aliases || []).some(alias => normalize(alias) === normalizedName)
+    normalizeTeamMediaName(name) === normalizedName ||
+    (media.aliases || []).some(alias => normalizeTeamMediaName(alias) === normalizedName)
   );
-  if (exactMatch) return exactMatch[1];
+  if (exactMatch) return exactMatch;
 
   if (normalizedName.length < 3) return null;
 
   const partialMatches = entries.filter(([name, media]) => {
-    const candidates = [name, ...(media.aliases || [])].map(normalize);
+    const candidates = [name, ...(media.aliases || [])].map(normalizeTeamMediaName);
     return candidates.some(candidate =>
       candidate.length >= 3 &&
       (candidate.includes(normalizedName) || normalizedName.includes(candidate))
     );
   });
 
-  return partialMatches.length === 1 ? partialMatches[0][1] : null;
+  return partialMatches.length === 1 ? partialMatches[0] : null;
+};
+
+window.resolveTeamMediaByName = teamName => {
+  const match = resolveTeamMediaEntry(teamName);
+  return match ? match[1] : null;
+};
+
+window.resolveTeamDisplayName = teamName => {
+  const originalName = String(teamName || "").trim();
+  const match = resolveTeamMediaEntry(originalName);
+  if (!match) return originalName;
+
+  const canonicalName = match[0];
+  return normalizeTeamMediaName(canonicalName) === "IQOO TOTAL GAMING" ? "IQOO TG" : canonicalName;
+};
+
+window.fitTeamNameText = root => {
+  const scope = root && typeof root.querySelectorAll === "function" ? root : document;
+  scope.querySelectorAll(".team-name-text").forEach(element => {
+    element.style.removeProperty("font-size");
+    const availableWidth = element.clientWidth;
+    const contentWidth = element.scrollWidth;
+    const baseFontSize = parseFloat(window.getComputedStyle(element).fontSize);
+    if (!availableWidth || contentWidth <= availableWidth || !Number.isFinite(baseFontSize)) return;
+
+    const fittedFontSize = Math.max(12, Math.floor(baseFontSize * availableWidth / contentWidth * 0.94));
+    element.style.fontSize = `${fittedFontSize}px`;
+  });
 };
 
 // OPTION B: Match by Rank Position (1 to 12 for ver.html, 1 to 18 for bg.html)
