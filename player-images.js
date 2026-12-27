@@ -1,4 +1,6 @@
 (() => {
+  const GITHUB_LFS_MEDIA_BASE =
+    "https://media.githubusercontent.com/media/Yadavji5739v/Animated_points_table_poject/main";
   const playerImageAliases = {
     "BTR ACADEMY": {
       ELJIEE: "ejlie.jpg"
@@ -29,6 +31,10 @@
     `assets/player-images/${encodeURIComponent(teamFolder)}/${encodeURIComponent(fileName)}`;
   const getCutoutPath = (teamFolder, fileName) =>
     `assets/player-cutouts/${encodeURIComponent(teamFolder)}/${encodeURIComponent(fileName.replace(/\.[^.]+$/, ".png"))}`;
+  const getGitHubMediaPath = source =>
+    /^assets\/player-(?:images|cutouts)\//.test(source)
+      ? `${GITHUB_LFS_MEDIA_BASE}/${source}`
+      : null;
   const getTeamImageFiles = teamName => {
     const teamFolder = getTeamFolder(teamName);
     return (window.PLAYER_IMAGE_INDEX || {})[teamFolder] || [];
@@ -86,7 +92,9 @@
   };
 
   const setImageSourceFallbacks = (image, sources) => {
-    const orderedSources = [...new Set(sources.filter(Boolean))];
+    const orderedSources = [...new Set(sources.filter(Boolean).flatMap(source =>
+      [source, getGitHubMediaPath(source)].filter(Boolean)
+    ))];
     let nextSource = 0;
 
     const loadNextSource = () => {
