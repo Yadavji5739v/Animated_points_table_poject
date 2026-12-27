@@ -85,7 +85,7 @@
       }
 
       image.removeEventListener("error", loadNextSource);
-      image.src = "assets/player-placeholder.svg";
+      image.src = "assets/player-placeholder.png";
     };
 
     image.addEventListener("error", loadNextSource);

@@ -717,8 +717,8 @@ body {
 
 
 .player-img-wrap {
-  width: 250px;
-  height: 280px;
+  width: 305px;
+  height: 300px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -762,8 +762,8 @@ body {
 }
 
 .rank-1 .mvp-card {
-  width: 390px;
-  min-height: 200px;
+  width: 305px;
+  min-height: 180px;
   border-color: #38bdf8;
   box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
 }
