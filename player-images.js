@@ -85,6 +85,7 @@
       }
 
       image.removeEventListener("error", loadNextSource);
+      image.classList.add("is-placeholder");
       image.src = "assets/player-placeholder.png";
     };
 

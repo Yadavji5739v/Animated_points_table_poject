@@ -914,11 +914,6 @@ function buildWinnerLineup(playerNames, teamName) {
     const art = document.createElement("div");
     art.className = "champion-player-art";
 
-    const placeholder = document.createElement("span");
-    placeholder.className = "champion-player-placeholder";
-    placeholder.textContent = playerName.trim().charAt(0).toUpperCase();
-    placeholder.setAttribute("aria-hidden", "true");
-
     const image = document.createElement("img");
     image.alt = playerName || `Player ${index + 1}`;
     if (fileName) {
@@ -931,7 +926,7 @@ function buildWinnerLineup(playerNames, teamName) {
     tag.className = "champion-player-tag";
     tag.textContent = playerName;
 
-    art.append(placeholder, image);
+    art.append(image);
     card.append(art, tag);
     container.appendChild(card);
   });
