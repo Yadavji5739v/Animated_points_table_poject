@@ -418,7 +418,7 @@
   text-overflow: clip;
   white-space: nowrap;
   text-align: center;
-  font: italic 900 clamp(38px, 5vw, 76px)/0.95 'Bebas Neue', 'Orbitron', Impact, sans-serif;
+  font: italic 400 clamp(24px, 2.8vw, 42px)/0.95 'Bebas Neue', 'Orbitron', Impact, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: linear-gradient(180deg, #ffffff 0%, #e1f7ff 48%, #8bb4c8 100%);
@@ -459,6 +459,10 @@
   padding: 10px 16px;
   border: 2px solid #f5b727;
   background: linear-gradient(90deg, #062526, #0a4544);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffe28a;
+  -webkit-text-fill-color: #ffe28a;
   clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
 }
 
