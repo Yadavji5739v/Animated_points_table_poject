@@ -728,6 +728,10 @@ body {
   margin-bottom: -2px;
 }
 
+.player-img-wrap.has-player-placeholder {
+  background: linear-gradient(145deg, #e8f1f3, #b9d1d8);
+}
+
 .player-img {
   height: 100%;
   width: 100%;

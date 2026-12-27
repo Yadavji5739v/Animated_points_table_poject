@@ -85,7 +85,15 @@
       }
 
       image.removeEventListener("error", loadNextSource);
-      image.src = "assets/player-placeholder.png";
+      image.classList.add("is-placeholder");
+      if (image.parentElement) {
+        image.parentElement.classList.add("has-player-placeholder");
+      } else {
+        image.addEventListener("load", () => {
+          if (image.parentElement) image.parentElement.classList.add("has-player-placeholder");
+        }, { once: true });
+      }
+      image.src = "assets/player-placeholder.png?v=4";
     };
 
     image.addEventListener("error", loadNextSource);
