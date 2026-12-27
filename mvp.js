@@ -153,35 +153,106 @@ async function downloadMVP() {
     return;
   }
 
-  const exportPoster = poster.cloneNode(true);
-  exportPoster.removeAttribute("id");
-  exportPoster.classList.add("is-exporting");
-  Object.assign(exportPoster.style, {
-    transform: "none",
-    position: "fixed",
-    left: "0",
-    top: "0",
-    zIndex: "9999",
-    margin: "0"
-  });
-
   const originalBodyOverflow = document.body.style.overflow;
   const originalButtonVisibility = button ? button.style.visibility : "";
-  document.body.style.overflow = "hidden";
-  if (button) button.style.visibility = "hidden";
-  document.body.appendChild(exportPoster);
+  let exportPoster;
 
   try {
+    const sourcePortraits = Array.from(poster.querySelectorAll(".player-portrait"));
+    await Promise.all(sourcePortraits.map(async portrait => {
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        if (portrait.complete && portrait.naturalWidth > 0) return;
+        await new Promise(resolve => window.setTimeout(resolve, 100));
+      }
+      throw new Error(`Could not load the original dimensions for portrait "${portrait.alt}".`);
+    }));
+
+    exportPoster = poster.cloneNode(true);
+    exportPoster.removeAttribute("id");
+    exportPoster.classList.add("is-exporting");
+    Object.assign(exportPoster.style, {
+      transform: "none",
+      position: "fixed",
+      left: "0px",
+      top: "0px",
+      width: "1920px",
+      height: "1080px",
+      minWidth: "1920px",
+      minHeight: "1080px",
+      maxWidth: "none",
+      maxHeight: "none",
+      boxSizing: "border-box",
+      zIndex: "9999",
+      margin: "0"
+    });
+
+    document.body.style.overflow = "hidden";
+    if (button) button.style.visibility = "hidden";
+    document.body.appendChild(exportPoster);
+
+    const exportPortraits = Array.from(exportPoster.querySelectorAll(".player-portrait"));
+    exportPortraits.forEach((portrait, index) => {
+      const sourcePortrait = sourcePortraits[index];
+      const frame = portrait.closest(".portrait-frame");
+      const naturalWidth = sourcePortrait && sourcePortrait.naturalWidth;
+      const naturalHeight = sourcePortrait && sourcePortrait.naturalHeight;
+      if (!frame || !naturalWidth || !naturalHeight) {
+        throw new Error(`Could not read the original dimensions for portrait "${portrait.alt}".`);
+      }
+
+      const availableWidth = Math.max(1, frame.clientWidth - 24);
+      const availableHeight = Math.max(1, frame.clientHeight - 24);
+      const scale = Math.min(availableWidth / naturalWidth, availableHeight / naturalHeight);
+      const width = naturalWidth * scale;
+      const height = naturalHeight * scale;
+
+      Object.assign(portrait.style, {
+        position: "absolute",
+        left: `${(frame.clientWidth - width) / 2}px`,
+        right: "auto",
+        top: "auto",
+        bottom: "0px",
+        width: `${width}px`,
+        height: `${height}px`,
+        maxWidth: "none",
+        maxHeight: "none",
+        padding: "0px",
+        objectFit: "fill",
+        objectPosition: "center bottom"
+      });
+    });
+
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    const canvas = await window.html2canvas(exportPoster, {
+    const renderedCanvas = await window.html2canvas(exportPoster, {
       scale: 1,
       useCORS: true,
-      backgroundColor: "#f3ead8",
+      backgroundColor: "#041516",
       width: 1920,
       height: 1080,
       windowWidth: 1920,
       windowHeight: 1080
     });
+    const canvas = document.createElement("canvas");
+    canvas.width = 1920;
+    canvas.height = 1080;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Could not create the MVP PNG canvas.");
+
+    context.fillStyle = "#041516";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    const imageScale = Math.min(
+      canvas.width / renderedCanvas.width,
+      canvas.height / renderedCanvas.height
+    );
+    const imageWidth = renderedCanvas.width * imageScale;
+    const imageHeight = renderedCanvas.height * imageScale;
+    context.drawImage(
+      renderedCanvas,
+      (canvas.width - imageWidth) / 2,
+      (canvas.height - imageHeight) / 2,
+      imageWidth,
+      imageHeight
+    );
     const link = document.createElement("a");
     link.href = canvas.toDataURL("image/png");
     link.download = "match-mvp.png";
@@ -190,7 +261,7 @@ async function downloadMVP() {
     console.error("Could not export the MVP poster.", error);
     alert("Could not download the MVP PNG. Please try again.");
   } finally {
-    exportPoster.remove();
+    if (exportPoster) exportPoster.remove();
     document.body.style.overflow = originalBodyOverflow;
     if (button) button.style.visibility = originalButtonVisibility;
   }

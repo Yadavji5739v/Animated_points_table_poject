@@ -250,9 +250,16 @@ function ffResolveTeamMedia(teamName, rank) {
   };
 }
 
+function ffResolveTeamDisplayName(teamName) {
+  return typeof window.resolveTeamDisplayName === "function"
+    ? window.resolveTeamDisplayName(teamName)
+    : String(teamName || "").trim();
+}
+
 function ffBuildRowHTML(team, rank) {
   const rowClass = rank === 1 ? "ver-row rank-first" : "ver-row";
   const media = ffResolveTeamMedia(team.n, rank);
+  const displayName = ffResolveTeamDisplayName(team.n);
   return `
     <div class="${rowClass}">
       <div class="ver-rank"><span>${rank}</span></div>
@@ -262,7 +269,7 @@ function ffBuildRowHTML(team, rank) {
             <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
             <span class="slot-label">${media.countryFile}</span>
           </span>
-          <span class="team-name-text">${team.n}</span>
+          <span class="team-name-text">${displayName}</span>
         </div>
         <div class="ver-stat">${team.b || 0}</div>
         <div class="ver-stat">${team.p}</div>
@@ -289,6 +296,10 @@ function ffRenderRows(data) {
   const titleParts = (data.title || "OVERALL STANDINGS").split(" ");
   document.getElementById("titleMain").textContent = titleParts.shift() || "ESPORTS";
   document.getElementById("titlePhase").textContent = titleParts.join(" ") || "PHASE";
+  if (typeof window.fitTeamNameText === "function") {
+    window.fitTeamNameText(leftEl);
+    window.fitTeamNameText(rightEl);
+  }
 }
 
 /* ---------------- entrance timeline (GSAP) ---------------- */
@@ -763,7 +774,7 @@ function ffExportVideo() {
 
       ctx.font = "800 34px Arial";
       ctx.fillStyle = "#fff";
-      ctx.fillText(team.n, 160, y + rowH / 2 + 12);
+      ctx.fillText(ffResolveTeamDisplayName(team.n), 160, y + rowH / 2 + 12);
 
       ctx.textAlign = "right";
       ctx.font = "700 26px Arial";

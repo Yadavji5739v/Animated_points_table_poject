@@ -482,6 +482,10 @@ document.addEventListener("DOMContentLoaded", () => {
       countrySrc: `assets/country/${countryFile}`
     };
   };
+  const resolveTeamDisplayName = teamName =>
+    typeof window.resolveTeamDisplayName === "function"
+      ? window.resolveTeamDisplayName(teamName)
+      : String(teamName || "").trim();
 
   const TROPHY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="roaGoldCup" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff0a6"/><stop offset="55%" stop-color="#e5b342"/><stop offset="100%" stop-color="#a8731b"/></linearGradient></defs><path fill="url(#roaGoldCup)" d="M19 4h-2V3a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1H5a1 1 0 0 0-1 1v2a4 4 0 0 0 3.24 3.92A5.01 5.01 0 0 0 11 14.9V18H8.5a1 1 0 0 0-1 1v2h9v-2a1 1 0 0 0-1-1H13v-3.1a5.01 5.01 0 0 0 3.76-3.98A4 4 0 0 0 20 7V5a1 1 0 0 0-1-1ZM6 7V6h1v2.82A2 2 0 0 1 6 7Zm12 0a2 2 0 0 1-1 1.82V6h1v1Z"/></svg>`;
 
@@ -508,6 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
         rank === 2 ? "#cfd8de" :
         rank === 3 ? "#d4925a" : "#d4a94c";
       const media = resolveTeamMedia(t.name, rank);
+      const displayName = resolveTeamDisplayName(t.name);
       const trophyHtml = rank === 1 ? `<span class="rank-trophy" aria-hidden="true">${TROPHY_SVG}</span>` : "";
 
       table.innerHTML += `
@@ -519,7 +524,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
                 <span class="slot-label">${media.countryFile}</span>
               </span>
-              <span class="team-name-text">${t.name}</span>
+              <span class="team-name-text">${displayName}</span>
               ${trophyHtml}
             </div>
             <div class="cell-stat">${t.booyah || 0}</div>
@@ -550,6 +555,7 @@ document.addEventListener("DOMContentLoaded", () => {
       rank === 3 ? "#d4925a" : "#d4a94c";
 
     const media = resolveTeamMedia(t.name, rank);
+    const displayName = resolveTeamDisplayName(t.name);
 
     const totalCell = `<div class="ver-stat stat-total">${buildTotalBoxSvg(totalStroke)}<span class="total-value">${t.total}</span></div>`;
 
@@ -575,7 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <img class="team-flag-img" src="${media.countrySrc}" alt="${media.countryFile}" onerror="this.style.display='none'; this.parentElement.classList.add('missing');">
               <span class="slot-label">${media.countryFile}</span>
             </span>
-            <span class="team-name-text">${t.name}</span>
+            <span class="team-name-text">${displayName}</span>
             ${trophyHtml}
           </div>
           ${stats}
@@ -641,6 +647,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyStoredTitleToInputs();
   attachOverlayTitleListeners();
+  if (typeof window.fitTeamNameText === "function") {
+    window.fitTeamNameText(document);
+  }
 });
 
 /* ==============================
