@@ -663,7 +663,7 @@ body.rivals-theme .ver-bar > * {
 body.rivals-theme .ver-bar .ver-team {
   justify-content: flex-start;
   gap: 16px;
-  padding: 0 36px 0 14px;
+  padding: 0 22px 0 14px;
   margin-right: -18px;
   background: linear-gradient(90deg, #062122 0%, #082b2c 88%, #0a3434 100%);
   clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);

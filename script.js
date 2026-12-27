@@ -647,9 +647,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyStoredTitleToInputs();
   attachOverlayTitleListeners();
-  if (typeof window.fitTeamNameText === "function") {
-    window.fitTeamNameText(document);
-  }
 });
 
 /* ==============================
