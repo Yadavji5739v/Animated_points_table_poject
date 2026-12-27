@@ -86,7 +86,14 @@
 
       image.removeEventListener("error", loadNextSource);
       image.classList.add("is-placeholder");
-      image.src = "assets/player-placeholder.png?v=2";
+      if (image.parentElement) {
+        image.parentElement.classList.add("has-player-placeholder");
+      } else {
+        image.addEventListener("load", () => {
+          if (image.parentElement) image.parentElement.classList.add("has-player-placeholder");
+        }, { once: true });
+      }
+      image.src = "assets/player-placeholder.png?v=4";
     };
 
     image.addEventListener("error", loadNextSource);

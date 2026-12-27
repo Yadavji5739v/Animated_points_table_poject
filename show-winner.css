@@ -675,6 +675,10 @@
   clip-path: polygon(12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%, 0 12%);
 }
 
+#winnerReveal .champion-player-art.has-player-placeholder {
+  background: linear-gradient(145deg, #dbe8e7, #a9c5c6);
+}
+
 #winnerReveal .champion-player-art::before,
 #winnerReveal .champion-player-art::after {
   display: none;

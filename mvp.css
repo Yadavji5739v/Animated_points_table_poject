@@ -658,6 +658,10 @@ body {
     linear-gradient(145deg, #f8fbfc, #dceaf2);
 }
 
+.mvp-player-visual.has-player-placeholder {
+  background: linear-gradient(145deg, #edf4f5, #b8cdd0);
+}
+
 .mvp-player-visual::after {
   content: "";
   position: absolute;
