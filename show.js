@@ -197,18 +197,12 @@ function applyShowThemeToPointsFrame(frame) {
       console.warn("[Show] Points table theme could not be applied: frame document is unavailable.");
       return;
     }
-    const fitTeamNames = () => {
-      const fitNames = frame.contentWindow && frame.contentWindow.fitTeamNameText;
-      if (typeof fitNames === "function") fitNames(frameDocument);
-    };
-
     const nonstopLogo = frameDocument.querySelector(".sponsor-right .sponsor-logo");
     if (nonstopLogo) {
       nonstopLogo.src = new URL("assets/nonstop.png", frameDocument.URL).href;
       nonstopLogo.alt = "Nonstop Gaming";
     }
     if (frameDocument.getElementById("show-live-theme")) {
-      fitTeamNames();
       return;
     }
 
@@ -216,7 +210,6 @@ function applyShowThemeToPointsFrame(frame) {
     themeLink.id = "show-live-theme";
     themeLink.rel = "stylesheet";
     themeLink.href = new URL("show-live-theme.css?v=44", window.location.href).href;
-    themeLink.addEventListener("load", fitTeamNames, { once: true });
 
     const titleMain = frameDocument.getElementById("titleMain");
     const titlePhase = frameDocument.getElementById("titlePhase");

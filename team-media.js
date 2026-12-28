@@ -94,20 +94,6 @@ window.resolveTeamDisplayName = teamName => {
   return normalizeTeamMediaName(canonicalName) === "IQOO TOTAL GAMING" ? "IQOO TG" : canonicalName;
 };
 
-window.fitTeamNameText = root => {
-  const scope = root && typeof root.querySelectorAll === "function" ? root : document;
-  scope.querySelectorAll(".team-name-text").forEach(element => {
-    element.style.removeProperty("font-size");
-    const availableWidth = element.clientWidth;
-    const contentWidth = element.scrollWidth;
-    const baseFontSize = parseFloat(window.getComputedStyle(element).fontSize);
-    if (!availableWidth || contentWidth <= availableWidth || !Number.isFinite(baseFontSize)) return;
-
-    const fittedFontSize = Math.max(12, Math.floor(baseFontSize * availableWidth / contentWidth * 0.94));
-    element.style.fontSize = `${fittedFontSize}px`;
-  });
-};
-
 // OPTION B: Match by Rank Position (1 to 12 for ver.html, 1 to 18 for bg.html)
 // Files are loaded from: assets/country/<country> and assets/logo/<logo>
 window.TEAM_MEDIA_BY_RANK = {

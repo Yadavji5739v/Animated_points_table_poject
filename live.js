@@ -296,10 +296,6 @@ function ffRenderRows(data) {
   const titleParts = (data.title || "OVERALL STANDINGS").split(" ");
   document.getElementById("titleMain").textContent = titleParts.shift() || "ESPORTS";
   document.getElementById("titlePhase").textContent = titleParts.join(" ") || "PHASE";
-  if (typeof window.fitTeamNameText === "function") {
-    window.fitTeamNameText(leftEl);
-    window.fitTeamNameText(rightEl);
-  }
 }
 
 /* ---------------- entrance timeline (GSAP) ---------------- */
