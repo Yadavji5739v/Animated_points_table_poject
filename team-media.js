@@ -38,7 +38,7 @@ window.TEAM_MEDIA_BY_NAME = {
   "NG PROS":            { aliases: ["NG", "NONSTOP PROS", "NONSTOP GAMING"], country: "india.png", logo: "ng-pros.png" },
   "DRS GAMING":         { aliases: ["DRS", "DRS ESPORTS"],             country: "nepal.jpg", logo: "drs-gaming.png" },
   "AVIDA":              { aliases: ["AVIDA ESPORTS","AVD"],                    country: "thailand.webp", logo: "avida.png" },
-  "DESI GAMER ESPORT":  { aliases: ["DESI GAMER", "DG", "DESI GAMER ESPORTS"], country: "india.png", logo: "desi-gamer-esport.png" },
+  "DESI GAMER ESPORTS":  { aliases: ["DESI GAMER", "DG", "DESI GAMER ESPORTS"], country: "india.png", logo: "desi-gamer-esport.png" },
   "GOW":                { aliases: ["GOW ESPORTS"],                      country: "vietnam.webp", logo: "gow.png" },
 
   "RESURRECTION ESP":   { aliases: ["RESURRECTION", "RES", "RES ESPORTS"], country: "india.png", logo: "resurrection-esp.png" },
