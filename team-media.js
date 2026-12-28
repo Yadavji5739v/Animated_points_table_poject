@@ -37,7 +37,7 @@ window.TEAM_MEDIA_BY_NAME = {
   "TEAM APEX GAMING":   { aliases: ["TEAM APEX", "APEX GAMING", "TAG", "APEX"], country: "india.png", logo: "team-apex-gaming.jpeg" },
   "NG PROS":            { aliases: ["NG", "NONSTOP PROS", "NONSTOP GAMING"], country: "india.png", logo: "ng-pros.png" },
   "DRS GAMING":         { aliases: ["DRS", "DRS ESPORTS"],             country: "nepal.jpg", logo: "drs-gaming.png" },
-  "AVIDA":              { aliases: ["AVIDA ESPORTS"],                    country: "thailand.webp", logo: "avida.png" },
+  "AVIDA":              { aliases: ["AVIDA ESPORTS","AVD"],                    country: "thailand.webp", logo: "avida.png" },
   "DESI GAMER ESPORT":  { aliases: ["DESI GAMER", "DG", "DESI GAMER ESPORTS"], country: "india.png", logo: "desi-gamer-esport.png" },
   "GOW":                { aliases: ["GOW ESPORTS"],                      country: "vietnam.webp", logo: "gow.png" },
 
