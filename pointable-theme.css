@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap');
 
 :root {
   --roa-bg-deep: #041516;
@@ -359,7 +359,7 @@ body.pointable-theme .poster::after {
    ============================================================ */
 .pointable-theme .header {
   position: absolute;
-  top: 206px;
+  top: 221px;
   left: 42px;
   right: 42px;
   margin: 0;
@@ -501,7 +501,7 @@ body.pointable-theme #tableBody {
   top: 399px;
   left: 42px;
   right: 42px;
-  bottom: 66px;
+  bottom: 80px;
   margin: 0;
   padding: 0;
   display: flex;
@@ -757,9 +757,9 @@ body.pointable-theme .row.roa-row .cell-stat.stat-total {
   margin: 0;
   height: 100%;
   font-family: 'Barlow Condensed', Arial, sans-serif;
-  font-size: 39px;
-  font-weight: 300;
-  color: #38bdf8 !important;
+  font-size: 40px;
+  font-weight: 500;
+  color: #ffe15a !important;
   text-shadow: none;
   z-index: 4;
 }
@@ -770,7 +770,7 @@ body.pointable-theme .row.roa-row .cell-stat:nth-child(4) {
 }
 
 body.pointable-theme .row.roa-row.rank-first .cell-stat.stat-total {
-  color: #87ceeb !important;
+  color: #ffe15a !important;
 }
 
 body.pointable-theme .total-chamfer-svg {
@@ -780,7 +780,9 @@ body.pointable-theme .total-chamfer-svg {
 body.pointable-theme .total-value {
   position: relative;
   z-index: 1;
-  font-weight: 300;
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 500;
   text-shadow: none;
   filter: none;
 }
@@ -794,7 +796,7 @@ body.pointable-theme .footer-strip {
   left: 0;
   right: 0;
   width: 100%;
-  height: 62px;
+  height: 76px;
   padding: 0 42px;
   display: flex;
   align-items: center;
@@ -852,8 +854,8 @@ body.pointable-theme .footer-center {
 }
 
 body.pointable-theme .footer-rivals-logo {
-  width: 42px;
-  height: 42px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
   filter: none;
 }
@@ -910,7 +912,7 @@ body.pointable-theme .row.roa-row.rank-third .cell-rank {
 body.pointable-theme .row.roa-row.rank-first .cell-stat.stat-total,
 body.pointable-theme .row.roa-row.rank-second .cell-stat.stat-total,
 body.pointable-theme .row.roa-row.rank-third .cell-stat.stat-total {
-  color: #38bdf8 !important;
+  color: #ffe15a !important;
   text-shadow: none;
 }
 
