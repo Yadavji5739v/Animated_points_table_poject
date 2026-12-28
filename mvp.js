@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
 ===================================================== */
 function processMVP(text) {
   const lines = text.split("\n");
-  let players = JSON.parse(localStorage.getItem(MVP_KEY)) || {};
+  let players = window.normalizeMvpPlayerData(JSON.parse(localStorage.getItem(MVP_KEY) || "{}"));
   let currentTeamRank = 999;
   let currentTeamName = "UNKNOWN TEAM";
 
@@ -62,15 +62,16 @@ function processMVP(text) {
       const killMatch = line.match(/KILL:\s+(\d+)/);
       if (!nameMatch || !killMatch) return;
 
-      const playerName = nameMatch[1].trim();
+      const playerName = window.resolvePlayerNameAlias(currentTeamName, nameMatch[1].trim());
+      const playerKey = window.getMvpPlayerDataKey(currentTeamName, playerName);
       const kills = parseInt(killMatch[1], 10);
 
-      if (!players[playerName]) {
-        players[playerName] = { name: playerName, team: currentTeamName, kills: 0, bestTeamRank: currentTeamRank };
+      if (!players[playerKey]) {
+        players[playerKey] = { name: playerName, team: currentTeamName, kills: 0, bestTeamRank: currentTeamRank };
       }
-      players[playerName].kills += kills;
-      players[playerName].team = currentTeamName;
-      players[playerName].bestTeamRank = Math.min(players[playerName].bestTeamRank, currentTeamRank);
+      players[playerKey].kills += kills;
+      players[playerKey].team = currentTeamName;
+      players[playerKey].bestTeamRank = Math.min(players[playerKey].bestTeamRank, currentTeamRank);
     }
   });
 
