@@ -49,6 +49,17 @@ window.TEAM_MEDIA_BY_NAME = {
   "DESI CHHORA ESP":    { aliases: ["DESI CHHORA", "DCE", "DESI CHHORA ESPORTS"], country: "india.png", logo: "desi-chhora-esp.png" }
 };
 
+// Canonical player name -> alternate spellings found in match logs.
+window.PLAYER_NAME_ALIASES_BY_TEAM = {
+  "GOW": {
+    "PICIU": ["PCU"]
+  },
+  "CLUTZA ESPORTS": {
+    "CTZ.BULLY": ["CTZ-BULLY07"],
+    "CTZ.SHUBH": ["CTZ.SHUBH25"]
+  }
+};
+
 const normalizeTeamMediaName = value => String(value || "")
     .trim()
     .toUpperCase()
@@ -78,6 +89,70 @@ const resolveTeamMediaEntry = teamName => {
   });
 
   return partialMatches.length === 1 ? partialMatches[0] : null;
+};
+
+const normalizePlayerAliasName = value => String(value || "")
+  .normalize("NFKC")
+  .trim()
+  .toUpperCase()
+  .replace(/[^A-Z0-9]+/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+
+const getCanonicalPlayerTeamName = teamName => {
+  const match = resolveTeamMediaEntry(teamName);
+  return match ? match[0] : String(teamName || "").trim();
+};
+
+window.resolvePlayerNameAlias = (teamName, playerName) => {
+  const canonicalTeam = getCanonicalPlayerTeamName(teamName);
+  const aliases = (window.PLAYER_NAME_ALIASES_BY_TEAM || {})[canonicalTeam] || {};
+  const normalizedName = normalizePlayerAliasName(playerName);
+  const match = Object.entries(aliases).find(([canonicalName, variants]) =>
+    normalizePlayerAliasName(canonicalName) === normalizedName ||
+    (Array.isArray(variants) && variants.some(variant =>
+      normalizePlayerAliasName(variant) === normalizedName
+    ))
+  );
+  return match ? match[0] : String(playerName || "").trim();
+};
+
+window.getMvpPlayerDataKey = (teamName, playerName) => {
+  const canonicalTeam = getCanonicalPlayerTeamName(teamName);
+  const canonicalPlayer = window.resolvePlayerNameAlias(canonicalTeam, playerName);
+  return `${normalizePlayerAliasName(canonicalTeam)}::${normalizePlayerAliasName(canonicalPlayer)}`;
+};
+
+window.normalizeMvpPlayerData = data => {
+  const normalizedPlayers = {};
+
+  Object.values(data || {}).forEach(player => {
+    if (!player || !String(player.name || "").trim()) return;
+
+    const team = getCanonicalPlayerTeamName(player.team);
+    const name = window.resolvePlayerNameAlias(team, player.name);
+    const key = window.getMvpPlayerDataKey(team, name);
+    const kills = Number(player.kills);
+    const rank = Number(player.bestTeamRank);
+    const normalizedPlayer = {
+      ...player,
+      name,
+      team,
+      kills: Number.isFinite(kills) ? kills : 0,
+      bestTeamRank: Number.isFinite(rank) && rank > 0 ? rank : 999
+    };
+    const existingPlayer = normalizedPlayers[key];
+
+    if (!existingPlayer) {
+      normalizedPlayers[key] = normalizedPlayer;
+      return;
+    }
+
+    existingPlayer.kills += normalizedPlayer.kills;
+    existingPlayer.bestTeamRank = Math.min(existingPlayer.bestTeamRank, normalizedPlayer.bestTeamRank);
+  });
+
+  return normalizedPlayers;
 };
 
 window.resolveTeamMediaByName = teamName => {
