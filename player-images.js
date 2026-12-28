@@ -18,6 +18,11 @@
     .map(token => token.replace(/\d+$/, ""))
     .filter(token => token.length >= 3);
 
+  const getTeamNameTokens = teamFolder => {
+    const media = (window.TEAM_MEDIA_BY_NAME || {})[teamFolder] || {};
+    return new Set([teamFolder, ...(media.aliases || [])].flatMap(tokens));
+  };
+
   const getTeamFolder = teamName => {
     const normalizedTeam = normalize(teamName);
     const matchedTeam = Object.entries(window.TEAM_MEDIA_BY_NAME || {}).find(([name, media]) =>
@@ -68,7 +73,10 @@
   const findClosestImage = (teamName, playerName) => {
     const teamFolder = getTeamFolder(teamName);
     const imageFiles = getTeamImageFiles(teamFolder);
-    const playerTokens = tokens(playerName);
+    const allPlayerTokens = tokens(playerName);
+    const teamTokens = getTeamNameTokens(teamFolder);
+    const identifyingTokens = allPlayerTokens.filter(token => !teamTokens.has(token));
+    const playerTokens = identifyingTokens.length ? identifyingTokens : allPlayerTokens;
     const aliasedImage = playerTokens
       .map(token => (playerImageAliases[teamFolder] || {})[token])
       .find(fileName => imageFiles.includes(fileName));
