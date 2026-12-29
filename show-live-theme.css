@@ -420,7 +420,7 @@ body.has-24-teams .standings-brand-logo {
 .table-head {
   position: relative;
   z-index: 2;
-  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(4, var(--stat-w));
+  grid-template-columns: var(--rank-w) minmax(0, 1fr) repeat(5, var(--stat-w));
   gap: clamp(4px, 0.5vw, 8px);
   height: clamp(30px, 4.8vh, 40px);
   margin: 0 0 8px;
@@ -442,16 +442,16 @@ body.has-18-teams .table-head > div {
 .table-head > div {
   overflow: hidden;
   color: #18395b;
-  font-size: clamp(18px, 2vw, 30px);
+  font-size: clamp(12px, 1vw, 15px);
   font-weight: 800;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.025em;
   line-height: 1;
   text-shadow: none;
   white-space: nowrap;
 }
 
-.table-head > div:not(:nth-child(2)) {
-  font-size: clamp(14px, 1vw, 20px);
+.table-head > div:nth-child(n+3) {
+  font-size: clamp(8px, 0.6vw, 10px);
 }
 
 .table-head > div:nth-child(2) {
@@ -488,7 +488,7 @@ body.has-24-teams .ver-rank span {
 }
 
 .ver-bar {
-  grid-template-columns: minmax(0, 1fr) repeat(4, var(--stat-w));
+  grid-template-columns: minmax(0, 1fr) repeat(5, var(--stat-w));
   gap: clamp(4px, 0.45vw, 8px);
   padding: 0 clamp(12px, 1.5vw, 22px) 0 clamp(18px, 2vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -650,8 +650,8 @@ body.has-24-teams .ver-team {
   font-size: clamp(20px, 1.4vw, 27px);
 }
 
-.table-head > div:not(:nth-child(2)) {
-  font-size: clamp(14px, 1vw, 20px);
+.table-head > div:nth-child(n+3) {
+  font-size: clamp(8px, 0.6vw, 10px);
 }
 
 body.has-24-teams.has-no-footer .tables-wrapper {
@@ -705,6 +705,10 @@ body.has-24-teams.has-no-footer .standings-ticker {
 
   .table-head > div {
     font-size: clamp(12px, 2.4vw, 17px);
+  }
+
+  .table-head > div:nth-child(n+3) {
+    font-size: clamp(8px, 1.5vw, 10px);
   }
 
   .ver-bar {

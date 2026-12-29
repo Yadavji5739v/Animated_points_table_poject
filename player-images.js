@@ -4,6 +4,17 @@
   const playerImageAliases = {
     "BTR ACADEMY": {
       ELJIEE: "ejlie.jpg"
+    },
+    "P ESPORTS": {
+      ZEREFTOP1VN: "Zeref.PNG",
+      CTUANCONDOG: "CTUAN.png"
+    },
+    "NG PROS": {
+      ARSH: "arsh.png",
+      WHTGHOST: "Wildfox .jpg"
+    },
+    "TEAM APEX GAMING": {
+      KDGOD: "god.png"
     }
   };
   const normalize = value => String(value || "")
@@ -79,7 +90,7 @@
     const playerTokens = identifyingTokens.length ? identifyingTokens : allPlayerTokens;
     const aliasedImage = playerTokens
       .map(token => (playerImageAliases[teamFolder] || {})[token])
-      .find(fileName => imageFiles.includes(fileName));
+      .find(Boolean);
     if (aliasedImage) return aliasedImage;
 
     const closestImage = imageFiles
@@ -127,10 +138,17 @@
     loadNextSource();
   };
 
-  window.getTeamPlayerImages = teamName => getTeamImageFiles(teamName).map(fileName => ({
-    fileName,
-    playerName: fileName.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim()
-  }));
+  window.getTeamPlayerImages = teamName => {
+    const teamFolder = getTeamFolder(teamName);
+    const fileNames = [...new Set([
+      ...getTeamImageFiles(teamName),
+      ...Object.values(playerImageAliases[teamFolder] || {})
+    ])];
+    return fileNames.map(fileName => ({
+      fileName,
+      playerName: fileName.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim()
+    }));
+  };
   window.findClosestTeamPlayerImage = findClosestImage;
   window.setPlayerImageFile = (image, teamName, fileName) => {
     if (!image || !fileName) return;

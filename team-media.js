@@ -38,13 +38,13 @@ window.TEAM_MEDIA_BY_NAME = {
   "NG PROS":            { aliases: ["NG", "NONSTOP PROS", "NONSTOP GAMING"], country: "india.png", logo: "ng-pros.png" },
   "DRS GAMING":         { aliases: ["DRS", "DRS ESPORTS"],             country: "nepal.jpg", logo: "drs-gaming.png" },
   "AVIDA":              { aliases: ["AVIDA ESPORTS","AVD"],                    country: "thailand.webp", logo: "avida.png" },
-  "DESI GAMER ESPORTS":  { aliases: ["DESI GAMER", "DG", "DESI GAMER ESPORTS"], country: "india.png", logo: "desi-gamer-esport.png" },
+  "DESI GAMER ESPORT":  { aliases: ["DESI GAMER", "DG", "DESI GAMER ESPORTS"], country: "india.png", logo: "desi-gamer-esport.png" },
   "GOW":                { aliases: ["GOW ESPORTS"],                      country: "vietnam.webp", logo: "gow.png" },
 
   "RESURRECTION ESP":   { aliases: ["RESURRECTION", "RES", "RES ESPORTS"], country: "india.png", logo: "resurrection-esp.png" },
   "S8UL ESPORTS":       { aliases: ["S8UL", "S8UL ESP"],                 country: "india.png", logo: "s8ul-esports.png" },
   "HOTSHOT":            { aliases: ["HOTSHOTS","HS", "HOTSHOT ESPORTS"],       country: "pakistan.webp", logo: "hotshot.jpg" },
-  "HORAA ESP":          { aliases: ["HORAA", "HORA","HORAA ESPORTS"],            country: "nepal.jpg", logo: "horaa-esp.png" },
+  "HORAA ESP":          { aliases: ["HORAA","HORA", "HORAA ESPORTS"],            country: "nepal.jpg", logo: "horaa-esp.png" },
   "P ESPORTS":          { aliases: ["P ESP", "PE", "P ESPORT"],           country: "vietnam.webp", logo: "p-esports.jpg" },
   "DESI CHHORA ESP":    { aliases: ["DESI CHHORA", "DCE", "DESI CHHORA ESPORTS"], country: "india.png", logo: "desi-chhora-esp.png" }
 };
