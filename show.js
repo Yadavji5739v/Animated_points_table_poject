@@ -187,7 +187,7 @@ function getPointsTableUrl() {
   } else if (d) {
     iframeParams.set("d", d);
   }
-  return `live.html?v=5&${iframeParams.toString()}`;
+  return `live.html?v=6&${iframeParams.toString()}`;
 }
 
 function applyShowThemeToPointsFrame(frame) {
@@ -209,7 +209,7 @@ function applyShowThemeToPointsFrame(frame) {
     const themeLink = frameDocument.createElement("link");
     themeLink.id = "show-live-theme";
     themeLink.rel = "stylesheet";
-    themeLink.href = new URL("show-live-theme.css?v=44", window.location.href).href;
+    themeLink.href = new URL("show-live-theme.css?v=47", window.location.href).href;
 
     const titleMain = frameDocument.getElementById("titleMain");
     const titlePhase = frameDocument.getElementById("titlePhase");
