@@ -43,8 +43,8 @@ window.TEAM_MEDIA_BY_NAME = {
 
   "RESURRECTION ESP":   { aliases: ["RESURRECTION", "RES", "RES ESPORTS"], country: "india.png", logo: "resurrection-esp.png" },
   "S8UL ESPORTS":       { aliases: ["S8UL", "S8UL ESP"],                 country: "india.png", logo: "s8ul-esports.png" },
-  "HOTSHOT":            { aliases: ["HOTSHOTS", "HOTSHOT ESPORTS"],       country: "pakistan.webp", logo: "hotshot.jpg" },
-  "HORAA ESP":          { aliases: ["HORAA", "HORAA ESPORTS"],            country: "nepal.jpg", logo: "horaa-esp.png" },
+  "HOTSHOT":            { aliases: ["HOTSHOTS","HS", "HOTSHOT ESPORTS"],       country: "pakistan.webp", logo: "hotshot.jpg" },
+  "HORAA ESP":          { aliases: ["HORAA", "HORA","HORAA ESPORTS"],            country: "nepal.jpg", logo: "horaa-esp.png" },
   "P ESPORTS":          { aliases: ["P ESP", "PE", "P ESPORT"],           country: "vietnam.webp", logo: "p-esports.jpg" },
   "DESI CHHORA ESP":    { aliases: ["DESI CHHORA", "DCE", "DESI CHHORA ESPORTS"], country: "india.png", logo: "desi-chhora-esp.png" }
 };
