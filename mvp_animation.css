@@ -1043,8 +1043,8 @@ body {
 }
 
 .event-emblem {
-  max-width: 360px;
-  max-height: 190px;
+  max-width: 420px;
+  max-height: 230px;
 }
 
 .event-brand > span,
@@ -1300,7 +1300,7 @@ body {
   color: #000;
   font-family: 'Montserrat', 'Barlow Condensed', Arial, sans-serif;
   font-size: 20px;
-  font-weight: 400 !important;
+  font-weight: 700 !important;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1309,13 +1309,13 @@ body {
 .animation-poster .ver-footer .footer-center {
   font-size: clamp(16px, 1vw, 24px);
   letter-spacing: 0.6px;
-  font-weight: 1000 !important;
+  font-weight: 700 !important;
 }
 
 .animation-poster .ver-footer.bg-footer .footer-left {
   flex: 0 0 auto;
   font-size: 20px;
-  font-weight: 400 !important;
+  font-weight: 700 !important;
   margin-right: 8px;
   transform: translateX(-36px);
 }
