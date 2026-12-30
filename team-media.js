@@ -30,7 +30,7 @@ window.TEAM_MEDIA_BY_NAME = {
   "iQOO OG X ELITE":    { aliases: ["IQOO OG", "OG ELITE", "OG", "IQOO OG X", "IQOO OGXELITE", "IQOOOGXELITE"], country: "india.png", logo: "iqoo-og-x-elite.png" },
   "CLUTZA ESPORTS":     { aliases: ["CTZ", "CLUTZA"],                  country: "india.png",       logo: "clutza-esports.png" },
   "INFINITY ESP":       { aliases: ["INF", "INFINITY"],                country: "bangladesh.jpg", logo: "infinity-esp.png" },
-  "TEAM FLASH":         { aliases: ["TF", "FLASH"],                    country: "vietnam.webp",   logo: "team-flash.png" },
+  "TEAM FLASH":         { aliases: ["TF", "FL","FLASH"],                    country: "vietnam.webp",   logo: "team-flash.png" },
   "BTR ACADEMY":        { aliases: ["BTR", "BIGETRON", "BIGETRON ACADEMY"], country: "indonesia.webp", logo: "btr-academy.png" },
   "SINGH GAMING":       { aliases: ["SINGH", "SINGH GAMING ESPORTS"],  country: "india.png",       logo: "singh-gaming.png" },
 
