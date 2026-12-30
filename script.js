@@ -282,7 +282,7 @@ function parseTeamRostersFromLog(text) {
     const line = rawLine.trim();
     const teamMatch = line.match(/^TeamName:\s*(.+?)\s+Rank(?:Score)?\s*:/i);
     if (teamMatch) {
-      currentTeam = teamMatch[1].trim().toUpperCase();
+      currentTeam = resolveStandingsTeamName(teamMatch[1]);
       if (!rosters[currentTeam]) rosters[currentTeam] = [];
       return;
     }
@@ -315,6 +315,45 @@ function normalizeRosterTeam(value) {
     .replace(/[^\p{L}\p{N}]/gu, "");
 }
 
+function resolveStandingsTeamName(value) {
+  const teamName = String(value || "").trim();
+  const displayName = typeof window.resolveTeamDisplayName === "function"
+    ? window.resolveTeamDisplayName(teamName)
+    : teamName;
+  return String(displayName || teamName).trim().toUpperCase();
+}
+
+function normalizeStandingsTeamNames(teamsData) {
+  const normalizedTeams = {};
+  const statFields = ["booyah", "games", "kills", "pos", "total"];
+
+  Object.entries(teamsData || {}).forEach(([key, team]) => {
+    if (!team) return;
+
+    const name = resolveStandingsTeamName(team.name || key);
+    const existing = normalizedTeams[name];
+    if (!existing) {
+      normalizedTeams[name] = { ...team, name };
+      return;
+    }
+
+    statFields.forEach(field => {
+      existing[field] = (Number(existing[field]) || 0) + (Number(team[field]) || 0);
+    });
+
+    const players = [...(Array.isArray(existing.players) ? existing.players : []),
+      ...(Array.isArray(team.players) ? team.players : [])];
+    const uniquePlayers = new Map();
+    players.forEach(player => {
+      const playerName = String(player || "").trim();
+      if (playerName) uniquePlayers.set(normalizeRosterName(playerName), playerName);
+    });
+    existing.players = Array.from(uniquePlayers.values()).slice(0, 4);
+  });
+
+  return normalizedTeams;
+}
+
 function mergeTeamRostersIntoStandings(teamsData, rosters) {
   let updatedTeams = 0;
 
@@ -344,7 +383,7 @@ function mergeTeamRostersIntoStandings(teamsData, rosters) {
 
 function processLogAndStore(text) {
   const lines = text.split("\n");
-  let teamsData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  let teamsData = normalizeStandingsTeamNames(JSON.parse(localStorage.getItem(STORAGE_KEY)) || {});
   const teamRosters = parseTeamRostersFromLog(text);
 
   let booyahGiven = false;
@@ -367,7 +406,7 @@ function processLogAndStore(text) {
 
     if (!nameMatch || !killMatch || !rankMatch || !totalMatch) return;
 
-    const name = nameMatch[1].trim().toUpperCase();
+    const name = resolveStandingsTeamName(nameMatch[1]);
     
 
     if (!teamsData[name]) {
@@ -406,7 +445,8 @@ function processLogAndStore(text) {
 ============================== */
 document.addEventListener("DOMContentLoaded", () => {
 
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  const data = normalizeStandingsTeamNames(JSON.parse(localStorage.getItem(STORAGE_KEY)) || {});
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   if (!data || Object.keys(data).length === 0) {
   alert("No data found. Please upload a file first.");
   return;
