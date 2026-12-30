@@ -1430,9 +1430,10 @@ body.mvp-animation-show-footer #showFooter.hide-for-24-teams {
 #winnerReveal .winner-corner-logo-nonstop {
   width: clamp(60px, 7vw, 86px);
   height: clamp(60px, 8vh, 86px);
-  padding: 4px;
-  border-color: rgba(2, 132, 199, 0.42);
-  background: rgba(255, 255, 255, 0.92);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 #winnerReveal .winner-corner-logo-nonstop img {

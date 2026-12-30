@@ -3264,6 +3264,12 @@ body {
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
 }
 
+.ti-side-logo-wrap {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .ti-top-logo,
 .intro-logo,
 .door-logo img,

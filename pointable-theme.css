@@ -206,11 +206,10 @@ body.pointable-theme .poster::after {
   width: 96px;
   height: 96px;
   box-sizing: border-box;
-  padding: 6px;
-  background: #ffffff;
-  border: 2px solid #ffc400;
-  border-radius: 8px;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.55);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .pointable-theme .roa-nonstop-logo {

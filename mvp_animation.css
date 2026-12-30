@@ -754,6 +754,13 @@ body {
   max-width: 130px;
 }
 
+.sponsor-logo.sponsor-nonstop {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+
 .player-row {
   bottom: 152px;
 }
