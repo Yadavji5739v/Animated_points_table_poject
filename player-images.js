@@ -13,6 +13,9 @@
       ARSH: "arsh.png",
       WHTGHOST: "Wildfox .jpg"
     },
+    "iQOO TOTAL GAMING": {
+      MAF: "mafia.png"
+    },
     "TEAM APEX GAMING": {
       KDGOD: "god.png"
     }
