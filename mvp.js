@@ -144,6 +144,37 @@ function loadMVP() {
   container.replaceChildren(...cards);
 }
 
+function addExportDiagonalLines(exportPoster) {
+  const background = exportPoster.querySelector(".ver-background");
+  if (!background) throw new Error("Could not find the MVP poster background.");
+
+  const lineCanvas = document.createElement("canvas");
+  lineCanvas.width = 1920;
+  lineCanvas.height = 1080;
+  Object.assign(lineCanvas.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    pointerEvents: "none"
+  });
+
+  const context = lineCanvas.getContext("2d");
+  if (!context) throw new Error("Could not draw the MVP poster background lines.");
+
+  context.strokeStyle = "rgba(56, 206, 186, 0.18)";
+  context.lineWidth = 2;
+  for (let x = -1080; x <= 3000; x += 116) {
+    context.beginPath();
+    context.moveTo(x, 0);
+    context.lineTo(x - 730, 1080);
+    context.stroke();
+  }
+
+  const overlay = background.querySelector(".arena-overlay");
+  background.insertBefore(lineCanvas, overlay || null);
+}
+
 async function downloadMVP() {
   const poster = document.getElementById("animationPoster");
   const button = document.getElementById("downloadMvpBtn");
@@ -186,6 +217,7 @@ async function downloadMVP() {
       zIndex: "9999",
       margin: "0"
     });
+    addExportDiagonalLines(exportPoster);
 
     document.body.style.overflow = "hidden";
     if (button) button.style.visibility = "hidden";
